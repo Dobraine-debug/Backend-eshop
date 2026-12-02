@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Store</title>
+</head>
+<body>
+    <h1>Store</h1>
+    <div>Testing</div>
+    <ul th:if="${categories}">
+        <li th:each="category : ${categories}"> <span th:text="${category.name}"></span>
+            <ul th:if="${category.subcategories}">
+                <li th:each="subcategory : ${category.subcategories}" th:text="${subcategory.name}"></li>
+            </ul>
+        </li>
+    </ul>
+</body>
+</html>
+
