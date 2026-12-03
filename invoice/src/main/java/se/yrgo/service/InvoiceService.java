@@ -2,8 +2,6 @@ package se.yrgo.service;
 
 import se.yrgo.domain.Invoice;
 
-import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.util.List;
 
 public interface InvoiceService {
