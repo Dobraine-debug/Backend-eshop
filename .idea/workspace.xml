@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="88e9d13e-eec3-4aa3-9644-1d70e62f1cdd" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/invoice/pom.xml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Interface" />
+        <option value="Class" />
+        <option value="Exception" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0000000000006941" />
+      <entry key="MS500" value="1.0037006643382784" />
+      <entry key="S2" value="1.2466436414851316" />
+      <entry key="S5" value="1.571262337798537" />
+      <entry key="S10" value="1.7592526951567469" />
+      <entry key="S30" value="2.2378432857110395" />
+      <entry key="S60" value="3.2995047113963807" />
+      <entry key="M2" value="5.252240466176052" />
+      <entry key="M5" value="11.475877479691396" />
+      <entry key="M10" value="24.992522121829285" />
+      <entry key="M15" value="39.527236590483874" />
+      <entry key="M30" value="79.9598425852307" />
+      <entry key="H1" value="147.41792881892505" />
+      <entry key="H2" value="240.44793592035327" />
+      <entry key="H4" value="331.7578574220963" />
+      <entry key="D1" value="454.7830485302751" />
+      <entry key="W1" value="482.20846807749007" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0256002335997322E-216" />
+      <entry key="MS500" value="6.341552940531044E-44" />
+      <entry key="S2" value="1.596679629651652E-11" />
+      <entry key="S5" value="5.7329743561006325E-5" />
+      <entry key="S10" value="0.012032149101939917" />
+      <entry key="S30" value="0.7402202534207399" />
+      <entry key="S60" value="2.5938968686849204" />
+      <entry key="M2" value="5.914459891037842" />
+      <entry key="M5" value="15.096866172624045" />
+      <entry key="M10" value="31.051320432989947" />
+      <entry key="M15" value="45.975372825425794" />
+      <entry key="M30" value="80.57206611512899" />
+      <entry key="H1" value="126.40517939392957" />
+      <entry key="H2" value="181.34862993750278" />
+      <entry key="H4" value="232.03307214336894" />
+      <entry key="D1" value="298.00687925491775" />
+      <entry key="W1" value="312.4786805897804" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.0014904875087510113" />
+      <entry key="MS500" value="0.2729190474889039" />
+      <entry key="S2" value="0.8933846442869471" />
+      <entry key="S5" value="1.3715996919258353" />
+      <entry key="S10" value="1.6542403656538331" />
+      <entry key="S30" value="2.9158740272801387" />
+      <entry key="S60" value="5.835116568428618" />
+      <entry key="M2" value="11.107756052673505" />
+      <entry key="M5" value="26.501303547710098" />
+      <entry key="M10" value="55.955250900566355" />
+      <entry key="M15" value="85.4069531768527" />
+      <entry key="M30" value="160.43746773398772" />
+      <entry key="H1" value="273.74312055659203" />
+      <entry key="H2" value="421.7370013252997" />
+      <entry key="H4" value="563.7522403392111" />
+      <entry key="D1" value="752.7815658949844" />
+      <entry key="W1" value="794.6858944194114" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3Ms2PpCEratXq9t3Vv94er1Lr5a" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Main.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Spring Boot.CustomerApplication.executor": "Run",
+    "Spring Boot.InvoiceApplication.executor": "Run",
+    "git-widget-placeholder": "invoice",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/Emelie/BACKEND2/Backend-eshop",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "onboarding.tips.debug.path": "C:/Users/Emelie/BACKEND2/Backend-eshop/invoice/src/main/java/java/se/yrgo/domain/Main.java",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.21886447",
+    "project.structure.side.proportion": "0.2",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "configurable.group.editor"
+  }
+}]]></component>
+  <component name="RunManager" selected="Spring Boot.InvoiceApplication">
+    <configuration name="CustomerApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="java.se.yrgo.CustomerApplication" />
+      <module name="customers" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="java.se.yrgo.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="InvoiceApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="invoice" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="se.yrgo.InvoiceApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <list>
+      <item itemvalue="Application.CustomerApplication" />
+      <item itemvalue="Spring Boot.InvoiceApplication" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.CustomerApplication" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.353" />
+        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-IU-263.7307.353" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="88e9d13e-eec3-4aa3-9644-1d70e62f1cdd" name="Changes" comment="" />
+      <created>1796124935164</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796124935164</updated>
+      <workItem from="1796124936198" duration="1727000" />
+      <workItem from="1796198132416" duration="6392000" />
+      <workItem from="1796214651341" duration="7837000" />
+      <workItem from="1796237761378" duration="843000" />
+      <workItem from="1796238616367" duration="2525000" />
+      <workItem from="1796283834319" duration="903000" />
+      <workItem from="1796284780379" duration="5790000" />
+      <workItem from="1796322031382" duration="3294000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/customers/src/main/java/se/yrgo/CustomerApplication.java</url>
+          <line>9</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/java/se/yrgo/domain/Main.java</url>
+          <line>13</line>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/invoice/src/main/java/se/yrgo/InvoiceApplication.java</url>
+          <line>10</line>
+          <option name="timeStamp" value="3" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>
