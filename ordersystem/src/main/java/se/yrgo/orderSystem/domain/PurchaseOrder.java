@@ -2,7 +2,6 @@ package se.yrgo.orderSystem.domain;
 
 import jakarta.persistence.*;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -24,20 +23,17 @@ public class PurchaseOrder {
     @Enumerated(EnumType.STRING)
     private OrderStatus status;
 
-    private BigDecimal totalPrice = BigDecimal.ZERO;
-
     @OneToMany(mappedBy = "purchaseOrder", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     private List<PurchaseOrderLine> purchaseOrderLineList = new ArrayList<>();
 
     public PurchaseOrder() {
     }
 
-    public PurchaseOrder(Supplier supplier, LocalDate orderDate, LocalDate eta, BigDecimal totalPrice) {
+    public PurchaseOrder(Supplier supplier, LocalDate orderDate, LocalDate eta) {
         this.supplier = supplier;
         this.orderDate = orderDate;
         this.eta = eta;
         this.status = OrderStatus.ORDERED;
-        this.totalPrice = totalPrice;
     }
 
     public void allocateSupplier(Supplier supplier) {
@@ -69,10 +65,6 @@ public class PurchaseOrder {
         return status;
     }
 
-    public BigDecimal getTotalPrice() {
-        return totalPrice;
-    }
-
     public List<PurchaseOrderLine> getPurchaseOrderLineList() {
         return purchaseOrderLineList;
     }
@@ -91,9 +83,5 @@ public class PurchaseOrder {
 
     public void setStatus(OrderStatus status) {
         this.status = status;
-    }
-
-    public void setTotalPrice(BigDecimal totalPrice) {
-        this.totalPrice = totalPrice;
     }
 }

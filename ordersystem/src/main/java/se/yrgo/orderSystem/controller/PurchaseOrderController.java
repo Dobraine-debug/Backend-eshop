@@ -44,8 +44,6 @@ public class PurchaseOrderController {
         order.setSupplier(supplier);
         order.setOrderDate(orderDate);
         order.setEta(eta);
-        // The total price is accumulated by each order line, that adds itself to the order.
-        order.setTotalPrice(BigDecimal.ZERO);
         order.setStatus(OrderStatus.ORDERED);
 
         PurchaseOrder savedOrder = purchaseOrderService.createPurchaseOrder(order);
@@ -55,7 +53,6 @@ public class PurchaseOrderController {
                 savedOrder.getSupplier(),
                 savedOrder.getOrderDate(),
                 savedOrder.getEta(),
-                savedOrder.getTotalPrice(),
                 savedOrder.getStatus(),
                 new ArrayList<>()
         );
@@ -72,7 +69,6 @@ public class PurchaseOrderController {
                         order.getSupplier(),
                         order.getOrderDate(),
                         order.getEta(),
-                        order.getTotalPrice(),
                         order.getStatus(),
                         new ArrayList<>())).toList();
 
@@ -92,7 +88,6 @@ public class PurchaseOrderController {
                 order.getSupplier(),
                 order.getOrderDate(),
                 order.getEta(),
-                order.getTotalPrice(),
                 order.getStatus(),
                 order.getPurchaseOrderLineList()
         );
@@ -110,7 +105,6 @@ public class PurchaseOrderController {
                         order.getSupplier(),
                         order.getOrderDate(),
                         order.getEta(),
-                        order.getTotalPrice(),
                         order.getStatus(),
                         order.getPurchaseOrderLineList())).toList();
 
@@ -127,7 +121,6 @@ public class PurchaseOrderController {
                         order.getSupplier(),
                         order.getOrderDate(),
                         order.getEta(),
-                        order.getTotalPrice(),
                         order.getStatus(),
                         order.getPurchaseOrderLineList())).toList();
 

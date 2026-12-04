@@ -4,7 +4,6 @@ import se.yrgo.orderSystem.domain.OrderStatus;
 import se.yrgo.orderSystem.domain.PurchaseOrderLine;
 import se.yrgo.orderSystem.domain.Supplier;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -13,7 +12,6 @@ public class PurchaseOrderDto {
     private Supplier supplier;
     private LocalDate orderDate;
     private LocalDate eta;
-    private BigDecimal totalPrice;
     private OrderStatus status;
 
     private List<PurchaseOrderLine> purchaseOrderLineList;
@@ -21,12 +19,11 @@ public class PurchaseOrderDto {
     public PurchaseOrderDto() {
     }
 
-    public PurchaseOrderDto(Long id, Supplier supplier, LocalDate orderDate, LocalDate eta, BigDecimal totalPrice, OrderStatus status, List<PurchaseOrderLine> purchaseOrderLineList) {
+    public PurchaseOrderDto(Long id, Supplier supplier, LocalDate orderDate, LocalDate eta, OrderStatus status, List<PurchaseOrderLine> purchaseOrderLineList) {
         this.id = id;
         this.supplier = supplier;
         this.orderDate = orderDate;
         this.eta = eta;
-        this.totalPrice = totalPrice;
         this.status = status;
         this.purchaseOrderLineList = purchaseOrderLineList;
     }
@@ -47,10 +44,6 @@ public class PurchaseOrderDto {
         return status;
     }
 
-    public BigDecimal getTotalPrice() {
-        return totalPrice;
-    }
-
     public LocalDate getEta() {
         return eta;
     }
@@ -69,10 +62,6 @@ public class PurchaseOrderDto {
 
     public void setStatus(OrderStatus status) {
         this.status = status;
-    }
-
-    public void setTotalPrice(BigDecimal totalPrice) {
-        this.totalPrice = totalPrice;
     }
 
     public void setEta(LocalDate eta) {

@@ -40,7 +40,6 @@ public class PurchaseOrderLineController {
         PurchaseOrderLine line = new PurchaseOrderLine();
         line.setArticleId(articleId);
         line.setQuantity(quantity);
-        // The price is set in the OrderlineService by calling Warehouse service.
 
         // Connect both sides of the relationship
         purchaseOrder.addPurchaseOrderLine(line);
@@ -48,19 +47,13 @@ public class PurchaseOrderLineController {
         // Save the new order line
         PurchaseOrderLine savedLine = lineService.createPurchaseOrderLine(line);
 
-        // Calculate and update order total
-        BigDecimal articleUnitPrice = new BigDecimal(line.getQuantity());
-        BigDecimal linePrice = line.getUnitPrice().multiply(articleUnitPrice);
-        purchaseOrder.setTotalPrice(purchaseOrder.getTotalPrice().add(linePrice));
-
         // Save updated order
         orderService.createPurchaseOrder(purchaseOrder);
 
         PurchaseOrderLineDto response = new PurchaseOrderLineDto(
                 savedLine.getId(),
                 savedLine.getArticleId(),
-                savedLine.getQuantity(),
-                savedLine.getUnitPrice());
+                savedLine.getQuantity());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
 
@@ -79,9 +72,7 @@ public class PurchaseOrderLineController {
         PurchaseOrderLineDto response = new PurchaseOrderLineDto(
                 orderLine.getId(),
                 orderLine.getArticleId(),
-                orderLine.getQuantity(),
-                orderLine.getUnitPrice()
-        );
+                orderLine.getQuantity());
 
         return ResponseEntity.ok(response);
     }
