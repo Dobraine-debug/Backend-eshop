@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<link rel="stylesheet" th:href="@{/styles.css}">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="navbar" th:if="${categories}">
+  <img th:src="@{/images/backend_store.png}">
+  <div th:each="category: ${categories}" class="dropdown">
+    <button class="dropbtn"><a th:text="${category.name}" th:href="@{/store/category/{category}(category=${category.name})}"></a></button>
+    <div class="dropdown-content">
+      <a th:each="subcategory : ${category.subcategories}" th:href="@{/store/subcategory/{subcategory}(subcategory=${subcategory.name})}"><span th:text="${subcategory.name}"></span></a>
+    </div>
+  </div>
+</div>
+<table th:if="${products}">
+  <tr>
+    <th>Name</th>
+    <th>Sub-category</th>
+    <th>Price</th>
+  </tr>
+  <tr th:each="product : ${products}">
+    <td th:text="${product.name}"></td>
+    <td th:text="${product.subcategory}"></td>
+    <td th:text="${product.price}"></td>
+  </tr>
+</table>
+
+</body>
+</html>
