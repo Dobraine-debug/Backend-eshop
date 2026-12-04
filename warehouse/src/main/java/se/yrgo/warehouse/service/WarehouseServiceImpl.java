@@ -68,4 +68,16 @@ public class WarehouseServiceImpl implements WarehouseService {
     public SubCategory createSubCategory(SubCategory subCategory) {
         return subCategoryData.save(subCategory);
     }
+
+    @Override
+    public List<Product> findProductByCategory(String category) {
+        Category search = categoryData.findCategoryByName(category);
+        return productData.getAllByCategory(search);
+    }
+
+    @Override
+    public List<Product> findProductBySubcategory(String subcategory) {
+        SubCategory search = subCategoryData.findSubCategoryByName(subcategory);
+        return productData.getAllBySubcategory(search);
+    }
 }

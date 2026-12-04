@@ -1,6 +1,7 @@
 package se.yrgo.warehouse.controller;
 
 import se.yrgo.warehouse.data.dto.CategoryDto;
+import se.yrgo.warehouse.data.dto.ProductDto;
 import se.yrgo.warehouse.data.dto.SubcategoryDto;
 import se.yrgo.warehouse.domain.Category;
 import se.yrgo.warehouse.domain.Product;
@@ -70,5 +71,41 @@ public class WarehouseController {
         SubCategory subCategory = optSubCategory.get();
         subCategory.setCategory(category);
         service.createSubCategory(subCategory);
+    }
+
+    @GetMapping("/category/{category}")
+    List<ProductDto> getProductsByCategory(@PathVariable String category){
+        List<Product> results = service.findProductByCategory(category);
+        List<ProductDto> products = new ArrayList<>();
+        for(Product result : results){
+            ProductDto product = new ProductDto();
+            product.setId(result.getId());
+            product.setName(result.getName());
+            product.setCategory(result.getCategory().getName());
+            product.setSubcategory(result.getSubcategory().getName());
+            product.setPrice(result.getPrice());
+            product.setShelf(result.getShelf().getId().toString());
+            product.setInStock(result.getInStock());
+            products.add(product);
+        }
+        return products;
+    }
+
+    @GetMapping("/subcategory/{subcategory}")
+    List<ProductDto> getProductsBySubcategory(@PathVariable String subcategory){
+        List<Product> results = service.findProductBySubcategory(subcategory);
+        List<ProductDto> products = new ArrayList<>();
+        for(Product result : results){
+            ProductDto product = new ProductDto();
+            product.setId(result.getId());
+            product.setName(result.getName());
+            product.setCategory(result.getCategory().getName());
+            product.setSubcategory(result.getSubcategory().getName());
+            product.setPrice(result.getPrice());
+            product.setShelf(result.getShelf().getId().toString());
+            product.setInStock(result.getInStock());
+            products.add(product);
+        }
+        return products;
     }
 }
