@@ -1,0 +1,41 @@
+INSERT INTO category(name) VALUES ('Games');
+INSERT INTO category(name) VALUES ('Electronics');
+INSERT INTO category(name) VALUES ('Home appliances');
+INSERT INTO category(name) VALUES ('Cellphones');
+INSERT INTO category(name) VALUES ('Computers');
+
+INSERT INTO sub_category(category_id, name) VALUES (1,'Action');
+INSERT INTO sub_category(category_id, name) VALUES (1,'Strategy');
+INSERT INTO sub_category(category_id, name) VALUES (1, 'Roleplaying');
+INSERT INTO sub_category(category_id, name) VALUES (1, 'Sports');
+INSERT INTO sub_category(category_id, name) VALUES (2, 'Construction tools');
+INSERT INTO sub_category(category_id, name) VALUES (2, 'Cables');
+INSERT INTO sub_category(category_id, name) VALUES (2, 'Kitchen machines');
+INSERT INTO sub_category(category_id, name) VALUES (3, 'Air conditioners');
+INSERT INTO sub_category(category_id, name) VALUES (3, 'Vacuum cleaners');
+INSERT INTO sub_category(category_id, name) VALUES (4, 'Apple');
+INSERT INTO sub_category(category_id, name) VALUES (4, 'Android');
+INSERT INTO sub_category(category_id, name) VALUES (5, 'Gaming computers');
+INSERT INTO sub_category(category_id, name) VALUES (5, 'Work computers');
+INSERT INTO sub_category(category_id, name) VALUES (5, 'Laptops');
+
+INSERT INTO shelf(capacity, space, location, available) VALUES (100, 50, 'Warehouse 1', 1);
+INSERT INTO shelf(capacity, space, location, available) VALUES (150, 20, 'Warehouse 1', 1);
+INSERT INTO shelf(capacity, space, location, available) VALUES (80, 10, 'Warehouse 2', 1);
+INSERT INTO shelf(capacity, space, location, available) VALUES (300, 40, 'Warehouse 3', 1);
+INSERT INTO shelf(capacity, space, location, available) VALUES (50, 0, 'Warehouse 4', 0);
+
+INSERT INTO product(name, category_id, subcategory_id, price, shelf_id, in_stock) VALUES ('Action Bob', 1, 1, 700, 1, 100);
+INSERT INTO product(name, category_id, subcategory_id, price, shelf_id, in_stock) VALUES ('World War 5', 1, 2, 650, 1, 100);
+INSERT INTO product(name, category_id, subcategory_id, price, shelf_id, in_stock) VALUES ('Labyrinths & Lamiae', 1, 3, 799, 1, 100);
+INSERT INTO product(name, category_id, subcategory_id, price, shelf_id, in_stock) VALUES ('X-treme Dodgeball', 1, 4, 899, 1, 100);
+INSERT INTO product(name, category_id, subcategory_id, price, shelf_id, in_stock) VALUES ('Mjolnir-5000 construction hammer', 5, 5, 3000, 1, 100);
+INSERT INTO product(name, category_id, subcategory_id, price, shelf_id, in_stock) VALUES ('Benson 2km ultra cable', 2, 6, 4999, 1, 100);
+INSERT INTO product(name, category_id, subcategory_id, price, shelf_id, in_stock) VALUES ('Ultra action blender', 2, 7, 800, 1, 100);
+INSERT INTO product(name, category_id, subcategory_id, price, shelf_id, in_stock) VALUES ('Hurricane air conditioner', 3, 8, 5050, 1, 100);
+INSERT INTO product(name, category_id, subcategory_id, price, shelf_id, in_stock) VALUES ('Mega Vacuum home edition', 3, 9, 799, 1, 100);
+INSERT INTO product(name, category_id, subcategory_id, price, shelf_id, in_stock) VALUES ('Apple 99iFruit', 4, 10, 2000, 1, 100);
+INSERT INTO product(name, category_id, subcategory_id, price, shelf_id, in_stock) VALUES ('Android T-800', 4, 11, 1999, 1, 100);
+INSERT INTO product(name, category_id, subcategory_id, price, shelf_id, in_stock) VALUES ('GMR-Computer 5000', 5, 12, 40000, 1, 100);
+INSERT INTO product(name, category_id, subcategory_id, price, shelf_id, in_stock) VALUES ('Office computer Beige edition', 5, 13, 25000, 1, 100);
+INSERT INTO product(name, category_id, subcategory_id, price, shelf_id, in_stock) VALUES ('Porta-bot', 5, 14, 30000, 1, 100);

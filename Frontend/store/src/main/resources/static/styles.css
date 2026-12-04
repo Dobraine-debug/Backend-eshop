@@ -9,6 +9,11 @@
     margin-top: -10px;
 }
 
+body{
+    background-image: url("images/gears.gif");
+    background-attachment: fixed;
+    background-repeat: repeat;
+}
 /* Links inside the navbar */
 .navbar a {
     float: left;
