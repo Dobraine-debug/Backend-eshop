@@ -33,8 +33,13 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
     }
 
     @Override
-    public List<PurchaseOrder> getBySupplierId(Long id) {
-        return repository.findBySupplierId(id);
+    public List<PurchaseOrder> getByEmployeeId(Long employeeId) {
+        return repository.findByEmployeeId(employeeId);
+    }
+
+    @Override
+    public List<PurchaseOrder> getBySupplierId(Long supplierId) {
+        return repository.findBySupplierId(supplierId);
     }
 
     @Override

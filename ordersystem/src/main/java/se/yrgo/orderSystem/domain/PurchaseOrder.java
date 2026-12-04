@@ -11,6 +11,7 @@ public class PurchaseOrder {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
+    private Long employeeId;
 
     // supplier_id as a foreign key (refers to Supplier table)
     @ManyToOne
@@ -29,7 +30,8 @@ public class PurchaseOrder {
     public PurchaseOrder() {
     }
 
-    public PurchaseOrder(Supplier supplier, LocalDate orderDate, LocalDate eta) {
+    public PurchaseOrder(Long employeeId, Supplier supplier, LocalDate orderDate, LocalDate eta) {
+        this.employeeId = employeeId;
         this.supplier = supplier;
         this.orderDate = orderDate;
         this.eta = eta;
@@ -47,6 +49,10 @@ public class PurchaseOrder {
 
     public Long getId() {
         return id;
+    }
+
+    public Long getEmployeeId() {
+        return employeeId;
     }
 
     public Supplier getSupplier() {
@@ -67,6 +73,10 @@ public class PurchaseOrder {
 
     public List<PurchaseOrderLine> getPurchaseOrderLineList() {
         return purchaseOrderLineList;
+    }
+
+    public void setEmployeeId(Long employeeId) {
+        this.employeeId = employeeId;
     }
 
     public void setSupplier(Supplier supplier) {

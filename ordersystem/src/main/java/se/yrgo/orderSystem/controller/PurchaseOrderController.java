@@ -26,21 +26,30 @@ public class PurchaseOrderController {
         this.supplierService = supplierService;
     }
 
-    @PostMapping(value = "/purchase-orders", params = "supplierId")
-    public ResponseEntity<PurchaseOrderDto> createPurchaseOrder(@RequestParam Long supplierId) {
+    @PostMapping(value = "/purchase-orders", params = {"employeeId", "supplierId"})
+    public ResponseEntity<PurchaseOrderDto> createPurchaseOrder(@RequestParam Long employeeId,
+                                                                @RequestParam Long supplierId) {
 
+        // Check that the supplier exists
         Optional<Supplier> maybeSupplier = supplierService.getById(supplierId);
-
         if (maybeSupplier.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
+
         Supplier supplier = maybeSupplier.get();
+
+        // Check that the employee exists
+        // Optional<Employee> maybeEmployee = service.getById(employeeId)
+        if (employeeId == null) {
+            return ResponseEntity.notFound().build();
+        }
 
         PurchaseOrder order = new PurchaseOrder();
 
         LocalDate orderDate = LocalDate.now();
         LocalDate eta = orderDate.plusDays(7);
 
+        order.setEmployeeId(employeeId);
         order.setSupplier(supplier);
         order.setOrderDate(orderDate);
         order.setEta(eta);
@@ -50,6 +59,7 @@ public class PurchaseOrderController {
 
         PurchaseOrderDto response = new PurchaseOrderDto(
                 savedOrder.getId(),
+                savedOrder.getEmployeeId(),
                 savedOrder.getSupplier(),
                 savedOrder.getOrderDate(),
                 savedOrder.getEta(),
@@ -66,6 +76,7 @@ public class PurchaseOrderController {
                 .stream()
                 .map(order -> new PurchaseOrderDto(
                         order.getId(),
+                        order.getEmployeeId(),
                         order.getSupplier(),
                         order.getOrderDate(),
                         order.getEta(),
@@ -85,12 +96,30 @@ public class PurchaseOrderController {
 
         PurchaseOrderDto response = new PurchaseOrderDto(
                 order.getId(),
+                order.getEmployeeId(),
                 order.getSupplier(),
                 order.getOrderDate(),
                 order.getEta(),
                 order.getStatus(),
                 order.getPurchaseOrderLineList()
         );
+
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping(value = "/purchase-orders", params = "employeeId")
+    public ResponseEntity<List<PurchaseOrderDto>> getByEmployeeId(@RequestParam Long employeeId) {
+        List<PurchaseOrder> orderList = purchaseOrderService.getByEmployeeId(employeeId);
+
+        List<PurchaseOrderDto> response = orderList.stream()
+                .map(order -> new PurchaseOrderDto(
+                        order.getId(),
+                        order.getEmployeeId(),
+                        order.getSupplier(),
+                        order.getOrderDate(),
+                        order.getEta(),
+                        order.getStatus(),
+                        order.getPurchaseOrderLineList())).toList();
 
         return ResponseEntity.ok(response);
     }
@@ -102,6 +131,7 @@ public class PurchaseOrderController {
         List<PurchaseOrderDto> response = orderList.stream()
                 .map(order -> new PurchaseOrderDto(
                         order.getId(),
+                        order.getEmployeeId(),
                         order.getSupplier(),
                         order.getOrderDate(),
                         order.getEta(),
@@ -118,6 +148,7 @@ public class PurchaseOrderController {
         List<PurchaseOrderDto> response = orderList.stream()
                 .map(order -> new PurchaseOrderDto(
                         order.getId(),
+                        order.getEmployeeId(),
                         order.getSupplier(),
                         order.getOrderDate(),
                         order.getEta(),

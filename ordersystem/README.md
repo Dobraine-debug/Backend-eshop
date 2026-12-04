@@ -4,9 +4,10 @@
 
 | METHOD | ENDPOINT                                    | DESCRIPTION                        |
 |--------|---------------------------------------------|------------------------------------|
-| POST   | /purchase-orders?supplierId=1               | Create a new purchase order        |
+| POST   | /purchase-orders?employeeId=1&supplierId=1  | Create a new purchase order        |
 | GET    | /purchase-orders                            | Get all purchase orders            |
 | GET    | /purchase-orders/{id}                       | Get a purchase order by id         |
+| GET    | /purchase-orders?employeeId=1               | Get purchase orders by employee id |
 | GET    | /purchase-orders?supplierId=1               | Get purchase orders by supplier id |
 | GET    | /purchase-orders?date=YYYY-MM-DD            | Get purchase orders by order date  |
 | PUT    | /purchase-orders/{id}/status?status=SHIPPED | Update status for a purchase order |

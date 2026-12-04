@@ -9,6 +9,7 @@ import java.util.List;
 
 public class PurchaseOrderDto {
     private Long id;
+    private Long employeeId;
     private Supplier supplier;
     private LocalDate orderDate;
     private LocalDate eta;
@@ -19,8 +20,9 @@ public class PurchaseOrderDto {
     public PurchaseOrderDto() {
     }
 
-    public PurchaseOrderDto(Long id, Supplier supplier, LocalDate orderDate, LocalDate eta, OrderStatus status, List<PurchaseOrderLine> purchaseOrderLineList) {
+    public PurchaseOrderDto(Long id, Long employeeId, Supplier supplier, LocalDate orderDate, LocalDate eta, OrderStatus status, List<PurchaseOrderLine> purchaseOrderLineList) {
         this.id = id;
+        this.employeeId = employeeId;
         this.supplier = supplier;
         this.orderDate = orderDate;
         this.eta = eta;
@@ -30,6 +32,10 @@ public class PurchaseOrderDto {
 
     public Long getId() {
         return id;
+    }
+
+    public Long getEmployeeId() {
+        return employeeId;
     }
 
     public Supplier getSupplier() {
@@ -50,6 +56,10 @@ public class PurchaseOrderDto {
 
     public List<PurchaseOrderLine> getPurchaseOrderLineList() {
         return purchaseOrderLineList;
+    }
+
+    public void setEmployeeId(Long employeeId) {
+        this.employeeId = employeeId;
     }
 
     public void setSupplier(Supplier supplier) {

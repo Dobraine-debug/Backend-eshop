@@ -29,13 +29,19 @@ public class PurchaseOrderLineController {
                                                                         @RequestParam Long articleId,
                                                                         @RequestParam int quantity) {
 
+        // Check that the order exists
         Optional<PurchaseOrder> maybePurchaseOrder = orderService.getById(purchaseOrderId);
-
         if (maybePurchaseOrder.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
 
         PurchaseOrder purchaseOrder = maybePurchaseOrder.get();
+
+        // Check that the article exists
+        // Optional<Article> maybeArticle = service.getById(articleId)
+        if (articleId == null) {
+            return ResponseEntity.notFound().build();
+        }
 
         PurchaseOrderLine line = new PurchaseOrderLine();
         line.setArticleId(articleId);

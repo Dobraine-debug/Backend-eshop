@@ -12,8 +12,8 @@ import java.time.LocalDate;
 import java.util.List;
 
 public interface PurchaseOrderRepository extends JpaRepository<PurchaseOrder, Long> {
-    List<PurchaseOrder> findBySupplierId(Long id);
-
+    List<PurchaseOrder> findBySupplierId(Long supplierId);
+    List<PurchaseOrder> findByEmployeeId(Long employeeId);
     List<PurchaseOrder> findByOrderDate(LocalDate date);
 
     @Modifying(

@@ -11,7 +11,8 @@ public interface PurchaseOrderService {
     PurchaseOrder createPurchaseOrder(PurchaseOrder purchaseOrder);
     List<PurchaseOrder> getAll();
     Optional<PurchaseOrder> getById(Long id);
-    List<PurchaseOrder> getBySupplierId(Long id);
+    List<PurchaseOrder> getByEmployeeId(Long employeeId);
+    List<PurchaseOrder> getBySupplierId(Long supplierId);
     List<PurchaseOrder> getByOrderDate(LocalDate date);
     int updateStatus(OrderStatus status, Long id);
 }
