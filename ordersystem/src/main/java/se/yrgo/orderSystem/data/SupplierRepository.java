@@ -1,8 +1,10 @@
 package se.yrgo.orderSystem.data;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Repository;
+import se.yrgo.orderSystem.domain.Supplier;
 
-@Repository
-public interface SupplierRepository extends JpaRepository {
+import java.util.List;
+
+public interface SupplierRepository extends JpaRepository<Supplier, Long> {
+    List<Supplier> findByName(String name);
 }

@@ -3,6 +3,8 @@ package se.yrgo.orderSystem.domain;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
+
 @Entity
 public class PurchaseOrderLine {
     @Id
@@ -16,13 +18,15 @@ public class PurchaseOrderLine {
 
     private Long articleId;
     private int quantity;
+    private BigDecimal unitPrice = BigDecimal.ZERO;
 
     public PurchaseOrderLine() {
     }
 
-    public PurchaseOrderLine(Long articleId, int quantity) {
+    public PurchaseOrderLine(Long articleId, int quantity, BigDecimal unitPrice) {
         this.articleId = articleId;
         this.quantity = quantity;
+        this.unitPrice = unitPrice;
     }
 
     public Long getId() {
@@ -51,5 +55,13 @@ public class PurchaseOrderLine {
 
     public void setQuantity(int quantity) {
         this.quantity = quantity;
+    }
+
+    public BigDecimal getUnitPrice() {
+        return unitPrice;
+    }
+
+    public void setUnitPrice(BigDecimal unitPrice) {
+        this.unitPrice = unitPrice;
     }
 }

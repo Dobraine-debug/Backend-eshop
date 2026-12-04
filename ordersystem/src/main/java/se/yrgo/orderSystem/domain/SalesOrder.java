@@ -16,7 +16,7 @@ public class SalesOrder {
     private Long customerId;
     private LocalDate orderDate;
     private LocalDate eta;
-    private BigDecimal totalPrice;
+    private BigDecimal totalPrice = BigDecimal.ZERO;
 
     @Enumerated(EnumType.STRING)
     private OrderStatus status;
