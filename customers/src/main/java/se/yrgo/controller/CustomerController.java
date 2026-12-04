@@ -1,14 +1,16 @@
 package se.yrgo.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import se.yrgo.domain.Customer;
 import se.yrgo.service.CustomerService;
+
+import java.net.http.HttpResponse;
 import java.util.List;
 
 @RestController
-@ResponseStatus
 @RequestMapping("/customers")
 public class CustomerController {
     private final CustomerService customerService;
@@ -32,6 +34,7 @@ public class CustomerController {
     }
 
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     public Customer create(@RequestBody Customer customer) {
         return customerService.createNewCustomer(customer);
     }

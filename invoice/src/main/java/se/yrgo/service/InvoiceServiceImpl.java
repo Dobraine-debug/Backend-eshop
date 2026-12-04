@@ -16,7 +16,7 @@ import java.util.List;
 @Service
 public class InvoiceServiceImpl implements InvoiceService {
     private InvoiceRepository invoiceRepo;
-    private final RestClient customerClient = RestClient.create("http://localhost:8080");
+    private final RestClient customerClient = RestClient.create("http://localhost:8081");
 
     public InvoiceServiceImpl(InvoiceRepository invoiceRepo) {
         this.invoiceRepo = invoiceRepo;
