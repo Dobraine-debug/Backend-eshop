@@ -41,7 +41,7 @@ public class InvoiceServiceImpl implements InvoiceService {
     public Invoice createNewInvoice(Invoice invoice) {
         try {
             customerClient.get()
-                    .uri("/customers/search/{id}", invoice.getCustomerId())
+                    .uri("/customers/{id}", invoice.getCustomerId())
                     .retrieve()
                     .toBodilessEntity();
         } catch (HttpClientErrorException.NotFound e) {

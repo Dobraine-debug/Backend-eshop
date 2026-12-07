@@ -53,11 +53,11 @@ curl http://localhost:8082/invoices
 ````
 Get invoice by invoice id:
 ````
-curl http://localhost:8082/invoices/search/1
+curl http://localhost:8082/invoices/1
 ````
 Get invoices by customer id:
 ````
-curl http://localhost:8082/invoices/search/customer/1
+curl http://localhost:8082/invoices/customer/1
 ````
 Create new invoice:
 ````
@@ -67,7 +67,7 @@ curl -X POST http://localhost:8082/invoices \
 ````
 Get invoices by status:
 ````
-curl http://localhost:8082/invoices/search/status/OVERDUE
+curl http://localhost:8082/invoices/status/OVERDUE
 ````
 Update invoice details:
 ````

@@ -20,12 +20,12 @@ public class InvoiceController {
         return invoiceService.getAllInvoices();
     }
 
-    @GetMapping("/search/{id}")
+    @GetMapping("/{id}")
     public Invoice getInvoiceById(@PathVariable Long id) {
        return invoiceService.getInvoiceById(id);
     }
 
-    @GetMapping("/search/customer/{customerId}")
+    @GetMapping("/customer/{customerId}")
     public List<Invoice> findInvoicesByCustomerId(@PathVariable Long customerId) {
         return invoiceService.findInvoicesByCustomerId(customerId);
     }
@@ -35,7 +35,7 @@ public class InvoiceController {
         return invoiceService.createNewInvoice(invoice);
     }
 
-    @GetMapping("/search/status/{status}")
+    @GetMapping("/status/{status}")
     public List<Invoice> getInvoiceByStatus(@PathVariable Invoice.InvoiceStatus status) {
         return invoiceService.getInvoiceByStatus(status);
     }
