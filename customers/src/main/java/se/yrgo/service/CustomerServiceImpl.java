@@ -16,13 +16,11 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public List<Customer> getAllCustomers() {
-        return customerRepo.findAll();
-    }
-
-    @Override
-    public List<Customer> searchCustomerByName(String name) {
-        return customerRepo.getByName(name);
+    public List<Customer> getCustomerByName(String name) {
+        if (name == null || name.isBlank()) {
+            return customerRepo.findAll();
+        }
+        return customerRepo.findByNameContainingIgnoreCase(name.trim());
     }
 
     @Override

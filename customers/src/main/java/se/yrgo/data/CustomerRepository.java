@@ -9,7 +9,7 @@ import java.util.Optional;
 
 @Repository
 public interface CustomerRepository extends JpaRepository<Customer, Long> {
-    List<Customer> getByName(String name);
+    List<Customer> findByNameContainingIgnoreCase(String name);
     boolean existsByEmail(String email);
     Optional<Customer> findByEmail(String email);
 }

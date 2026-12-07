@@ -7,11 +7,13 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="project" />
+        <module name="project (2)" />
         <module name="project (1)" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
       <module name="customers" target="21" />
+      <module name="employee" target="21" />
       <module name="warehouse" target="21" />
     </bytecodeTargetLevel>
   </component>
@@ -20,6 +22,7 @@
       <module name="customers" options="-parameters" />
       <module name="project" options="-parameters" />
       <module name="project (1)" options="-parameters" />
+      <module name="project (2)" options="-parameters" />
       <module name="warehouse" options="-parameters" />
     </option>
   </component>

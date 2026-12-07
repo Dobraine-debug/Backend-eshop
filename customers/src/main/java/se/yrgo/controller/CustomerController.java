@@ -18,19 +18,14 @@ public class CustomerController {
     @Autowired
     public CustomerController(CustomerService customerService) { this.customerService = customerService; }
 
-    @GetMapping
-    public List<Customer> getAllCustomer() {
-        return customerService.getAllCustomers();
-    }
-
-    @GetMapping("/search/{id}")
+    @GetMapping("/{id}")
     public Customer getById(@PathVariable Long id) {
         return customerService.searchCustomerById(id);
     }
 
-    @GetMapping("/search/name")
-        public List<Customer> getByName(@RequestParam String name) {
-        return customerService.searchCustomerByName(name);
+    @GetMapping
+        public List<Customer> getByName(@RequestParam(required = false) String name) {
+        return customerService.getCustomerByName(name);
     }
 
     @PostMapping

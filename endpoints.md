@@ -15,11 +15,11 @@ curl http://localhost:8081/customers
 ````
 Get customer by customer id:
 ````
-curl http://localhost:8081/customers/search/1
+curl http://localhost:8081/customers/1
 ````
 Get customer by name:
 ````
-curl http://localhost:8081/customers/search/name?name=Anna+Svensson
+curl http://localhost:8081/customers?name=Anna+Svensson
 ````
 Create new customer:
 ````
