@@ -80,4 +80,16 @@ public class WarehouseServiceImpl implements WarehouseService {
         SubCategory search = subCategoryData.findSubCategoryByName(subcategory);
         return productData.getAllBySubcategory(search);
     }
+
+    @Override
+    public Optional<Product> findProductById(Long id) {
+        Optional<Product> product = productData.findById(id);
+        return product;
+    }
+
+    @Override
+    public List<Product> searchProducts(String search) {
+        List<Product> products = productData.searchProducts(search);
+        return products;
+    }
 }

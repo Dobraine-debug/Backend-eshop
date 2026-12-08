@@ -86,6 +86,7 @@ public class WarehouseController {
             product.setPrice(result.getPrice());
             product.setShelf(result.getShelf().getId().toString());
             product.setInStock(result.getInStock());
+            product.setDescription(result.getDescription());
             products.add(product);
         }
         return products;
@@ -104,6 +105,43 @@ public class WarehouseController {
             product.setPrice(result.getPrice());
             product.setShelf(result.getShelf().getId().toString());
             product.setInStock(result.getInStock());
+            product.setDescription(result.getDescription());
+            products.add(product);
+        }
+        return products;
+    }
+
+    @GetMapping("product/{product}")
+    ProductDto getProduct(@PathVariable Long product){
+        Product result = service.findProductById(product)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Product with id " + product + " not found"));
+        ProductDto dto = new ProductDto();
+        dto.setId(result.getId());
+        dto.setName(result.getName());
+        dto.setCategory(result.getCategory().getName());
+        dto.setSubcategory(result.getSubcategory().getName());
+        dto.setPrice(result.getPrice());
+        dto.setShelf(result.getShelf().getId().toString());
+        dto.setInStock(result.getInStock());
+        dto.setDescription(result.getDescription());
+        return dto;
+    }
+
+    @GetMapping("/search/{searchText}")
+    List<ProductDto> searchProducts(@PathVariable String searchText){
+        List<Product> results = service.searchProducts(searchText);
+        List<ProductDto> products = new ArrayList<>();
+        for(Product result : results){
+            ProductDto product = new ProductDto();
+            product.setId(result.getId());
+            product.setName(result.getName());
+            product.setCategory(result.getCategory().getName());
+            product.setSubcategory(result.getSubcategory().getName());
+            product.setPrice(result.getPrice());
+            product.setShelf(result.getShelf().getId().toString());
+            product.setInStock(result.getInStock());
+            product.setDescription(result.getDescription());
             products.add(product);
         }
         return products;
