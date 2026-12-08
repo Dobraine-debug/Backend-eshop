@@ -6,11 +6,11 @@ import jakarta.persistence.*;
 @Entity
 public class PurchaseOrderLine {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "purchase_order_id")
+    @JoinColumn(name = "purchase_order")
     @JsonIgnore
     private PurchaseOrder purchaseOrder;
 
