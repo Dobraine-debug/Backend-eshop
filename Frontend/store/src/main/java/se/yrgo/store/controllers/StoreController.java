@@ -1,7 +1,9 @@
 package se.yrgo.store.controllers;
 
 import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.data.repository.query.Param;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -19,6 +21,15 @@ public class StoreController {
         this.restClient = RestClient.builder()
                 .baseUrl("http://localhost:8090")
                 .build();
+    }
+
+    private boolean isAuthenticated() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null || AnonymousAuthenticationToken.class.
+                isAssignableFrom(authentication.getClass())) {
+            return false;
+        }
+        return authentication.isAuthenticated();
     }
 
     @RequestMapping("/store")
@@ -99,6 +110,18 @@ public class StoreController {
         model.addAttribute("searchText", searchText);
         return "search";
 
+    }
+    @RequestMapping("/profile")
+    public String login(Model model){
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String name = authentication.getName();
+        List<Category> categories = restClient.get()
+                .uri("/warehouse/categories")
+                .retrieve()
+                .body(new ParameterizedTypeReference<>() {});
+        model.addAttribute("categories", categories);
+        model.addAttribute("name", name);
+        return "profile";
     }
 
 
