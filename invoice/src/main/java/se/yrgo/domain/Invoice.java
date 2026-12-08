@@ -41,8 +41,7 @@ public class Invoice {
         this.customerId = customerId;
     }
 
-    public Invoice() {
-    }
+    public Invoice() {}
 
     public enum InvoiceStatus {PAID, PENDING, OVERDUE}
 }

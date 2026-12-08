@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.*;
 import se.yrgo.domain.Customer;
 import se.yrgo.service.CustomerService;
 
-import java.net.http.HttpResponse;
 import java.util.List;
 
 @RestController
