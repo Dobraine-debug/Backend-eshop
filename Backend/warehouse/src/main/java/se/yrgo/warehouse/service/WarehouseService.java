@@ -19,5 +19,7 @@ public interface WarehouseService {
     SubCategory createSubCategory(SubCategory subCategory);
     List<Product> findProductByCategory(String category);
     List<Product> findProductBySubcategory(String subcategory);
+    Optional<Product> findProductById(Long id);
+    List<Product> searchProducts(String search);
 
 }

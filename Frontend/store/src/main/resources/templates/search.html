@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<link rel="stylesheet" th:href="@{/styles.css}">
+<head>
+    <script src="https://kit.fontawesome.com/b45b4b47dc.js" crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <title th:text="${categoryName}"></title>
+</head>
+<body>
+<div class="topbar">
+    <form th:action="@{/store/search}" method="post" autocomplete="off">
+        <div><input type="text" placeholder="Search.." th:name="search" name="search">
+            <button type="submit" value="search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+    </form><button type="submit" value="search" class="user-button" th:onclick=""><i class="fa-solid fa-circle-user fa-2xl"></i>
+    <a th:href="@{/store/profile/customer-info}"><span sec:authorize="!isAuthenticated()">Login</span><span sec:authorize="isAuthenticated()">Profile</span></a></button></div>
+<div class="navbar" th:if="${categories}">
+    <div th:each="category: ${categories}" class="dropdown">
+        <button class="dropbtn"><a th:text="${category.name}" th:href="@{/store/category/{category}(category=${category.name})}"></a></button>
+        <div class="dropdown-content">
+            <a th:each="subcategory : ${category.subcategories}" th:href="@{/store/subcategory/{subcategory}(subcategory=${subcategory.name})}"><span th:text="${subcategory.name}"></span></a>
+        </div>
+    </div>
+</div>
+<div class="main-content">
+    <p th:if="${products.size() == 0}"><b>No results for search term "<span th:text="${searchText}"></span>"</b></p>
+    <p th:if="${products.size() > 0}"><b>Result for search term "<span th:text="${searchText}"></span>"</b></p><br>
+    <div class="content-box">
+    <a th:if="${products}" th:each="product : ${products}" th:href="@{/store/product/{id}(id=${product.id})}"><div class="product-box" >
+        <img th:src="@{/images/{image}.png(image=${product.id})}" width="100" height="100">
+        <b th:text="${product.name}" th:href="@{/store/product/{id}(id=${product.id})}"></b><br>
+        <b th:text="${product.price}"></b></div></a></div>
+</div>
+</body>
+</html>

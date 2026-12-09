@@ -19,6 +19,8 @@ public class Product {
     @JoinColumn
     private Shelf shelf;
     private int inStock;
+    @Column(length = 600)
+    private String description;
 
     public Product(){}
 
@@ -47,4 +49,8 @@ public class Product {
     public int getInStock() {return inStock;}
 
     public void setInStock(int inStock) {this.inStock = inStock;}
+
+    public String getDescription() { return description;}
+
+    public void setDescription(String description) {this.description = description;}
 }
