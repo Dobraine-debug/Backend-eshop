@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My invoices</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<main>
+    <h1>My invoices</h1>
+
+    <p th:if="${#lists.isEmpty(invoices)}">You have no invoices.</p>
+
+    <table th:unless="${#lists.isEmpty(invoices)}">
+        <thead>
+        <tr><th>Invoice</th><th>Amount</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="inv : ${invoices}">
+            <td th:text="${inv.id}"></td>
+            <td th:text="${inv.charge}"></td>
+            <td th:text="${inv.status}"></td>
+            <td>
+                <form th:if="${inv.status != 'PAID'}"
+                      th:action="@{/customer/invoices/{id}/pay(id=${inv.id})}"
+                      method="post">
+                    <button type="submit">Pay</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p><a th:href="@{/customer}">Back to customer login</a></p>
+</main>
+</body>
+</html>

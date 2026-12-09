@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, inital-scale=1">
+    <title>Employee login</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<main>
+    <h1>Employee</h1>
+    <p>Employee to login:</p>
+
+    <form th:action="@{/employee/select}" method="post">
+        <label for="employeeId">Employee</label>
+        <select id="employeeId" name="employeeId" required>
+            <option th:each="e : ${employees}" th:value="${e.id}" th:text="${e.name}"></option>
+        </select>
+        <button type="submit">Continue</button>
+    </form>
+</main>
+</body>
+</html>
