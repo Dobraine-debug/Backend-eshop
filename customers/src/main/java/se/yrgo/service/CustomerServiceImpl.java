@@ -51,7 +51,7 @@ public class CustomerServiceImpl implements CustomerService {
         }
 
         if (updatedCustomer.getName() != null) customer.setName(updatedCustomer.getName());
-        if (updatedCustomer.getAdress() != null) customer.setAdress(updatedCustomer.getAdress());
+        if (updatedCustomer.getAddress() != null) customer.setAddress(updatedCustomer.getAddress());
 
         return customerRepo.save(customer);
 

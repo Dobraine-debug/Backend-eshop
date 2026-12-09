@@ -25,13 +25,13 @@ Create new customer:
 ````
 curl -X POST http://localhost:8081/customers \
 -H "Content-Type: application/json" \
--d '{"name":"Test Customer","adress":"Testgatan 1, 111 22 Stockholm","email":"test@example.com"}'
+-d '{"name":"Test Customer","address":"Testgatan 1, 111 22 Stockholm","email":"test@example.com"}'
 ````
 Update customer info:
 ````
 curl -X PUT http://localhost:8081/customers/update/1 \
 -H "Content-Type: application/json" \
--d '{"name":"Anna Svensson", "adress":"Faktorsvägen 12, 967 51 Luleå", "email":"anna.svensson@example.com"}'
+-d '{"name":"Anna Svensson", "address":"Faktorsvägen 12, 967 51 Luleå", "email":"anna.svensson@example.com"}'
 ````
 
 # Invoice
