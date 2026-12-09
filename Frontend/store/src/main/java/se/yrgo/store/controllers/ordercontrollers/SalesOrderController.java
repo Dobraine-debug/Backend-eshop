@@ -4,7 +4,6 @@ import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.client.RestClient;
 
@@ -29,7 +28,7 @@ public class SalesOrderController {
                 .body(new ParameterizedTypeReference<>() {
                 });
         model.addAttribute("sales", sales);
-        return "sales";
+        return "order-templates/sales";
     }
 
     @GetMapping(value = "/sales", params = "id")
@@ -41,7 +40,7 @@ public class SalesOrderController {
 
         model.addAttribute("sales", List.of(sales));
 
-        return "sales";
+        return "order-templates/sales";
     }
 
     @GetMapping(value = "/sales", params = "customerId")
@@ -65,7 +64,7 @@ public class SalesOrderController {
             model.addAttribute("sales", sales);
         }
 
-        return "sales";
+        return "order-templates/sales";
     }
 
     @GetMapping(value = "/sales", params = "date")
@@ -88,6 +87,6 @@ public class SalesOrderController {
             model.addAttribute("sales", sales);
         }
 
-        return "sales";
+        return "order-templates/sales";
     }
 }

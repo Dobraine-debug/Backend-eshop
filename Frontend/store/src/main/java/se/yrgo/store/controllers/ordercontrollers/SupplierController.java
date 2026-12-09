@@ -25,6 +25,6 @@ public class SupplierController {
                 .retrieve()
                 .body(new ParameterizedTypeReference<>() {});
         model.addAttribute("suppliers", suppliers);
-        return "suppliers";
+        return "order-templates/suppliers";
     }
 }

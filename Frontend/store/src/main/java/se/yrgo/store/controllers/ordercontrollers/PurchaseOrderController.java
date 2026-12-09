@@ -29,7 +29,7 @@ public class PurchaseOrderController {
                 });
 
         model.addAttribute("purchases", purchases);
-        return "purchases";
+        return "order-templates/purchases";
     }
 
     @GetMapping(value = "/purchases", params = "id")
@@ -41,7 +41,7 @@ public class PurchaseOrderController {
 
         model.addAttribute("purchases", List.of(purchases));
 
-        return "purchases";
+        return "order-templates/purchases";
     }
 
     @GetMapping(value = "/purchases", params = "supplierId")
@@ -65,7 +65,7 @@ public class PurchaseOrderController {
             model.addAttribute("purchases", purchases);
         }
 
-        return "purchases";
+        return "order-templates/purchases";
     }
 
     @GetMapping(value = "/purchases", params = "employeeId")
@@ -89,7 +89,7 @@ public class PurchaseOrderController {
             model.addAttribute("purchases", purchases);
         }
 
-        return "purchases";
+        return "order-templates/purchases";
     }
 
     @GetMapping(value = "/purchases", params = "date")
@@ -112,6 +112,6 @@ public class PurchaseOrderController {
             model.addAttribute("purchases", purchases);
         }
 
-        return "purchases";
+        return "order-templates/purchases";
     }
 }
