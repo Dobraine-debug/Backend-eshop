@@ -19,7 +19,9 @@ public class SecurityConfiguration {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
         http.authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/profile").authenticated()
+                        .requestMatchers("/store/profile/customer-info").authenticated()
+                        .requestMatchers("/store/profile/order-status").authenticated()
+                        .requestMatchers("/store/profile/order-history").authenticated()
                         .anyRequest().permitAll())
                 .formLogin(withDefaults())
                 .httpBasic(withDefaults());
