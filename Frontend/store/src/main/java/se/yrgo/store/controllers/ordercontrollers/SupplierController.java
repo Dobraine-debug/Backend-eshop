@@ -14,7 +14,7 @@ public class SupplierController {
 
     public SupplierController(){
         this.restClient = RestClient.builder()
-                .baseUrl("http://localhost:8081")
+                .baseUrl("http://localhost:8085")
                 .build();
     }
 
