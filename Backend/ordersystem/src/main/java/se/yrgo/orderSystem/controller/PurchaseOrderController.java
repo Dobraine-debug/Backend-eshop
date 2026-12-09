@@ -7,6 +7,7 @@ import se.yrgo.orderSystem.domain.OrderStatus;
 import se.yrgo.orderSystem.domain.PurchaseOrder;
 import se.yrgo.orderSystem.domain.Supplier;
 import se.yrgo.orderSystem.dto.PurchaseOrderDto;
+import se.yrgo.orderSystem.dto.PurchaseOrderSummaryDto;
 import se.yrgo.orderSystem.service.PurchaseOrderService;
 import se.yrgo.orderSystem.service.SupplierService;
 
@@ -71,23 +72,26 @@ public class PurchaseOrderController {
     }
 
     @GetMapping("/purchase-orders")
-    public ResponseEntity<List<PurchaseOrderDto>> getAllPurchaseOrders() {
-        List<PurchaseOrderDto> orderList = purchaseOrderService.getAll()
+    public ResponseEntity<List<PurchaseOrderSummaryDto>> getAllPurchaseOrders() {
+
+        // Use purchase order summary dto (don't show the details aka order lines)
+        List<PurchaseOrderSummaryDto> orderList = purchaseOrderService.getAll()
                 .stream()
-                .map(order -> new PurchaseOrderDto(
+                .map(order -> new PurchaseOrderSummaryDto(
                         order.getId(),
                         order.getEmployeeId(),
                         order.getSupplier().getId(),
                         order.getOrderDate(),
                         order.getEta(),
-                        order.getStatus(),
-                        new ArrayList<>())).toList();
+                        order.getStatus())).toList();
 
         return ResponseEntity.ok(orderList);
     }
 
     @GetMapping("/purchase-orders/{id}")
     public ResponseEntity<PurchaseOrderDto> getById(@PathVariable Long id) {
+
+        // Here we use the "normal" Dto to get even the details, i.e., lines
         Optional<PurchaseOrder> maybeOrder = purchaseOrderService.getById(id);
         if (maybeOrder.isEmpty()) {
             return ResponseEntity.notFound().build();
@@ -108,52 +112,52 @@ public class PurchaseOrderController {
     }
 
     @GetMapping(value = "/purchase-orders", params = "employeeId")
-    public ResponseEntity<List<PurchaseOrderDto>> getByEmployeeId(@RequestParam Long employeeId) {
+    public ResponseEntity<List<PurchaseOrderSummaryDto>> getByEmployeeId(@RequestParam Long employeeId) {
         List<PurchaseOrder> orderList = purchaseOrderService.getByEmployeeId(employeeId);
 
-        List<PurchaseOrderDto> response = orderList.stream()
-                .map(order -> new PurchaseOrderDto(
+        // use the summary dto, so no details (lines) as shown.
+        List<PurchaseOrderSummaryDto> response = orderList.stream()
+                .map(order -> new PurchaseOrderSummaryDto(
                         order.getId(),
                         order.getEmployeeId(),
                         order.getSupplier().getId(),
                         order.getOrderDate(),
                         order.getEta(),
-                        order.getStatus(),
-                        order.getPurchaseOrderLineList())).toList();
+                        order.getStatus())).toList();
 
         return ResponseEntity.ok(response);
     }
 
     @GetMapping(value = "/purchase-orders", params = "supplierId")
-    public ResponseEntity<List<PurchaseOrderDto>> getBySupplierId(@RequestParam Long supplierId) {
+    public ResponseEntity<List<PurchaseOrderSummaryDto>> getBySupplierId(@RequestParam Long supplierId) {
         List<PurchaseOrder> orderList = purchaseOrderService.getBySupplierId(supplierId);
 
-        List<PurchaseOrderDto> response = orderList.stream()
-                .map(order -> new PurchaseOrderDto(
+        // use the summary dto, so no details (lines) as shown.
+        List<PurchaseOrderSummaryDto> response = orderList.stream()
+                .map(order -> new PurchaseOrderSummaryDto(
                         order.getId(),
                         order.getEmployeeId(),
                         order.getSupplier().getId(),
                         order.getOrderDate(),
                         order.getEta(),
-                        order.getStatus(),
-                        order.getPurchaseOrderLineList())).toList();
+                        order.getStatus())).toList();
 
         return ResponseEntity.ok(response);
     }
 
     @GetMapping(value = "/purchase-orders", params = "date")
-    public ResponseEntity<List<PurchaseOrderDto>> getByOrderDate(@RequestParam LocalDate date) {
+    public ResponseEntity<List<PurchaseOrderSummaryDto>> getByOrderDate(@RequestParam LocalDate date) {
         List<PurchaseOrder> orderList = purchaseOrderService.getByOrderDate(date);
 
-        List<PurchaseOrderDto> response = orderList.stream()
-                .map(order -> new PurchaseOrderDto(
+        // use the summary dto, so no details (lines) as shown.
+        List<PurchaseOrderSummaryDto> response = orderList.stream()
+                .map(order -> new PurchaseOrderSummaryDto(
                         order.getId(),
                         order.getEmployeeId(),
                         order.getSupplier().getId(),
                         order.getOrderDate(),
                         order.getEta(),
-                        order.getStatus(),
-                        order.getPurchaseOrderLineList())).toList();
+                        order.getStatus())).toList();
 
         return ResponseEntity.ok(response);
     }

@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.*;
 import se.yrgo.orderSystem.domain.OrderStatus;
 import se.yrgo.orderSystem.domain.SalesOrder;
 import se.yrgo.orderSystem.dto.SalesOrderDto;
+import se.yrgo.orderSystem.dto.SalesOrderSummaryDto;
 import se.yrgo.orderSystem.service.SalesOrderService;
 
 import java.math.BigDecimal;
@@ -53,17 +54,18 @@ public class SalesOrderController {
     }
 
     @GetMapping("/sales-orders")
-    public ResponseEntity<List<SalesOrderDto>> getAllSalesOrders() {
-        List<SalesOrderDto> orderList = salesOrderService.getAll()
+    public ResponseEntity<List<SalesOrderSummaryDto>> getAllSalesOrders() {
+
+        // Use summary Dto to not get details (line list)
+        List<SalesOrderSummaryDto> orderList = salesOrderService.getAll()
                 .stream()
-                .map(order -> new SalesOrderDto(
+                .map(order -> new SalesOrderSummaryDto(
                         order.getId(),
                         order.getCustomerId(),
                         order.getOrderDate(),
                         order.getEta(),
                         order.getTotalPrice(),
-                        order.getStatus(),
-                        new ArrayList<>())).toList();
+                        order.getStatus())).toList();
 
         return ResponseEntity.ok(orderList);
     }
@@ -71,7 +73,7 @@ public class SalesOrderController {
     @GetMapping("/sales-orders/{id}")
     public ResponseEntity<SalesOrderDto> getById(@PathVariable Long id) {
         Optional<SalesOrder> maybeOrder = salesOrderService.getById(id);
-        if(maybeOrder.isEmpty()) {
+        if (maybeOrder.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
 
@@ -91,35 +93,34 @@ public class SalesOrderController {
     }
 
     @GetMapping(value = "/sales-orders", params = "customerId")
-    public ResponseEntity<List<SalesOrderDto>> getByCustomerId(@RequestParam Long customerId) {
+    public ResponseEntity<List<SalesOrderSummaryDto>> getByCustomerId(@RequestParam Long customerId) {
         List<SalesOrder> orderList = salesOrderService.getByCustomerId(customerId);
 
-        List<SalesOrderDto> response = orderList.stream()
-                .map(order -> new SalesOrderDto(
+        // Use summary dto to not get details (line l ist)
+        List<SalesOrderSummaryDto> response = orderList.stream()
+                .map(order -> new SalesOrderSummaryDto(
                         order.getId(),
                         order.getCustomerId(),
                         order.getOrderDate(),
                         order.getEta(),
                         order.getTotalPrice(),
-                        order.getStatus(),
-                        order.getSalesOrderLineList())).toList();
+                        order.getStatus())).toList();
 
         return ResponseEntity.ok(response);
     }
 
     @GetMapping(value = "/sales-orders", params = "date")
-    public ResponseEntity<List<SalesOrderDto>> getByOrderDate(@RequestParam LocalDate date) {
+    public ResponseEntity<List<SalesOrderSummaryDto>> getByOrderDate(@RequestParam LocalDate date) {
         List<SalesOrder> orderList = salesOrderService.getByOrderDate(date);
 
-        List<SalesOrderDto> response = orderList.stream()
-                .map(order -> new SalesOrderDto(
+        List<SalesOrderSummaryDto> response = orderList.stream()
+                .map(order -> new SalesOrderSummaryDto(
                         order.getId(),
                         order.getCustomerId(),
                         order.getOrderDate(),
                         order.getEta(),
                         order.getTotalPrice(),
-                        order.getStatus(),
-                        order.getSalesOrderLineList())).toList();
+                        order.getStatus())).toList();
 
         return ResponseEntity.ok(response);
     }
