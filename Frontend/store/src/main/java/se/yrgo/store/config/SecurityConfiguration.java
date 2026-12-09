@@ -24,6 +24,10 @@ public class SecurityConfiguration {
                         .requestMatchers("/store/profile/order-history").authenticated()
                         .anyRequest().permitAll())
                 .formLogin(withDefaults())
+                .logout(logout -> logout
+                        .logoutSuccessUrl("/store")
+                        .invalidateHttpSession(true)
+                        .permitAll())
                 .httpBasic(withDefaults());
         http.csrf(csrf -> csrf.ignoringRequestMatchers("/h2-console/**"));
         http.headers(headers -> headers

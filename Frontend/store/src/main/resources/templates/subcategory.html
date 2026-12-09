@@ -16,7 +16,9 @@
     <table class="user"><tr><td><img th:src="@{/images/user-solid.png}"></img></td>
       <td><a th:href="@{/store/profile/customer-info}"><span sec:authorize="!isAuthenticated()">Login</span>
         <span sec:authorize="isAuthenticated()">Profile</span></a>
-        <a><br sec:authorize="!isAuthenticated()"><span sec:authorize="!isAuthenticated()">Register</span></a></td></tr></table></div></div>
+        <br>
+        <a sec:authorize="!isAuthenticated()">Register</a>
+        <a sec:authorize="isAuthenticated()" th:href="@{/logout}">Logout</a></td></tr></table></div></div>
 <div class="navbar" th:if="${categories}">
   <div th:each="category: ${categories}" class="dropdown">
     <button class="dropbtn"><a th:text="${category.name}" th:href="@{/store/category/{category}(category=${category.name})}"></a></button>
