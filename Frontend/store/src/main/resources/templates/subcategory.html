@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6" lang="en">
 <link rel="stylesheet" th:href="@{/styles.css}">
 <head>
   <script src="https://kit.fontawesome.com/b45b4b47dc.js" crossorigin="anonymous"></script>
@@ -12,7 +12,8 @@
     <div><input type="text" placeholder="Search.." th:name="search" name="search">
       <button type="submit" value="search"><i class="fa-solid fa-magnifying-glass"></i></button>
     </div>
-  </form><button type="submit" value="search" class="user-button"><i class="fa-solid fa-circle-user fa-2xl"></i>Log in</button></div>
+  </form><button type="submit" value="search" class="user-button" th:onclick=""><i class="fa-solid fa-circle-user fa-2xl"></i>
+  <a th:href="@{/store/profile/customer-info}"><span sec:authorize="!isAuthenticated()">Login</span><span sec:authorize="isAuthenticated()">Profile</span></a></button></div>
 <div class="navbar" th:if="${categories}">
   <div th:each="category: ${categories}" class="dropdown">
     <button class="dropbtn"><a th:text="${category.name}" th:href="@{/store/category/{category}(category=${category.name})}"></a></button>
