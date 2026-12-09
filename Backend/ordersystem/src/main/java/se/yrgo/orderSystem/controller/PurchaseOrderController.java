@@ -60,7 +60,7 @@ public class PurchaseOrderController {
         PurchaseOrderDto response = new PurchaseOrderDto(
                 savedOrder.getId(),
                 savedOrder.getEmployeeId(),
-                savedOrder.getSupplier(),
+                savedOrder.getSupplier().getId(),
                 savedOrder.getOrderDate(),
                 savedOrder.getEta(),
                 savedOrder.getStatus(),
@@ -77,7 +77,7 @@ public class PurchaseOrderController {
                 .map(order -> new PurchaseOrderDto(
                         order.getId(),
                         order.getEmployeeId(),
-                        order.getSupplier(),
+                        order.getSupplier().getId(),
                         order.getOrderDate(),
                         order.getEta(),
                         order.getStatus(),
@@ -97,7 +97,7 @@ public class PurchaseOrderController {
         PurchaseOrderDto response = new PurchaseOrderDto(
                 order.getId(),
                 order.getEmployeeId(),
-                order.getSupplier(),
+                order.getSupplier().getId(),
                 order.getOrderDate(),
                 order.getEta(),
                 order.getStatus(),
@@ -115,7 +115,7 @@ public class PurchaseOrderController {
                 .map(order -> new PurchaseOrderDto(
                         order.getId(),
                         order.getEmployeeId(),
-                        order.getSupplier(),
+                        order.getSupplier().getId(),
                         order.getOrderDate(),
                         order.getEta(),
                         order.getStatus(),
@@ -132,7 +132,7 @@ public class PurchaseOrderController {
                 .map(order -> new PurchaseOrderDto(
                         order.getId(),
                         order.getEmployeeId(),
-                        order.getSupplier(),
+                        order.getSupplier().getId(),
                         order.getOrderDate(),
                         order.getEta(),
                         order.getStatus(),
@@ -149,7 +149,7 @@ public class PurchaseOrderController {
                 .map(order -> new PurchaseOrderDto(
                         order.getId(),
                         order.getEmployeeId(),
-                        order.getSupplier(),
+                        order.getSupplier().getId(),
                         order.getOrderDate(),
                         order.getEta(),
                         order.getStatus(),
