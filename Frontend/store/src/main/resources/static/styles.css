@@ -160,7 +160,7 @@ h1 {
 .topbar form {
     margin-left: auto;
     margin-right: auto;
-
+}
     .topbar form {
         display: inline;
     }
@@ -325,7 +325,6 @@ h1 {
     .invoice-title {
     text-align: center;
     }
-}
     .invoice-empty {
         text-align: center;
     }
