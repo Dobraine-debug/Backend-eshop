@@ -1,6 +1,6 @@
 /* Navbar container */
 a {
-    color:inherit;
+    color: inherit;
     text-decoration: none;
 }
 
@@ -8,16 +8,16 @@ a {
     background-color: red;
 }
 
-.active a{
+.active a {
     background-color: red;
 }
 
-body{
+body {
     background-color: #f7f7f7;
 }
 
 
-h1{
+h1 {
     font-family: "Baskerville Old Face";
     font-size: 40px;
 }
@@ -27,9 +27,11 @@ h1{
     flex-direction: row;
     flex-wrap: wrap;
 }
-.user-button{
+
+.user-button {
     justify-self: end;
 }
+
 .navbar {
     overflow: hidden;
     background-color: #333;
@@ -41,6 +43,7 @@ h1{
     display: flex;
     justify-content: center;
 }
+
 .nav-side {
     background-color: #333;
     margin-left: -10px;
@@ -61,11 +64,11 @@ h1{
     margin-left: -10px;
 }
 
-.nav-side a:hover{
+.nav-side a:hover {
     background-color: red;
 }
 
-.nav-side button:hover{
+.nav-side button:hover {
     background-color: red;
 }
 
@@ -81,7 +84,8 @@ h1{
     width: 100%;
 
 }
-.main-content{
+
+.main-content {
     background-color: white;
     align-content: center;
     margin-left: 25%;
@@ -89,28 +93,33 @@ h1{
     padding-left: 10px;
     padding-right: 10px;
 }
-.content-box{
+
+.content-box {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    padding-top:10px;
+    padding-top: 10px;
 }
-.product-box{
+
+.product-box {
     justify-content: center;
     text-align: center;
 }
 
-.product-box img{
+.product-box img {
     display: block;
     margin-right: auto;
     margin-left: auto;
 }
-.main-content h1{
+
+.main-content h1 {
     text-align: center;
 }
-.main-content img{
+
+.main-content img {
     align-self: center;
 }
+
 .topbar {
     background-image: url("images/gears.gif");
     background-attachment: fixed;
@@ -130,6 +139,7 @@ h1{
     margin-bottom: 25px;
     font-size: 16px;
 }
+
 .topbar button {
     padding: 6px 10px;
     margin-top: 8px;
@@ -141,7 +151,7 @@ h1{
     border-radius: 10px;
 }
 
-.topbar form{
+.topbar form {
     margin-left: auto;
     margin-right: auto;
 }
@@ -189,7 +199,7 @@ h1{
     position: absolute;
     background-color: #f9f9f9;
     min-width: 160px;
-    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
     z-index: 1;
 
 }
@@ -230,6 +240,43 @@ h1{
     background-color: #dddddd;
 }
 
-table{
+table {
     text-align: left;
+}
+
+/* Invoice */
+.invoice-table {
+    margin: 2rem auto; /* centers the table horizontally */
+    border-collapse: collapse;
+    min-width: 60%;
+    text-align: left;
+}
+
+.invoice-table th,
+.invoice-table td {
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.invoice-table thead th {
+    border-bottom: 2px solid #999;
+}
+
+.invoice-table tbody tr:hover {
+    background-color: #f5f5f5;
+}
+
+.status-paid {
+    color: #1a7f37;
+    font-weight: bold;
+}
+
+.status-open {
+    color: #b35900;
+    font-weight: bold;
+}
+
+.invoice-title,
+.invoice-empty {
+    text-align: center;
 }

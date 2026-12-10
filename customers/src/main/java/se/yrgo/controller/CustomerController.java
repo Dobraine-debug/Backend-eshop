@@ -8,6 +8,7 @@ import se.yrgo.domain.Customer;
 import se.yrgo.service.CustomerService;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/customers")
@@ -36,5 +37,10 @@ public class CustomerController {
     @PutMapping("/update/{id}")
     public Customer update(@PathVariable Long id, @RequestBody Customer customer) {
         return customerService.updateCustomerInfo(id, customer);
+    }
+
+    @GetMapping("/by-email")
+    public Optional<Customer> getByEmail(@RequestParam String email) {
+        return customerService.findByEmail(email);
     }
 }

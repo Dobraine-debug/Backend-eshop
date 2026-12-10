@@ -58,10 +58,10 @@ public class EmployeePagesController {
     }
 
     @PostMapping("/customers")
-    public String registerNewCustomer(@RequestParam String name, String address, String email) {
+    public String registerNewCustomer(@RequestParam String name, String address, String email, String password) {
         customerClient.post()
                 .uri("/customers")
-                .body(new CustomerRequest(name, address, email))
+                .body(new CustomerRequest(name, address, email, password))
                 .retrieve()
                 .toBodilessEntity();
         return "redirect:/employee/customers";
@@ -78,10 +78,10 @@ public class EmployeePagesController {
     }
 
     @PostMapping("/customers/{id}")
-    public String updateCustomerInfo(@PathVariable Long id, @RequestParam String name, String address, String email) {
+    public String updateCustomerInfo(@PathVariable Long id, @RequestParam String name, String address, String email, String password) {
         customerClient.put()
                 .uri("/customers/update/{id}", id)
-                .body(new CustomerRequest(name, address, email))
+                .body(new CustomerRequest(name, address, email, password))
                 .retrieve()
                 .toBodilessEntity();
         return  "redirect:/employee/customers";

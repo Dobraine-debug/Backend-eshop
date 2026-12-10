@@ -9,7 +9,9 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestClient;
 import se.yrgo.store.dto.CustomerView;
 import se.yrgo.store.dto.InvoiceView;
+import se.yrgo.store.service.CustomerDetailsService;
 
+import java.security.Principal;
 import java.util.List;
 
 @Controller
@@ -24,29 +26,31 @@ public class CustomerPagesController {
         this.invoiceClient = RestClient.builder().baseUrl(invoiceUrl).build();
     }
 
-    @GetMapping
-    public String chooseCustomer(Model model) {
-        List<CustomerView> customers = customerClient.get()
-                .uri("/customers")
-                .retrieve()
-                .body(new ParameterizedTypeReference<List<CustomerView>>() {});
-        model.addAttribute("customers", customers);
-        return "customer/select";
-    }
-
-    @PostMapping("/select")
-    public String loginCustomer(@RequestParam Long customerId, HttpSession session) {
-        session.setAttribute("customerId", customerId);
-        return "redirect:/customer/invoices";
-    }
+//    @GetMapping
+//    public String chooseCustomer(Model model) {
+//        List<CustomerView> customers = customerClient.get()
+//                .uri("/customers")
+//                .retrieve()
+//                .body(new ParameterizedTypeReference<List<CustomerView>>() {});
+//        model.addAttribute("customers", customers);
+//        return "customer/select";
+//    }
+//
+//    @PostMapping("/select")
+//    public String loginCustomer(@RequestParam Long customerId, HttpSession session) {
+//        session.setAttribute("customerId", customerId);
+//        return "redirect:/customer/invoices";
+//    }
 
     @GetMapping("/invoices")
-    public String invoices(HttpSession session, Model model) {
-        Long customerId = (Long) session.getAttribute("customerId");
-        if (customerId == null) return "redirect:/customer";
+    public String invoices(Principal principal, Model model) {
+        CustomerDetailsService.CustomerLogin customer = customerClient.get()
+                .uri("/customers/by-email?email={e}", principal.getName())
+                .retrieve()
+                .body(CustomerDetailsService.CustomerLogin.class);
 
         List<InvoiceView> invoices = invoiceClient.get()
-                .uri("/invoices/customer/{id}", customerId)
+                .uri("/invoices/customer/{id}", customer.id())
                 .retrieve()
                 .body(new ParameterizedTypeReference<List<InvoiceView>>() {});
         model.addAttribute("invoices", invoices);
@@ -54,16 +58,18 @@ public class CustomerPagesController {
     }
 
     @PostMapping("/invoices/{id}/pay")
-    public String payInvoice(@PathVariable Long id, HttpSession session) {
-        Long customerId = (Long) session.getAttribute("customerId");
-        if (customerId == null) return "redirect:/customer";
+    public String payInvoice(@PathVariable Long id, Principal principal) {
+        CustomerDetailsService.CustomerLogin customer = customerClient.get()
+                .uri("/customers/by-email?email={e}", principal.getName())
+                        .retrieve()
+                .body(CustomerDetailsService.CustomerLogin.class);
 
         InvoiceView invoice = invoiceClient.get()
                 .uri("/invoices/{id}", id)
                 .retrieve()
                 .body(InvoiceView.class);
 
-        if (invoice != null && customerId.equals(invoice.customerId())) {
+        if (invoice != null && customer.id().equals(invoice.customerId())) {
             invoiceClient.put()
                     .uri("/invoices/update-status/{id}?status=PAID", id)
                     .retrieve()

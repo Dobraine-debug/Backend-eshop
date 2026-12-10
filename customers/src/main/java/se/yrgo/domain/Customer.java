@@ -11,8 +11,16 @@ public class Customer {
     private String name;
     private String address;
 
-    @Column(unique = true)
+    @Column(unique = true, nullable = false)
     private String email;
+
+    public String getPassword() { return password; }
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    @Column(nullable = false)
+    private String password;
 
     public Customer(String name, String address, String email) {
         this.name = name;
