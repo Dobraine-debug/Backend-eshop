@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html land="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, intial-scale=1">
+    <title>All customers</title>
+    <link rel="stylesheet" th.href="@{style.css}">
+</head>
+<body>
+<main>
+    <h1>List of customers</h1>
+    <ul>
+    <tr th:each="c : ${customers}">
+        <li><td th:text="${c.name}"></td>
+        <td th:text="${c.email}"></td>
+        <td th:text="${c.address}"></td></li>
+    </tr>
+    </ul>
+    <a th:href="@{/employee/customers/new}">Register new customer</a>
+</main>
+</body>
+</html>

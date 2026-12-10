@@ -16,7 +16,7 @@ public class SalesOrderController {
 
     public SalesOrderController() {
         this.restClient = RestClient.builder()
-                .baseUrl("http://localhost:8081")
+                .baseUrl("http://localhost:8085")
                 .build();
     }
 

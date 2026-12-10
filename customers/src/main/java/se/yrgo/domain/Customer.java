@@ -9,14 +9,22 @@ public class Customer {
     private long id;
 
     private String name;
-    private String adress;
+    private String address;
 
-    @Column(unique = true)
+    @Column(unique = true, nullable = false)
     private String email;
 
-    public Customer(String name, String adress, String email) {
+    public String getPassword() { return password; }
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    @Column(nullable = false)
+    private String password;
+
+    public Customer(String name, String address, String email) {
         this.name = name;
-        this.adress = adress;
+        this.address = address;
         this.email = email;
     }
 
@@ -27,8 +35,8 @@ public class Customer {
     public String getName() {return name;}
     public void setName(String name) {this.name = name;}
 
-    public String getAdress() {return adress;}
-    public void setAdress(String adress) {this.adress = adress;}
+    public String getAddress() {return address;}
+    public void setAddress(String address) {this.address = address;}
 
     public String getEmail() {return email;}
     public void setEmail(String email) {this.email = email;}
