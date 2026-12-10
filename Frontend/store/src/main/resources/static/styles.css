@@ -128,8 +128,14 @@ h1 {
     margin-right: -10px;
     margin-top: -10px;
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-content: center;
+}
+
+.topbar .topbar-content{
+    margin-left: 25%;
+    margin-right: 25%;
 }
 
 .topbar input[type=text] {
@@ -154,6 +160,8 @@ h1 {
 .topbar form {
     margin-left: auto;
     margin-right: auto;
+.topbar form{
+    display: inline;
 }
 
 /* Links inside the navbar */
@@ -163,6 +171,33 @@ h1 {
     color: white;
     text-align: center;
     text-decoration: none;
+}
+
+.user{
+    background-color: #333;
+    margin-bottom: 0;
+    display: inline-block;
+    padding-right: 10px;
+    padding-left: 10px;
+    color: #dddddd;
+    position: absolute;
+    top: 0;
+    right:0;
+    padding-bottom: 30px;
+}
+
+.user a{
+    color: #dddddd;
+    font-size: 18px;
+}
+
+.user img{
+    float: left;
+    height: 3em;
+}
+.user a span{
+    text-align: end;
+    justify-self: start;
 }
 
 .navbar img {
@@ -199,7 +234,7 @@ h1 {
     position: absolute;
     background-color: #f9f9f9;
     min-width: 160px;
-    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
     z-index: 1;
 
 }

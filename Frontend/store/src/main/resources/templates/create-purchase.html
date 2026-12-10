@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<link rel="stylesheet" th:href="@{/styles.css}">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Purchase</title>
+</head>
+<body>
+    <h1>Create new purchase order</h1>
+
+    <h2>Purchase order:</h2><br>
+    <form th:action="@{/purchases}" th:method="post">
+        Employee id: <input type="text" th:name="employeeId"/><br><br>
+        Supplier id: <input type="text" th:name="supplierId"/><br><br>
+        <button type="submit">Create</button>
+    </form>
+
+    <form th:action="@{/purchases}" th:method="get">
+        <p>Your current order info: </p>
+    </form>
+
+    <h3>Add products:</h3>
+    <form th:action="@{/purchases}" th:method="post">
+        Product id: <input type)="text" th:name="articleId"/><br><br>
+        Quantity: <input type="text" th:name="quantity"/><br><br>
+        <button type="submit">Add product to current order</button>
+    </form>
+
+</body>
+</html>
