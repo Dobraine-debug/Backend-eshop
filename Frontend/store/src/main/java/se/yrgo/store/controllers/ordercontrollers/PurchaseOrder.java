@@ -12,6 +12,14 @@ public class PurchaseOrder {
 
     public PurchaseOrder() {}
 
+    public PurchaseOrder(Long employeeId, Long supplierId, LocalDate orderDate, LocalDate eta, OrderStatus status) {
+        this.employeeId = employeeId;
+        this.supplierId = supplierId;
+        this.orderDate = orderDate;
+        this.eta = eta;
+        this.status = status;
+    }
+
     public Long getId() {
         return id;
     }

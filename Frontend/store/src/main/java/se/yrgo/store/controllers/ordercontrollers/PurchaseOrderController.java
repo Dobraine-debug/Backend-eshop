@@ -1,18 +1,30 @@
 package se.yrgo.store.controllers.ordercontrollers;
 
+import org.springframework.cglib.core.Local;
 import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Controller
 public class PurchaseOrderController {
     private final RestClient restClient;
+
+    public record OrderLineRequest(Long articleId, int quantity) {
+    }
+
+    public record CreatePurchaseOrderRequest(Long employeeId, Long supplierId, List<OrderLineRequest> orderLines) {
+    }
 
     public PurchaseOrderController() {
         this.restClient = RestClient.builder()
@@ -113,5 +125,52 @@ public class PurchaseOrderController {
         }
 
         return "order-templates/purchases";
+    }
+
+    @GetMapping(value = "/create-purchase")
+    public String showCreatePurchasePage(Model model) {
+        model.addAttribute("orderForm", new OrderForm());
+        return "order-templates/create-purchase";
+    }
+
+    @PostMapping(value = "/add-to-cart")
+    public String addToCart(@ModelAttribute("orderForm") OrderForm form, Model model) {
+        // TODO: Validation
+
+        OrderLineForm line = new OrderLineForm(form.getNewArticleId(), form.getNewQuantity());
+        form.addLine(line);
+        form.setNewArticleId(null);
+        form.setNewQuantity(0);
+        return "order-templates/create-purchase";
+    }
+
+    @PostMapping(value = "/create-purchase")
+    public String createNewPurchase(@ModelAttribute("orderForm") OrderForm form, Model model, RedirectAttributes redirect) {
+        // TODO: Validation
+
+        List<OrderLineRequest> lines = new ArrayList<>();
+        for (OrderLineForm line : form.getLines()) {
+            lines.add(new OrderLineRequest(line.getArticleId(), line.getQuantity()));
+        }
+        CreatePurchaseOrderRequest request = new CreatePurchaseOrderRequest(
+                form.getEmployeeId(),
+                form.getSupplierId(),
+                lines);
+
+        PurchaseOrder purchaseOrder = restClient.post()
+                .uri("/purchase-orders")
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(request)
+                .retrieve()
+                .body(PurchaseOrder.class);
+
+        // send back the order just created so that the user knows
+        model.addAttribute("purchaseOrder", purchaseOrder);
+
+        if (purchaseOrder != null) {
+            model.addAttribute("message", purchaseOrder);
+        }
+
+        return "redirect:/purchases";
     }
 }
