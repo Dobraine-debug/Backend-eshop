@@ -127,4 +127,12 @@ public class StoreController {
                 .body(new ParameterizedTypeReference<>() {
                 });
     }
+    @RequestMapping("/store/cart")
+    public String getCart(Model model){
+        String search = "";
+        model.addAttribute("categories", getCategories());
+        model.addAttribute("search", search);
+        return "cart";
+
+    }
 }

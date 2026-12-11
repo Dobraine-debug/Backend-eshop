@@ -199,6 +199,11 @@ h1 {
         justify-self: start;
     }
 
+    .user i{
+        float: left;
+        height: 3em;
+    }
+
     .navbar img {
         float: left;
         height: 4em;

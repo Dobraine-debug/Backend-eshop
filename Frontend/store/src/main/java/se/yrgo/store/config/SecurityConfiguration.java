@@ -18,6 +18,7 @@ public class SecurityConfiguration {
                         .requestMatchers("/store/profile/customer-info").authenticated()
                         .requestMatchers("/store/profile/order-status").authenticated()
                         .requestMatchers("/store/profile/order-history").authenticated()
+                        .requestMatchers("/store/cart").authenticated()
                         .anyRequest().permitAll())
                 .formLogin(form -> form.defaultSuccessUrl("/store/profile/customer-info"))
                 .formLogin(withDefaults())
