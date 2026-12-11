@@ -1,6 +1,7 @@
 package se.yrgo.store.controllers;
 
 import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -114,6 +115,24 @@ public class StoreController {
         String name = authentication.getName();
         model.addAttribute("categories", getCategories());
         return "order-history";
+    }
+
+    @RequestMapping("/store/profile/customer-orders")
+    public String getCustomerOrders(Model model){
+        model.addAttribute("categories", getCategories());
+        return "customer-orders";
+    }
+
+    @RequestMapping("/store/profile/outgoing-orders")
+    public String getOutgoingOrders(Model model){
+        model.addAttribute("categories", getCategories());
+        return "outgoing-orders";
+    }
+
+    @RequestMapping("/store/profile/create-order")
+    public String createOrder(Model model){
+        model.addAttribute("categories", getCategories());
+        return "create-order";
     }
 
     public Authentication getUser(){

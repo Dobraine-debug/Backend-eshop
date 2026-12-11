@@ -1,5 +1,6 @@
 package se.yrgo.service;
 
+import java.util.Optional;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.GetMapping;
 import se.yrgo.data.EmployeeRepository;
@@ -28,5 +29,10 @@ public class EmployeeServiceImpl implements EmployeeService{
             return employeeRepo.findAll();
         }
         return employeeRepo.findByNameContainingIgnoreCase(name.trim());
+    }
+
+    @Override
+    public Optional<Employee> getEmployeeByUsername(String username) {
+        return employeeRepo.findEmployeeByUsername(username);
     }
 }
