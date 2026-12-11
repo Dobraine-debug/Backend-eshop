@@ -20,27 +20,31 @@ import java.util.Optional;
 public class WarehouseController {
     private final WarehouseService service;
 
-    public WarehouseController(WarehouseService service){this.service = service;}
+    public WarehouseController(WarehouseService service) {
+        this.service = service;
+    }
 
     @GetMapping("/products")
-    List<Product> getProducts(){
+    List<Product> getProducts() {
         return service.getAllProducts();
     }
+
     @PostMapping("/products")
-    ResponseEntity<Product> createProduct(@RequestBody Product product){
+    ResponseEntity<Product> createProduct(@RequestBody Product product) {
         Product newProduct = service.createProduct(product);
         return ResponseEntity.status(HttpStatus.CREATED).body(newProduct);
     }
+
     @GetMapping("/categories")
-    List<CategoryDto> getCategories(){
+    List<CategoryDto> getCategories() {
         List<Category> results = service.getAllCategories();
         List<CategoryDto> categories = new ArrayList<>();
-        for(Category result : results){
+        for (Category result : results) {
             CategoryDto newCategory = new CategoryDto();
             newCategory.setName(result.getName());
             List<SubcategoryDto> subcategories = new ArrayList<>();
             List<SubCategory> subs = result.getSubcategories();
-            for(SubCategory sub : subs){
+            for (SubCategory sub : subs) {
                 SubcategoryDto newSub = new SubcategoryDto(sub.getName());
                 subcategories.add(newSub);
             }
@@ -49,22 +53,26 @@ public class WarehouseController {
         }
         return categories;
     }
+
     @PostMapping("/categories")
-    ResponseEntity<Category> createCategory(@RequestBody Category category){
+    ResponseEntity<Category> createCategory(@RequestBody Category category) {
         Category newCategory = service.createCategory(category);
         return ResponseEntity.status(HttpStatus.CREATED).body(newCategory);
     }
+
     @GetMapping("/subcategories")
-    List<SubCategory> getSubCategories(){
+    List<SubCategory> getSubCategories() {
         return service.getAllSubCategories();
     }
+
     @PostMapping("/subcategories")
-    ResponseEntity<SubCategory> createCategory(@RequestBody SubCategory subCategory){
+    ResponseEntity<SubCategory> createCategory(@RequestBody SubCategory subCategory) {
         SubCategory newSubCategory = service.createSubCategory(subCategory);
         return ResponseEntity.status(HttpStatus.CREATED).body(newSubCategory);
     }
+
     @GetMapping("/connect-category")
-    void connect(@RequestParam Long categoryId, @RequestParam Long subCategoryId){
+    void connect(@RequestParam Long categoryId, @RequestParam Long subCategoryId) {
         Optional<Category> optCategory = service.getCategory(categoryId);
         Optional<SubCategory> optSubCategory = service.getSubCategory(subCategoryId);
         Category category = optCategory.get();
@@ -74,10 +82,10 @@ public class WarehouseController {
     }
 
     @GetMapping("/category/{category}")
-    List<ProductDto> getProductsByCategory(@PathVariable String category){
+    List<ProductDto> getProductsByCategory(@PathVariable String category) {
         List<Product> results = service.findProductByCategory(category);
         List<ProductDto> products = new ArrayList<>();
-        for(Product result : results){
+        for (Product result : results) {
             ProductDto product = new ProductDto();
             product.setId(result.getId());
             product.setName(result.getName());
@@ -93,10 +101,10 @@ public class WarehouseController {
     }
 
     @GetMapping("/subcategory/{subcategory}")
-    List<ProductDto> getProductsBySubcategory(@PathVariable String subcategory){
+    List<ProductDto> getProductsBySubcategory(@PathVariable String subcategory) {
         List<Product> results = service.findProductBySubcategory(subcategory);
         List<ProductDto> products = new ArrayList<>();
-        for(Product result : results){
+        for (Product result : results) {
             ProductDto product = new ProductDto();
             product.setId(result.getId());
             product.setName(result.getName());
@@ -112,7 +120,7 @@ public class WarehouseController {
     }
 
     @GetMapping("product/{product}")
-    ProductDto getProduct(@PathVariable Long product){
+    ProductDto getProduct(@PathVariable Long product) {
         Product result = service.findProductById(product)
                 .orElseThrow(() ->
                         new IllegalArgumentException("Product with id " + product + " not found"));
@@ -129,10 +137,10 @@ public class WarehouseController {
     }
 
     @GetMapping("/search/{searchText}")
-    List<ProductDto> searchProducts(@PathVariable String searchText){
+    List<ProductDto> searchProducts(@PathVariable String searchText) {
         List<Product> results = service.searchProducts(searchText);
         List<ProductDto> products = new ArrayList<>();
-        for(Product result : results){
+        for (Product result : results) {
             ProductDto product = new ProductDto();
             product.setId(result.getId());
             product.setName(result.getName());
@@ -143,6 +151,17 @@ public class WarehouseController {
             product.setInStock(result.getInStock());
             product.setDescription(result.getDescription());
             products.add(product);
+        }
+        return products;
+    }
+
+    @GetMapping("/product-list")
+    List<String> getProductList() {
+        List<Product> results = service.getAllProducts();
+        List<String> products = new ArrayList<>();
+        for (Product result : results) {
+            String line = result.getId() + " - " + result.getName();
+            products.add(line);
         }
         return products;
     }
