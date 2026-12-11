@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import se.yrgo.orderSystem.domain.Supplier;
 import se.yrgo.orderSystem.dto.SupplierDto;
+import se.yrgo.orderSystem.exceptions.NotFoundException;
 import se.yrgo.orderSystem.service.SupplierService;
 
 import java.util.List;
@@ -24,74 +25,33 @@ public class SupplierController {
                                                       @RequestParam String phone,
                                                       @RequestParam String email,
                                                       @RequestParam String address) {
-        Supplier supplier = new Supplier();
-        supplier.setName(name);
-        supplier.setPhone(phone);
-        supplier.setEmail(email);
-        supplier.setAddress(address);
 
-        Supplier saved = supplierService.createSupplier(supplier);
-
-        SupplierDto response = new SupplierDto(
-                saved.getId(),
-                saved.getName(),
-                saved.getPhone(),
-                saved.getEmail(),
-                saved.getAddress());
-
+        SupplierDto response = supplierService.createSupplier(name, phone, email, address);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     // Hämta alla leverantörer
     @GetMapping("/suppliers")
     public ResponseEntity<List<SupplierDto>> getAllSuppliers() {
-        List<SupplierDto> suppliers = supplierService.getAllSuppliers().stream().map(supplier -> new SupplierDto(
-                supplier.getId(),
-                supplier.getName(),
-                supplier.getPhone(),
-                supplier.getEmail(),
-                supplier.getAddress())).toList();
-
+        List<SupplierDto> suppliers = supplierService.getAllSuppliers();
         return ResponseEntity.ok(suppliers);
     }
 
     // Hämta en leverantör by id
     @GetMapping("/suppliers/{id}")
     public ResponseEntity<SupplierDto> getById(@PathVariable Long id) {
-        Optional<Supplier> supplierOpt = supplierService.getById(id);
-
-        if (supplierOpt.isEmpty()) {
+        try {
+            SupplierDto response = supplierService.getById(id);
+            return ResponseEntity.ok(response);
+        } catch (NotFoundException e) {
             return ResponseEntity.notFound().build();
         }
-
-        Supplier supplier = supplierOpt.get();
-        SupplierDto response = new SupplierDto(
-                supplier.getId(),
-                supplier.getName(),
-                supplier.getPhone(),
-                supplier.getEmail(),
-                supplier.getAddress()
-        );
-
-        return ResponseEntity.ok(response);
     }
 
     // Hämnta en leverantör by namn
     @GetMapping(value = "/suppliers", params = "name")
     public ResponseEntity<List<SupplierDto>> getByName(@RequestParam String name) {
-        List<Supplier> supplierOpt = supplierService.getByName(name);
-
-        if (supplierOpt.isEmpty()) {
-            return ResponseEntity.notFound().build();
-        }
-
-        List<SupplierDto> response = supplierOpt.stream().map(supplier -> new SupplierDto(
-                supplier.getId(),
-                supplier.getName(),
-                supplier.getPhone(),
-                supplier.getEmail(),
-                supplier.getAddress())).toList();
-
-        return ResponseEntity.ok(response);
+        List<SupplierDto> suppliers = supplierService.getByName(name);
+        return ResponseEntity.ok(suppliers);
     }
 }

@@ -1,14 +1,11 @@
 package se.yrgo.orderSystem.service;
 
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import se.yrgo.orderSystem.data.ArticleQuantityProjection;
 import se.yrgo.orderSystem.data.PurchaseOrderLineRepository;
 import se.yrgo.orderSystem.data.PurchaseOrderRepository;
 import se.yrgo.orderSystem.domain.PurchaseOrder;
 import se.yrgo.orderSystem.domain.PurchaseOrderLine;
 import se.yrgo.orderSystem.dto.ArticleQuantityDto;
-import se.yrgo.orderSystem.dto.PurchaseOrderDto;
 import se.yrgo.orderSystem.dto.PurchaseOrderLineDto;
 import se.yrgo.orderSystem.exceptions.NotFoundException;
 
@@ -30,6 +27,7 @@ public class PurchaseOrderLineServiceImpl implements PurchaseOrderLineService {
     public PurchaseOrderLineDto createPurchaseOrderLine(Long purchaseOrderId,
                                                         Long articleId,
                                                         int quantity) throws NotFoundException {
+
         Optional<PurchaseOrder> maybeOrder = orderRepository.findById(purchaseOrderId);
         if (maybeOrder.isEmpty()) {
             throw new NotFoundException("Order " + purchaseOrderId + " not found!");

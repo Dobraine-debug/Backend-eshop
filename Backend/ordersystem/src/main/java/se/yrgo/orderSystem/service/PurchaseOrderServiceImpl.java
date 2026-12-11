@@ -3,6 +3,7 @@ package se.yrgo.orderSystem.service;
 import org.springframework.stereotype.Service;
 import se.yrgo.orderSystem.controller.PurchaseOrderController;
 import se.yrgo.orderSystem.data.PurchaseOrderRepository;
+import se.yrgo.orderSystem.data.SupplierRepository;
 import se.yrgo.orderSystem.domain.OrderStatus;
 import se.yrgo.orderSystem.domain.PurchaseOrder;
 import se.yrgo.orderSystem.domain.Supplier;
@@ -17,27 +18,28 @@ import java.util.Optional;
 @Service
 public class PurchaseOrderServiceImpl implements PurchaseOrderService {
     private final PurchaseOrderRepository repository;
+    private final SupplierRepository supplierRepository;
 
-    private final SupplierService supplierService;
     private final PurchaseOrderLineService purchaseOrderLineService;
 
-    public PurchaseOrderServiceImpl(PurchaseOrderRepository repository, SupplierService supplierService, PurchaseOrderLineService purchaseOrderLineService) {
+    public PurchaseOrderServiceImpl(PurchaseOrderRepository repository, SupplierRepository supplierRepository, PurchaseOrderLineService purchaseOrderLineService) {
         this.repository = repository;
-        this.supplierService = supplierService;
+        this.supplierRepository = supplierRepository;
         this.purchaseOrderLineService = purchaseOrderLineService;
     }
 
     @Override
     public PurchaseOrderDto createPurchaseOrder(PurchaseOrderController.CreatePurchaseOrderRequest request) throws NotFoundException {
         // Check that the supplier exists
-        Optional<Supplier> maybeSupplier = supplierService.getById(request.supplierId());
+        Optional<Supplier> maybeSupplier = supplierRepository.findById(request.supplierId());
+
         if (maybeSupplier.isEmpty()) {
             throw new NotFoundException("Supplier " + request.supplierId() + " not found.");
         }
         Supplier supplier = maybeSupplier.get();
 
         // Check that the employee exists
-        // Optional<Employee> maybeEmployee = service.getById(employeeId)
+        // Optional<Employee> maybeEmployee = employeeService.getById(employeeId)
         if (request.employeeId() == null) {
             throw new NotFoundException("Employee " + request.employeeId() + " not found.");
         }
@@ -55,7 +57,7 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
 
         PurchaseOrder savedOrder = repository.save(order);
 
-        for (PurchaseOrderController.OrderLineRequest lineRequest: request.orderLines()) {
+        for (PurchaseOrderController.OrderLineRequest lineRequest : request.orderLines()) {
             Long articleId = lineRequest.articleId();
             int quantity = lineRequest.quantity();
             purchaseOrderLineService.createPurchaseOrderLine(savedOrder.getId(), articleId, quantity);
