@@ -7,6 +7,7 @@ import se.yrgo.orderSystem.domain.PurchaseOrder;
 import se.yrgo.orderSystem.domain.PurchaseOrderLine;
 import se.yrgo.orderSystem.dto.ArticleQuantityDto;
 import se.yrgo.orderSystem.dto.PurchaseOrderLineDto;
+import se.yrgo.orderSystem.exceptions.NotFoundException;
 import se.yrgo.orderSystem.service.PurchaseOrderLineService;
 import se.yrgo.orderSystem.service.PurchaseOrderService;
 
@@ -17,91 +18,42 @@ import java.util.Optional;
 @RestController
 public class PurchaseOrderLineController {
     private final PurchaseOrderLineService lineService;
-    private final PurchaseOrderService orderService;
 
-    public PurchaseOrderLineController(PurchaseOrderLineService lineService, PurchaseOrderService orderService) {
+    public PurchaseOrderLineController(PurchaseOrderLineService lineService) {
         this.lineService = lineService;
-        this.orderService = orderService;
     }
 
     @PostMapping("/purchase-order-lines")
     public ResponseEntity<PurchaseOrderLineDto> createPurchaseOrderLine(@RequestParam Long purchaseOrderId,
                                                                         @RequestParam Long articleId,
                                                                         @RequestParam int quantity) {
-
-        // Check that the order exists
-        Optional<PurchaseOrder> maybePurchaseOrder = orderService.getById(purchaseOrderId);
-        if (maybePurchaseOrder.isEmpty()) {
+        try {
+            PurchaseOrderLineDto response = lineService.createPurchaseOrderLine(purchaseOrderId, articleId, quantity);
+            return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        } catch (NotFoundException e) {
             return ResponseEntity.notFound().build();
         }
-
-        PurchaseOrder purchaseOrder = maybePurchaseOrder.get();
-
-        // Check that the article exists
-        // Optional<Article> maybeArticle = service.getById(articleId)
-        if (articleId == null) {
-            return ResponseEntity.notFound().build();
-        }
-
-        PurchaseOrderLine line = new PurchaseOrderLine();
-        line.setArticleId(articleId);
-        line.setQuantity(quantity);
-
-        // Connect both sides of the relationship
-        purchaseOrder.addPurchaseOrderLine(line);
-
-        // Save the new order line
-        PurchaseOrderLine savedLine = lineService.createPurchaseOrderLine(line);
-
-        // Save updated order
-        orderService.createPurchaseOrder(purchaseOrder);
-
-        PurchaseOrderLineDto response = new PurchaseOrderLineDto(
-                savedLine.getId(),
-                savedLine.getArticleId(),
-                savedLine.getQuantity());
-
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
-
     }
 
     @GetMapping("/purchase-order-lines/{id}")
     public ResponseEntity<PurchaseOrderLineDto> getById(@PathVariable Long id) {
-        Optional<PurchaseOrderLine> maybeOrderLine = lineService.getById(id);
-
-        if (maybeOrderLine.isEmpty()) {
+        try {
+            PurchaseOrderLineDto response = lineService.getById(id);
+            return ResponseEntity.ok(response);
+        } catch (NotFoundException e) {
             return ResponseEntity.notFound().build();
         }
-
-        PurchaseOrderLine orderLine = maybeOrderLine.get();
-
-        PurchaseOrderLineDto response = new PurchaseOrderLineDto(
-                orderLine.getId(),
-                orderLine.getArticleId(),
-                orderLine.getQuantity());
-
-        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/purchase-order-lines/quantities")
     public ResponseEntity<List<ArticleQuantityDto>> quantityProjection() {
-        List<ArticleQuantityDto> articles = lineService.getTotalQuantitiesPerArticle()
-                .stream()
-                .map(article -> new ArticleQuantityDto(
-                        article.getArticleId(),
-                        article.getTotalQuantity())).toList();
-
+        List<ArticleQuantityDto> articles = lineService.getTotalQuantitiesPerArticle();
         return ResponseEntity.ok(articles);
     }
 
     @GetMapping("/purchase-order-lines/quantities/{articleId}")
     public ResponseEntity<Long> totalQuantityForAnArticle(@PathVariable Long articleId) {
         Long totalQuantity = lineService.getTotalQuantitiesForAnArticle(articleId);
-
-        if (totalQuantity == null) {
-            return ResponseEntity.ok(0L);
-        }
-
         return ResponseEntity.ok(totalQuantity);
     }
 }
