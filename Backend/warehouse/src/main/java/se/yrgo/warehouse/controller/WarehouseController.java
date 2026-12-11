@@ -156,11 +156,11 @@ public class WarehouseController {
     }
 
     @GetMapping("/product-list")
-    List<String> getProductList() {
+    List<Long> getProductList() {
         List<Product> results = service.getAllProducts();
-        List<String> products = new ArrayList<>();
+        List<Long> products = new ArrayList<>();
         for (Product result : results) {
-            String line = result.getId() + " - " + result.getName();
+            Long line = result.getId();
             products.add(line);
         }
         return products;
