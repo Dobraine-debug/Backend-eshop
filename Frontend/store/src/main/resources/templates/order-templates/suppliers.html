@@ -10,7 +10,18 @@
 <a th:href="@{/purchases}">Purchases</a>
 <a th:href="@{/sales}">Sales</a>
 <a th:href="@{/suppliers}">Suppliers</a>
+
 <h1>Suppliers</h1>
+
+<form th:action="@{/suppliers}" th:method="get">
+    Search by id: <input type="text" th:name="id"/>
+    <button type="submit">Search</button>
+</form>
+
+<form th:action="@{/suppliers}" th:method="get">
+    Search by name: <input type="text" th:name="name"/>
+    <button type="submit">Search</button>
+</form>
 
 <table>
     <thead>
