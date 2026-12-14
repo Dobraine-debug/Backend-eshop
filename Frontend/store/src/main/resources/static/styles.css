@@ -328,3 +328,8 @@ h1 {
     .invoice-empty {
         text-align: center;
     }
+
+    /* Customer form */
+.new-customer-form {
+    display: table;
+}

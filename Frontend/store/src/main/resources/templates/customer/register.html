@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html land="en" xlmns:th="http://www.thymeleaf.org" xmlns:xlmns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, intial-scale=1">
+    <title>Register new customer</title>
+    <link rel="stylesheet" th:href="@{style.css}">
+</head>
+<body>
+<main>
+    <h1>Register new customer</h1>
+
+    <form th:action="@{/register}" method="post">
+    <table>
+        <tr>
+            <td>Name:</td>
+            <td><input type="text" name="name" required></td>
+        </tr>
+        <tr>
+            <td>Email:</td>
+            <td><input type="email" name="email" required></td>
+        </tr>
+        <tr>
+            <td>Address:</td>
+            <td><input type="text" name="address" required></td>
+        </tr>
+        <tr>
+            <td>Password:</td>
+            <td><input type="password" name="password" required></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+    <input type="submit" value="Submit">
+            </td>
+        </tr>
+    </table>
+    </form>
+
+    <p><a th:href="@{/store}">Back to home</a></p>
+</main>
+</body>
+</html>

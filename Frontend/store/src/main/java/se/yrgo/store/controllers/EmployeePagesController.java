@@ -32,7 +32,7 @@ public class EmployeePagesController {
                 .retrieve()
                 .body(new ParameterizedTypeReference<List<EmployeeView>>() {});
         model.addAttribute("employees", employees);
-        return "employee/select";
+        return "employee/employee-start-page";
     }
 
     @PostMapping("/select")
