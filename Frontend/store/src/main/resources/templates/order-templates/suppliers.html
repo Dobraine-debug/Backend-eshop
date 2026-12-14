@@ -14,7 +14,7 @@
 <h1>Suppliers</h1>
 
 <form th:action="@{/suppliers}" th:method="get">
-    Search by id: <input type="text" th:name="id"/>
+    Search by id: <input type="number" th:name="id"/>
     <button type="submit">Search</button>
 </form>
 
@@ -25,11 +25,11 @@
 
 <table>
     <thead>
-        <th>Id</th>
-        <th>Name</th>
-        <th>Phone</th>
-        <th>Email</th>
-        <th>Address</th>
+    <th>Id</th>
+    <th>Name</th>
+    <th>Phone</th>
+    <th>Email</th>
+    <th>Address</th>
     </thead>
 
     <tbody>

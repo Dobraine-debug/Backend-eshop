@@ -19,17 +19,17 @@
     <h2>Search for purchases</h2>
 
     <form th:action="@{/purchases}" th:method="get">
-        Search by id: <input type="text" th:name="id"/>
+        Search by id: <input type="number" th:name="id"/>
         <button type="submit">Search</button>
     </form>
 
     <form th:action="@{/purchases}" th:method="get">
-        Search by employee id: <input type="text" th:name="employeeId"/>
+        Search by employee id: <input type="number" th:name="employeeId"/>
         <button type="submit">Search</button>
     </form>
 
     <form th:action="@{/purchases}" th:method="get">
-        Search by supplier id: <input type="text" th:name="supplierId"/>
+        Search by supplier id: <input type="number" th:name="supplierId"/>
         <button type="submit">Search</button>
     </form>
 
@@ -49,24 +49,24 @@
         <th>Products</th>
         </thead>
         <tbody>
-            <tr th:if="${purchases.isEmpty()}">
-                <td colspan="7">No purchases</td>
-            </tr>
+        <tr th:if="${purchases.isEmpty()}">
+            <td colspan="7">No purchases</td>
+        </tr>
 
-            <tr th:each="purchase : ${purchases}">
-                <td th:text="${purchase.id}"></td>
-                <td th:text="${purchase.employeeId}"></td>
-                <td th:text="${purchase.supplierId}"></td>
-                <td th:text="${purchase.orderDate}"></td>
-                <td th:text="${purchase.eta}"></td>
-                <td th:text="${purchase.status}"></td>
-                <td>
-                    <ul>
-                        <li th:each="line : ${purchase.purchaseOrderLineList}"
-                            th:text="'Product ID: ' + ${line.articleId} + '; Quantity: ' + ${line.quantity}"></li>
-                    </ul>
-                </td>
-            </tr>
+        <tr th:each="purchase : ${purchases}">
+            <td th:text="${purchase.id}"></td>
+            <td th:text="${purchase.employeeId}"></td>
+            <td th:text="${purchase.supplierId}"></td>
+            <td th:text="${purchase.orderDate}"></td>
+            <td th:text="${purchase.eta}"></td>
+            <td th:text="${purchase.status}"></td>
+            <td>
+                <ul>
+                    <li th:each="line : ${purchase.purchaseOrderLineList}"
+                        th:text="'Product ID: ' + ${line.articleId} + '; Quantity: ' + ${line.quantity}"></li>
+                </ul>
+            </td>
+        </tr>
         </tbody>
     </table>
 </div>
