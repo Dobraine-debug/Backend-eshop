@@ -1,10 +1,11 @@
 services:
-  warehouse-service:
-    container_name: warehouse_app
+  app:
+    container_name: "service"
     build:
       context: .
+      dockerfile: dockerfile
     ports:
       - "8090:8090"
     environment:
-      - DB_URL=jdbc:h2:mem:testdb
-      - DB_USER=sa
+      SPRING_DATASOURCE_URL: jdbc:h2:mem:testdb
+      SPRING_DATASOURCE_USERNAME: sa
