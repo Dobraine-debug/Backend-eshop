@@ -1,16 +1,31 @@
 package se.yrgo.store.controllers.ordercontrollers;
 
 public class PurchaseOrderLine {
-    private Long id;
-    private Long purchaseOrderid;
     private Long articleId;
     private int quantity;
+    private Long id;
 
     public PurchaseOrderLine() {}
 
-    public PurchaseOrderLine(Long purchaseOrderid, Long articleId, int quantity) {
-        this.purchaseOrderid = purchaseOrderid;
+    public PurchaseOrderLine(Long articleId, int quantity, Long id) {
         this.articleId = articleId;
+        this.quantity = quantity;
+        this.id = id;
+    }
+
+    public Long getArticleId() {
+        return articleId;
+    }
+
+    public void setArticleId(Long articleId) {
+        this.articleId = articleId;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(int quantity) {
         this.quantity = quantity;
     }
 
@@ -18,27 +33,7 @@ public class PurchaseOrderLine {
         return id;
     }
 
-    public Long getPurchaseOrderid() {
-        return purchaseOrderid;
-    }
-
-    public Long getArticleId() {
-        return articleId;
-    }
-
-    public int getQuantity() {
-        return quantity;
-    }
-
-    public void setPurchaseOrderid(Long purchaseOrderid) {
-        this.purchaseOrderid = purchaseOrderid;
-    }
-
-    public void setArticleId(Long articleId) {
-        this.articleId = articleId;
-    }
-
-    public void setQuantity(int quantity) {
-        this.quantity = quantity;
+    public void setId(Long id) {
+        this.id = id;
     }
 }

@@ -46,19 +46,29 @@
         <th>Order Date</th>
         <th>Eta</th>
         <th>Status</th>
+        <th>Products</th>
         </thead>
         <tbody>
-        <tr th:each="purchase : ${purchases}">
-            <td th:text="${purchase.id}"></td>
-            <td th:text="${purchase.employeeId}"></td>
-            <td th:text="${purchase.supplierId}"></td>
-            <td th:text="${purchase.orderDate}"></td>
-            <td th:text="${purchase.eta}"></td>
-            <td th:text="${purchase.status}"></td>
-        </tr>
+            <tr th:if="${purchases.isEmpty()}">
+                <td colspan="7">No purchases</td>
+            </tr>
+
+            <tr th:each="purchase : ${purchases}">
+                <td th:text="${purchase.id}"></td>
+                <td th:text="${purchase.employeeId}"></td>
+                <td th:text="${purchase.supplierId}"></td>
+                <td th:text="${purchase.orderDate}"></td>
+                <td th:text="${purchase.eta}"></td>
+                <td th:text="${purchase.status}"></td>
+                <td>
+                    <ul>
+                        <li th:each="line : ${purchase.purchaseOrderLineList}"
+                            th:text="'Product ID: ' + ${line.articleId} + '; Quantity: ' + ${line.quantity}"></li>
+                    </ul>
+                </td>
+            </tr>
         </tbody>
     </table>
 </div>
-
 </body>
 </html>

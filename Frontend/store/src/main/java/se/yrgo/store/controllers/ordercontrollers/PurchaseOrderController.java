@@ -146,7 +146,8 @@ public class PurchaseOrderController {
 
     @PostMapping(value = "/create-purchase")
     public String createNewPurchase(@ModelAttribute("orderForm") OrderForm form, Model model, RedirectAttributes redirect) {
-        // TODO: Validation
+        // TODO: Validation:
+        // supplier id must be valid, otherwise crashes (backend takes care of this already...)
 
         List<OrderLineRequest> lines = new ArrayList<>();
         for (OrderLineForm line : form.getLines()) {
