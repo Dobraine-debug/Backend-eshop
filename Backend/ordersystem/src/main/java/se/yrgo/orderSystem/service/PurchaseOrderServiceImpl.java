@@ -1,6 +1,11 @@
 package se.yrgo.orderSystem.service;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.ResourceAccessException;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.server.ResponseStatusException;
 import se.yrgo.orderSystem.controller.PurchaseOrderController;
 import se.yrgo.orderSystem.data.PurchaseOrderRepository;
 import se.yrgo.orderSystem.data.SupplierRepository;
@@ -19,6 +24,7 @@ import java.util.Optional;
 public class PurchaseOrderServiceImpl implements PurchaseOrderService {
     private final PurchaseOrderRepository repository;
     private final SupplierRepository supplierRepository;
+    private final RestClient employeeClient = RestClient.create("http://localhost:8083");
 
     private final PurchaseOrderLineService purchaseOrderLineService;
 
@@ -38,14 +44,19 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
         }
         Supplier supplier = maybeSupplier.get();
 
-        // Check that the employee exists
-        // Optional<Employee> maybeEmployee = employeeService.getById(employeeId)
-        if (request.employeeId() == null) {
+        // Get employee from employee service, check that the service works and that the employee exists
+        try {
+            employeeClient.get()
+                    .uri("/employees/{id}", request.employeeId())
+                    .retrieve()
+                    .toBodilessEntity();
+        } catch (HttpClientErrorException.NotFound e) {
             throw new NotFoundException("Employee " + request.employeeId() + " not found.");
+        } catch (ResourceAccessException e) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Employee service is not available");
         }
 
         PurchaseOrder order = new PurchaseOrder();
-
         LocalDate orderDate = LocalDate.now();
         LocalDate eta = orderDate.plusDays(7);
 
@@ -58,6 +69,12 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
         PurchaseOrder savedOrder = repository.save(order);
 
         for (PurchaseOrderController.OrderLineRequest lineRequest : request.orderLines()) {
+
+            // Check that the article exists
+            if (lineRequest.articleId() == null) {
+                throw new NotFoundException("Product " + lineRequest.articleId() + " not found.");
+            }
+
             Long articleId = lineRequest.articleId();
             int quantity = lineRequest.quantity();
             purchaseOrderLineService.createPurchaseOrderLine(savedOrder.getId(), articleId, quantity);
