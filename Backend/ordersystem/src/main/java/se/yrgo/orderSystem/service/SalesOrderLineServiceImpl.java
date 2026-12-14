@@ -1,11 +1,17 @@
 package se.yrgo.orderSystem.service;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.ResourceAccessException;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.server.ResponseStatusException;
 import se.yrgo.orderSystem.data.SalesOrderLineRepository;
 import se.yrgo.orderSystem.data.SalesOrderRepository;
 import se.yrgo.orderSystem.domain.SalesOrder;
 import se.yrgo.orderSystem.domain.SalesOrderLine;
 import se.yrgo.orderSystem.dto.ArticleQuantityDto;
+import se.yrgo.orderSystem.dto.ProductDto;
 import se.yrgo.orderSystem.dto.SalesOrderLineDto;
 import se.yrgo.orderSystem.exceptions.NotFoundException;
 
@@ -17,6 +23,7 @@ import java.util.Optional;
 public class SalesOrderLineServiceImpl implements SalesOrderLineService {
     private final SalesOrderLineRepository lineRepository;
     private final SalesOrderRepository orderRepository;
+    private final RestClient warehouseClient = RestClient.create("http://localhost:8090");
 
     public SalesOrderLineServiceImpl(SalesOrderLineRepository lineRepository, SalesOrderRepository orderRepository) {
         this.lineRepository = lineRepository;
@@ -31,34 +38,43 @@ public class SalesOrderLineServiceImpl implements SalesOrderLineService {
         }
 
         SalesOrder order = maybeSalesOrder.get();
+        ProductDto productDto;
 
-        // TODO: Check that the article exists
-        if (articleId == null) {
+        // Contact warehouse service and check that the article exists
+        try {
+            productDto = warehouseClient.get()
+                    .uri("/warehouse/product/{product}", articleId)
+                    .retrieve()
+                    .body(ProductDto.class);
+        } catch (HttpClientErrorException.NotFound e) {
             throw new NotFoundException("Product " + articleId + " not found.");
+        } catch (ResourceAccessException e) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                    "Warehouse service is not available");
         }
 
-        // Check that quantity is not zero or less
+        // Validate quantity
         if (quantity <= 0) {
             throw new IllegalArgumentException("Quantity cannot be zero or less.");
         }
+
+        double unitPrice = productDto.getPrice();
 
         SalesOrderLine orderLine = new SalesOrderLine();
         orderLine.setSalesOrder(order);
         orderLine.setArticleId(articleId);
         orderLine.setQuantity(quantity);
+        orderLine.setUnitPrice(BigDecimal.valueOf(unitPrice));
 
         SalesOrderLine savedSalesOrderLine = lineRepository.save(orderLine);
 
         // Connect both sides of the relationship
         order.addSalesOrderLine(savedSalesOrderLine);
 
-        // TODO: get the unit price from warehouse service
-        // orderLine.setUnitPrice();
-
-        // TODO: calculate and update the order total
-        BigDecimal articleUnitPrice = new BigDecimal(orderLine.getQuantity());
-        BigDecimal linePrice = orderLine.getUnitPrice().multiply(articleUnitPrice);
-        order.setTotalPrice(order.getTotalPrice().add(linePrice));
+        // Calculate and update the order total
+        BigDecimal articleQuantity = new BigDecimal(orderLine.getQuantity());
+        BigDecimal totalLinePrice = orderLine.getUnitPrice().multiply(articleQuantity);
+        order.setTotalPrice(order.getTotalPrice().add(totalLinePrice));
         // Save the updated order
         orderRepository.save(order);
 

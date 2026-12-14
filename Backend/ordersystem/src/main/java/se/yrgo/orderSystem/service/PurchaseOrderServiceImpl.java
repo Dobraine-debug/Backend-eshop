@@ -2,6 +2,7 @@ package se.yrgo.orderSystem.service;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
@@ -25,7 +26,6 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
     private final PurchaseOrderRepository repository;
     private final SupplierRepository supplierRepository;
     private final RestClient employeeClient = RestClient.create("http://localhost:8083");
-
     private final PurchaseOrderLineService purchaseOrderLineService;
 
     public PurchaseOrderServiceImpl(PurchaseOrderRepository repository, SupplierRepository supplierRepository, PurchaseOrderLineService purchaseOrderLineService) {
@@ -34,8 +34,9 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
         this.purchaseOrderLineService = purchaseOrderLineService;
     }
 
+    @Transactional
     @Override
-    public PurchaseOrderDto createPurchaseOrder(PurchaseOrderController.CreatePurchaseOrderRequest request) throws NotFoundException {
+    public PurchaseOrderDto createPurchaseOrder(PurchaseOrderController.CreatePurchaseOrderRequest request) throws NotFoundException, ResponseStatusException {
         // Check that the supplier exists
         Optional<Supplier> maybeSupplier = supplierRepository.findById(request.supplierId());
 
@@ -66,15 +67,13 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
         order.setEta(eta);
         order.setStatus(OrderStatus.ORDERED);
 
+        if (request.orderLines() == null || request.orderLines().isEmpty()) {
+            throw new IllegalArgumentException("An order must contain at least one product.");
+        }
+
         PurchaseOrder savedOrder = repository.save(order);
 
         for (PurchaseOrderController.OrderLineRequest lineRequest : request.orderLines()) {
-
-            // Check that the article exists
-            if (lineRequest.articleId() == null) {
-                throw new NotFoundException("Product " + lineRequest.articleId() + " not found.");
-            }
-
             Long articleId = lineRequest.articleId();
             int quantity = lineRequest.quantity();
             purchaseOrderLineService.createPurchaseOrderLine(savedOrder.getId(), articleId, quantity);

@@ -1,6 +1,12 @@
 package se.yrgo.orderSystem.service;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.ResourceAccessException;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.server.ResponseStatusException;
 import se.yrgo.orderSystem.controller.SalesOrderController;
 import se.yrgo.orderSystem.data.SalesOrderRepository;
 import se.yrgo.orderSystem.domain.OrderStatus;
@@ -19,19 +25,28 @@ import java.util.Optional;
 public class SalesOrderServiceImpl implements SalesOrderService {
     private final SalesOrderRepository repository;
     private final SalesOrderLineService salesOrderLineService;
+    private final RestClient customerClient = RestClient.create("http://localhost:8081");
 
     public SalesOrderServiceImpl(SalesOrderRepository repository, SalesOrderLineService salesOrderLineService) {
         this.repository = repository;
         this.salesOrderLineService = salesOrderLineService;
     }
 
+    @Transactional
     @Override
-    public SalesOrderDto createSalesOrder(SalesOrderController.CreateSalesOrderRequest request) throws NotFoundException {
+    public SalesOrderDto createSalesOrder(SalesOrderController.CreateSalesOrderRequest request) throws NotFoundException, ResponseStatusException {
 
-        // Check that the customer exists
-        // Optional<Customer> maybecustomer = customerService.getById(customerId);
-        if (request.customerId() == null) {
-            throw new NotFoundException("Customer " + request.customerId() + " not found." );
+        // Contact customer service and check that the customer exists
+        try {
+            customerClient.get()
+                    .uri("/customers/{id}", request.customerId())
+                    .retrieve()
+                    .toBodilessEntity();
+        } catch (HttpClientErrorException.NotFound e) {
+            throw new NotFoundException("Customer " + request.customerId() + " not found.");
+        } catch (ResourceAccessException e) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                    "Customer service is not available");
         }
 
         SalesOrder order = new SalesOrder();
@@ -39,28 +54,23 @@ public class SalesOrderServiceImpl implements SalesOrderService {
         LocalDate orderDate = LocalDate.now();
         LocalDate eta = orderDate.plusDays(7);
 
-        // The total price is accumulated by each order line, that adds itself to the order.
         order.setTotalPrice(BigDecimal.ZERO);
         order.setCustomerId(request.customerId());
         order.setOrderDate(orderDate);
         order.setEta(eta);
         order.setStatus(OrderStatus.ORDERED);
 
+        if (request.orderLines() == null || request.orderLines().isEmpty()) {
+            throw new IllegalArgumentException("An order must contain at least one product.");
+        }
+
         SalesOrder savedOrder = repository.save(order);
 
         for (SalesOrderController.OrderLineRequest lineRequest : request.orderLines()) {
-
-            // Check that the article exists
-            if (lineRequest.articleId() == null) {
-                throw new NotFoundException("Product " + lineRequest.articleId() + " not found.");
-            }
-
             Long articleId = lineRequest.articleId();
             int quantity = lineRequest.quantity();
             salesOrderLineService.createSalesOrderLine(savedOrder.getId(), articleId, quantity);
         }
-
-        // TODO: Get all the lines and calculate total price
 
         SalesOrderDto orderDto = new SalesOrderDto(
                 savedOrder.getId(),

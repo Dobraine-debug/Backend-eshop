@@ -19,7 +19,7 @@ import java.util.Optional;
 
 @RestController
 public class SalesOrderController {
-    private SalesOrderService salesOrderService;
+    private final SalesOrderService salesOrderService;
 
     public SalesOrderController(SalesOrderService salesOrderService) {
         this.salesOrderService = salesOrderService;
@@ -36,6 +36,8 @@ public class SalesOrderController {
             return ResponseEntity.status(HttpStatus.CREATED).body(response);
         } catch (NotFoundException e) {
             return ResponseEntity.notFound().build();
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().build();
         }
     }
 
