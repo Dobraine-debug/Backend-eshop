@@ -37,6 +37,7 @@
         <module>employee</module>
         <module>Frontend/store</module>
         <module>Backend/warehouse</module>
+        <module>Backend/ordersystem</module>
     </modules>
 
 </project>
