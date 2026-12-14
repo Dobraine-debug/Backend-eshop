@@ -1,20 +1,13 @@
 package se.yrgo.orderSystem.controller;
 
-import org.apache.catalina.connector.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import se.yrgo.orderSystem.domain.SalesOrder;
-import se.yrgo.orderSystem.domain.SalesOrderLine;
 import se.yrgo.orderSystem.dto.ArticleQuantityDto;
 import se.yrgo.orderSystem.dto.SalesOrderLineDto;
 import se.yrgo.orderSystem.exceptions.NotFoundException;
 import se.yrgo.orderSystem.service.SalesOrderLineService;
-import se.yrgo.orderSystem.service.SalesOrderService;
-
-import java.math.BigDecimal;
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 public class SalesOrderLineController {
