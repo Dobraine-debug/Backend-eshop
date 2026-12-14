@@ -17,7 +17,7 @@
             <td><a th:href="@{/store/profile/customer-info}"><span sec:authorize="!isAuthenticated()">Login</span>
                 <span sec:authorize="isAuthenticated()">Profile</span></a>
                 <br>
-                <a sec:authorize="!isAuthenticated()">Register</a>
+                <a sec:authorize="!isAuthenticated()" th:href="@{/register}">Register</a>
                 <a sec:authorize="isAuthenticated()" th:href="@{/logout}">Logout</a></td>
             <td><img sec:authorize="isAuthenticated()" th:src="@{/images/cart-shopping-solid.png}"></img></td>
             <td><a sec:authorize="isAuthenticated()" th:href="@{/store/cart}">Your cart</a></td></tr></table></div></div>
