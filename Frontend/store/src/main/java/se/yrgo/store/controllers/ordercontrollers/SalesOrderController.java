@@ -6,6 +6,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.client.RestClient;
+import se.yrgo.store.controllers.orderdtos.SalesOrder;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -33,12 +34,22 @@ public class SalesOrderController {
 
     @GetMapping(value = "/sales", params = "id")
     public String getById(@RequestParam(required = false) Long id, Model model) {
-        SalesOrder sales = restClient.get()
-                .uri("/sales-orders/{id}", id)
-                .retrieve()
-                .body(SalesOrder.class);
 
-        model.addAttribute("sales", List.of(sales));
+        if (id != null) {
+            SalesOrder sales = restClient.get()
+                    .uri("/sales-orders/{id}", id)
+                    .retrieve()
+                    .body(SalesOrder.class);
+            model.addAttribute("sales", List.of(sales));
+        } else {
+            List<SalesOrder> sales = restClient.get()
+                    .uri("/sales-orders")
+                    .retrieve()
+                    .body(new ParameterizedTypeReference<>() {
+                    });
+            model.addAttribute("sales", sales);
+        }
+
 
         return "order-templates/sales";
     }

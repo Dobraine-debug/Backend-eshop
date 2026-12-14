@@ -1,6 +1,5 @@
 package se.yrgo.store.controllers.ordercontrollers;
 
-import org.springframework.cglib.core.Local;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
@@ -11,6 +10,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import se.yrgo.store.controllers.orderdtos.OrderForm;
+import se.yrgo.store.controllers.orderdtos.OrderLineForm;
+import se.yrgo.store.controllers.orderdtos.PurchaseOrder;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -46,12 +48,22 @@ public class PurchaseOrderController {
 
     @GetMapping(value = "/purchases", params = "id")
     public String getById(@RequestParam(required = false) Long id, Model model) {
-        PurchaseOrder purchases = restClient.get()
-                .uri("/purchase-orders/{id}", id)
-                .retrieve()
-                .body(PurchaseOrder.class);
 
-        model.addAttribute("purchases", List.of(purchases));
+        if (id != null) {
+            PurchaseOrder purchases = restClient.get()
+                    .uri("/purchase-orders/{id}", id)
+                    .retrieve()
+                    .body(PurchaseOrder.class);
+            model.addAttribute("purchases", List.of(purchases));
+        } else {
+            List<PurchaseOrder> purchases = restClient.get()
+                    .uri("/purchase-orders")
+                    .retrieve()
+                    .body(new ParameterizedTypeReference<>() {
+                    });
+            model.addAttribute("purchases", purchases);
+        }
+
 
         return "order-templates/purchases";
     }
