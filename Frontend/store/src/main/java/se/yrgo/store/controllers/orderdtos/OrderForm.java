@@ -1,4 +1,4 @@
-package se.yrgo.store.controllers.ordercontrollers;
+package se.yrgo.store.controllers.orderdtos;
 
 import java.util.ArrayList;
 import java.util.List;
