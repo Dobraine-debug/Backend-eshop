@@ -1,6 +1,11 @@
 package se.yrgo.orderSystem.service;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.ResourceAccessException;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.server.ResponseStatusException;
 import se.yrgo.orderSystem.data.PurchaseOrderLineRepository;
 import se.yrgo.orderSystem.data.PurchaseOrderRepository;
 import se.yrgo.orderSystem.domain.PurchaseOrder;
@@ -14,9 +19,9 @@ import java.util.Optional;
 
 @Service
 public class PurchaseOrderLineServiceImpl implements PurchaseOrderLineService {
-
     private final PurchaseOrderLineRepository lineRepository;
     private final PurchaseOrderRepository orderRepository;
+    private final RestClient warehouseClient = RestClient.create("http://localhost:8090");
 
     public PurchaseOrderLineServiceImpl(PurchaseOrderLineRepository lineRepository, PurchaseOrderRepository orderRepository) {
         this.lineRepository = lineRepository;
@@ -26,18 +31,31 @@ public class PurchaseOrderLineServiceImpl implements PurchaseOrderLineService {
     @Override
     public PurchaseOrderLineDto createPurchaseOrderLine(Long purchaseOrderId,
                                                         Long articleId,
-                                                        int quantity) throws NotFoundException {
+                                                        int quantity) throws NotFoundException, IllegalArgumentException, ResponseStatusException {
 
+        // Validate the order
         Optional<PurchaseOrder> maybeOrder = orderRepository.findById(purchaseOrderId);
         if (maybeOrder.isEmpty()) {
             throw new NotFoundException("Order " + purchaseOrderId + " not found!");
         }
         PurchaseOrder order = maybeOrder.get();
 
-        // Check that the article exists.
-        // Optional<Article> maybeArticle = service.getById(articleId)
-        if (articleId == null) {
-            throw new NotFoundException("Article " + articleId + " not found!");
+        // Contact warehouse for the article, check that the service works and that the product exists
+        try {
+            warehouseClient.get()
+                    .uri("/warehouse/product/{product}", articleId)
+                    .retrieve()
+                    .toBodilessEntity();
+        } catch (HttpClientErrorException.NotFound e) {
+            throw new NotFoundException("Product " + articleId + " not found");
+        } catch (ResourceAccessException e) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                    "Warehouse service is not available");
+        }
+
+        // Validate quantity
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Quantity cannot be zero or less");
         }
 
         PurchaseOrderLine orderLine = new PurchaseOrderLine();
