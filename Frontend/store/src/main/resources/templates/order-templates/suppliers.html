@@ -7,41 +7,47 @@
 </head>
 <body>
 
-<a th:href="@{/purchases}">Purchases</a>
-<a th:href="@{/sales}">Sales</a>
-<a th:href="@{/suppliers}">Suppliers</a>
-
+<nav id="supplier-navbar">
+    <a th:href="@{/purchases}">Purchases</a>
+    <a th:href="@{/sales}">Sales</a>
+    <a th:href="@{/suppliers}">Suppliers</a>
+</nav>
 <h1>Suppliers</h1>
 
-<form th:action="@{/suppliers}" th:method="get">
-    Search by id: <input type="number" th:name="id"/>
-    <button type="submit">Search</button>
-</form>
+<div id="supplier-search-form">
+    <h2>Search for suppliers</h2>
+    <form th:action="@{/suppliers}" th:method="get">
+        Search by id: <input type="number" th:name="id"/>
+        <button type="submit">Search</button>
+    </form>
 
-<form th:action="@{/suppliers}" th:method="get">
-    Search by name: <input type="text" th:name="name"/>
-    <button type="submit">Search</button>
-</form>
+    <form th:action="@{/suppliers}" th:method="get">
+        Search by name: <input type="text" th:name="name"/>
+        <button type="submit">Search</button>
+    </form>
+</div>
 
-<table>
-    <thead>
-    <th>Id</th>
-    <th>Name</th>
-    <th>Phone</th>
-    <th>Email</th>
-    <th>Address</th>
-    </thead>
+<div id="supplier-table">
+    <table>
+        <thead>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Address</th>
+        </thead>
 
-    <tbody>
-    <tr th:each="supplier : ${suppliers}">
-        <td th:text="${supplier.id}"></td>
-        <td th:text="${supplier.name}"></td>
-        <td th:text="${supplier.phone}"></td>
-        <td th:text="${supplier.email}"></td>
-        <td th:text="${supplier.address}"></td>
-    </tr>
-    </tbody>
-</table>
+        <tbody>
+        <tr th:each="supplier : ${suppliers}">
+            <td th:text="${supplier.id}"></td>
+            <td th:text="${supplier.name}"></td>
+            <td th:text="${supplier.phone}"></td>
+            <td th:text="${supplier.email}"></td>
+            <td th:text="${supplier.address}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
 
 </body>
 </html>
