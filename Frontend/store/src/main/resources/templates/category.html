@@ -18,7 +18,9 @@
         <span sec:authorize="isAuthenticated()">Profile</span></a>
         <br>
         <a sec:authorize="!isAuthenticated()">Register</a>
-        <a sec:authorize="isAuthenticated()" th:href="@{/logout}">Logout</a></td></tr></table></div></div>
+        <a sec:authorize="isAuthenticated()" th:href="@{/logout}">Logout</a></td>
+      <td><img sec:authorize="isAuthenticated()" th:src="@{/images/cart-shopping-solid.png}"></img></td>
+      <td><a sec:authorize="isAuthenticated()" th:href="@{/store/cart}">Your cart</a></td></tr></table></div></div>
 <div class="navbar" th:if="${categories}">
   <div th:each="category: ${categories}" class="dropdown">
     <button class="dropbtn"><a th:text="${category.name}" th:href="@{/store/category/{category}(category=${category.name})}"></a></button>

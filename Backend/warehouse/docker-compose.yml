@@ -1,0 +1,11 @@
+services:
+  app:
+    container_name: "service"
+    build:
+      context: .
+      dockerfile: dockerfile
+    ports:
+      - "8090:8090"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:h2:mem:testdb
+      SPRING_DATASOURCE_USERNAME: sa
