@@ -6,14 +6,22 @@
     <title>Create Purchase</title>
 </head>
 <body>
-<h1>Create new purchase order</h1>
 
-<div>
+<nav id="create-purchase-navbar">
+    <a th:href="@{/purchases}">Purchases</a>
+    <a th:href="@{/sales}">Sales</a>
+    <a th:href="@{/suppliers}">Suppliers</a>
+</nav>
+
+<h1>Create new purchase order</h1>
+<h2 th:text="${errorMessage}" style="color: red"></h2>
+
+<div id="create-purchase-form">
     <form th:action="@{/add-to-cart}" th:object="${orderForm}" method="post">
         Enter Employee ID:
-        <input th:field="*{employeeId}"/><br><br>
+        <input type="number" th:field="*{employeeId}" required/><br><br>
         Enter Supplier ID:
-        <input th:field="*{supplierId}"/><br><br>
+        <input type="number" th:field="*{supplierId}" required/><br><br>
 
         <h2>Cart</h2>
         <p th:if="*{lines.isEmpty()}">The cart is Empty.</p>
@@ -36,9 +44,9 @@
 
         <h2>Add Product</h2>
         Article ID:
-        <input th:field="*{newArticleId}"/><br><br>
+        <input type="number" th:field="*{newArticleId}" required/><br><br>
         Quantity:
-        <input th:field="*{newQuantity}"/><br><br>
+        <input type="number" th:field="*{newQuantity}" min="1" required/><br><br>
         <button type="submit">Add to cart</button>
         <button type="submit" th:formaction="@{/create-purchase}">Purchase</button>
     </form>

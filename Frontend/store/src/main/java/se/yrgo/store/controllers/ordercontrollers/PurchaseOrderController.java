@@ -4,15 +4,11 @@ import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-import se.yrgo.store.controllers.orderdtos.OrderForm;
-import se.yrgo.store.controllers.orderdtos.OrderLineForm;
-import se.yrgo.store.controllers.orderdtos.PurchaseOrder;
+import org.springframework.web.server.ResponseStatusException;
+import se.yrgo.store.controllers.orderdtos.*;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -49,22 +45,21 @@ public class PurchaseOrderController {
     @GetMapping(value = "/purchases", params = "id")
     public String getById(@RequestParam(required = false) Long id, Model model) {
 
-        if (id != null) {
+        try {
             PurchaseOrder purchases = restClient.get()
                     .uri("/purchase-orders/{id}", id)
                     .retrieve()
                     .body(PurchaseOrder.class);
             model.addAttribute("purchases", List.of(purchases));
-        } else {
+        } catch (HttpClientErrorException.NotFound e) {
             List<PurchaseOrder> purchases = restClient.get()
                     .uri("/purchase-orders")
                     .retrieve()
                     .body(new ParameterizedTypeReference<>() {
                     });
             model.addAttribute("purchases", purchases);
+            model.addAttribute("errorMessage", "Purchase order not found");
         }
-
-
         return "order-templates/purchases";
     }
 
@@ -147,7 +142,16 @@ public class PurchaseOrderController {
 
     @PostMapping(value = "/add-to-cart")
     public String addToCart(@ModelAttribute("orderForm") OrderForm form, Model model) {
-        // TODO: Validation
+
+        if (form.getNewArticleId() == null) {
+            model.addAttribute("errorMessage", "Please, enter a product ID.");
+            return "order-templates/create-purchase";
+        }
+
+        if (form.getNewQuantity() <= 0) {
+            model.addAttribute("errorMessage", "Quantity must be greater than zero.");
+            return "order-templates/create-purchase";
+        }
 
         OrderLineForm line = new OrderLineForm(form.getNewArticleId(), form.getNewQuantity());
         form.addLine(line);
@@ -157,32 +161,60 @@ public class PurchaseOrderController {
     }
 
     @PostMapping(value = "/create-purchase")
-    public String createNewPurchase(@ModelAttribute("orderForm") OrderForm form, Model model, RedirectAttributes redirect) {
-        // TODO: Validation:
-        // supplier id must be valid, otherwise crashes (backend takes care of this already...)
+    public String createNewPurchase(@ModelAttribute("orderForm") OrderForm form, Model model) {
 
+        PurchaseOrder purchaseOrder = new PurchaseOrder();
+        Long employeeId = form.getEmployeeId();
+        Long supplierId = form.getSupplierId();
         List<OrderLineRequest> lines = new ArrayList<>();
+
         for (OrderLineForm line : form.getLines()) {
             lines.add(new OrderLineRequest(line.getArticleId(), line.getQuantity()));
         }
+
         CreatePurchaseOrderRequest request = new CreatePurchaseOrderRequest(
-                form.getEmployeeId(),
-                form.getSupplierId(),
+                employeeId,
+                supplierId,
                 lines);
 
-        PurchaseOrder purchaseOrder = restClient.post()
-                .uri("/purchase-orders")
-                .contentType(MediaType.APPLICATION_JSON)
-                .body(request)
-                .retrieve()
-                .body(PurchaseOrder.class);
-
-        // send back the order just created so that the user knows
-        model.addAttribute("purchaseOrder", purchaseOrder);
-
-        if (purchaseOrder != null) {
-            model.addAttribute("message", purchaseOrder);
+        try {
+            purchaseOrder = restClient.post()
+                    .uri("/purchase-orders")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(request)
+                    .retrieve()
+                    .body(PurchaseOrder.class);
+        } catch (HttpClientErrorException.NotFound | ResponseStatusException | HttpClientErrorException.BadRequest e) {
+            model.addAttribute("errorMessage", "Something went wrong while creating a new order. Please, try again.");
+            return "order-templates/create-purchase";
         }
+
+        model.addAttribute("purchaseOrder", purchaseOrder);
+        return "redirect:/purchases";
+    }
+
+    @PostMapping(value = "/purchases", params = {"status", "id"})
+    public String updateStatus(@RequestParam OrderStatus status, @RequestParam Long id, Model model) {
+        try {
+            restClient.get()
+                    .uri("/purchase-orders/{id}", id)
+                    .retrieve()
+                    .body(PurchaseOrder.class);
+        } catch (HttpClientErrorException.NotFound e) {
+            List<PurchaseOrder> purchase = restClient.get()
+                    .uri("/purchase-orders")
+                    .retrieve()
+                    .body(new ParameterizedTypeReference<>() {
+                    });
+            model.addAttribute("purchase", purchase);
+            model.addAttribute("errorMessage", "Purchase order not found");
+            return "order-templates/purchases";
+        }
+
+        restClient.put()
+                .uri("/purchase-orders/{id}/status?status={status}", id, status)
+                .retrieve()
+                .toBodilessEntity();
 
         return "redirect:/purchases";
     }

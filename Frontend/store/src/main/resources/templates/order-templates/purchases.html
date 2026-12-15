@@ -7,15 +7,17 @@
 </head>
 <body>
 
-<div>
+<nav id="purchase-navbar">
     <a th:href="@{/purchases}">Purchases</a>
     <a th:href="@{/sales}">Sales</a>
     <a th:href="@{/suppliers}">Suppliers</a><br><br>
-
     <a th:href="@{/create-purchase}">Create new purchase order</a>
+</nav>
 
-    <h1>Purchases</h1>
+<h1>Purchases</h1>
+<h2 th:text="${errorMessage}" style="color: red"></h2>
 
+<div id="purchase-search-forms">
     <h2>Search for purchases</h2>
 
     <form th:action="@{/purchases}" th:method="get">
@@ -34,10 +36,12 @@
     </form>
 
     <form th:action="@{/purchases}" th:method="get">
-        Search by order date: <input type="text" th:name="date"/>
+        Search by order date: <input type="date" th:name="date"/>
         <button type="submit">Search</button>
     </form>
+</div>
 
+<div id="purchase-table">
     <table>
         <thead>
         <th>Order Id</th>
@@ -49,9 +53,9 @@
         <th>Products</th>
         </thead>
         <tbody>
-        <tr th:if="${purchases.isEmpty()}">
-            <td colspan="7">No purchases</td>
-        </tr>
+        <!--        <tr th:if="${purchases.isEmpty() || purchases == null}">-->
+        <!--            <td colspan="7">No purchases</td>-->
+        <!--        </tr>-->
 
         <tr th:each="purchase : ${purchases}">
             <td th:text="${purchase.id}"></td>
@@ -70,5 +74,21 @@
         </tbody>
     </table>
 </div>
+
+<div id="purchase-update-div">
+    <h2>Update purchase order status</h2>
+    <form th:action="@{/purchases}" th:method="post">
+        Order id: <input type="number" th:name="id" required/><br><br>
+        <label for="status">Update order status</label>
+        <select name="status" id="status">
+            <option th:value="ORDERED" th:text="ORDERED"></option>
+            <option th:value="SHIPPED" th:text="SHIPPED"></option>
+            <option th:value="DELIVERED" th:text="DELIVERED"></option>
+            <option th:value="CANCELLED" th:text="CANCELLED"></option>
+        </select>
+        <button type="submit">Update</button>
+    </form>
+</div>
+
 </body>
 </html>

@@ -7,12 +7,17 @@
 </head>
 <body>
 
-<a th:href="@{/purchases}">Purchases</a>
-<a th:href="@{/sales}">Sales</a>
-<a th:href="@{/suppliers}">Suppliers</a>
+<nav id="sales-navbar">
+    <a th:href="@{/purchases}">Purchases</a>
+    <a th:href="@{/sales}">Sales</a>
+    <a th:href="@{/suppliers}">Suppliers</a>
+</nav>
+
 <h1>Sales</h1>
+<h2 th:text="${errorMessage}" style="color: red"></h2>
 
 <div id="sales-search-forms">
+    <h2>Search for sales</h2>
     <form th:action="@{/sales}" th:method="get">
         Search by id: <input type="number" th:name="id"/>
         <button type="submit">Search</button>
@@ -24,39 +29,40 @@
     </form>
 
     <form th:action="@{/sales}" th:method="get">
-        Search by date: <input type="text" th:name="date"/>
+        Search by date: <input type="date" th:name="date"/>
         <button type="submit">Search</button>
     </form>
 </div>
 
-<table id="sales-tables">
-    <thead>
-    <tr>
-        <th>Order Id</th>
-        <th>Customer Id</th>
-        <th>Order Date</th>
-        <th>Eta</th>
-        <th>Total Price</th>
-        <th>Status</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="sale : ${sales}">
-        <td th:text="${sale.id}"></td>
-        <td th:text="${sale.customerId}"></td>
-        <td th:text="${sale.orderDate}"></td>
-        <td th:text="${sale.eta}"></td>
-        <td th:text="${sale.totalPrice}"></td>
-        <td th:text="${sale.status}"></td>
-    </tr>
-    </tbody>
-</table>
+<div id="sales-table">
+    <table id="sales-tables">
+        <thead>
+        <tr>
+            <th>Order Id</th>
+            <th>Customer Id</th>
+            <th>Order Date</th>
+            <th>Eta</th>
+            <th>Total Price</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="sale : ${sales}">
+            <td th:text="${sale.id}"></td>
+            <td th:text="${sale.customerId}"></td>
+            <td th:text="${sale.orderDate}"></td>
+            <td th:text="${sale.eta}"></td>
+            <td th:text="${sale.totalPrice}"></td>
+            <td th:text="${sale.status}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
 
 <div id="sales-update-div">
     <h2>Update sales order status</h2>
     <form th:action="@{/sales}" th:method="post">
-        Order id: <input type="number" th:name="id"/><br><br>
-
+        Order id: <input type="number" th:name="id" required/><br><br>
         <label for="status">Update order status</label>
         <select name="status" id="status">
             <option th:value="ORDERED" th:text="ORDERED"></option>
@@ -65,7 +71,6 @@
             <option th:value="CANCELLED" th:text="CANCELLED"></option>
         </select>
         <button type="submit">Update</button>
-        <p th:text="${errorMessage}"></p>
     </form>
 </div>
 

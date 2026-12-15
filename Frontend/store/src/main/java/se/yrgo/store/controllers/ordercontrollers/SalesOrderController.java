@@ -39,22 +39,21 @@ public class SalesOrderController {
     @GetMapping(value = "/sales", params = "id")
     public String getById(@RequestParam(required = false) Long id, Model model) {
 
-        if (id != null) {
+        try {
             SalesOrder sales = restClient.get()
                     .uri("/sales-orders/{id}", id)
                     .retrieve()
                     .body(SalesOrder.class);
             model.addAttribute("sales", List.of(sales));
-        } else {
+        } catch (HttpClientErrorException.NotFound e) {
             List<SalesOrder> sales = restClient.get()
                     .uri("/sales-orders")
                     .retrieve()
                     .body(new ParameterizedTypeReference<>() {
                     });
             model.addAttribute("sales", sales);
+            model.addAttribute("errorMessage", "Purchase order not found");
         }
-
-
         return "order-templates/sales";
     }
 
@@ -105,16 +104,23 @@ public class SalesOrderController {
         return "order-templates/sales";
     }
 
+    // TODO: no id given gives error! Fix!
+
     @PostMapping(value = "/sales", params = {"status", "id"})
     public String updateStatus(@RequestParam OrderStatus status, @RequestParam Long id, Model model) {
-
         try {
             restClient.get()
                     .uri("/sales-orders/{id}", id)
                     .retrieve()
-                    .body(PurchaseOrder.class);
+                    .body(SalesOrder.class);
         } catch (HttpClientErrorException.NotFound e) {
-            model.addAttribute("errorMessage", "Purchase order not found");
+            List<SalesOrder> sales = restClient.get()
+                    .uri("/sales-orders")
+                    .retrieve()
+                    .body(new ParameterizedTypeReference<>() {
+                    });
+            model.addAttribute("sales", sales);
+            model.addAttribute("errorMessage", "Sales order not found");
             return "order-templates/sales";
         }
 
