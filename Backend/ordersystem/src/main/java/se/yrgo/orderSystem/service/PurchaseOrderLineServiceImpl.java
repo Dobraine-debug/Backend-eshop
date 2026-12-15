@@ -3,6 +3,7 @@ package se.yrgo.orderSystem.service;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.server.ResponseStatusException;
@@ -46,7 +47,7 @@ public class PurchaseOrderLineServiceImpl implements PurchaseOrderLineService {
                     .uri("/warehouse/product/{product}", articleId)
                     .retrieve()
                     .toBodilessEntity();
-        } catch (HttpClientErrorException.NotFound e) {
+        } catch (HttpClientErrorException.NotFound | HttpServerErrorException.InternalServerError e) {
             throw new NotFoundException("Product " + articleId + " not found");
         } catch (ResourceAccessException e) {
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,

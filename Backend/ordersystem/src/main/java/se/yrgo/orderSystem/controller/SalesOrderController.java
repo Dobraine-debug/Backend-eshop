@@ -66,7 +66,6 @@ public class SalesOrderController {
     @GetMapping(value = "/sales-orders", params = "date")
     public ResponseEntity<List<SalesOrderSummaryDto>> getByOrderDate(@RequestParam LocalDate date) {
         List<SalesOrderSummaryDto> response = salesOrderService.getByOrderDate(date);
-
         return ResponseEntity.ok(response);
     }
 
