@@ -1,13 +1,11 @@
 package se.yrgo.store.controllers;
 
-import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestClient;
-import se.yrgo.store.dto.CustomerView;
 import se.yrgo.store.dto.InvoiceView;
 import se.yrgo.store.service.CustomerDetailsService;
 
@@ -25,22 +23,6 @@ public class CustomerPagesController {
         this.customerClient = RestClient.builder().baseUrl(customersUrl).build();
         this.invoiceClient = RestClient.builder().baseUrl(invoiceUrl).build();
     }
-
-//    @GetMapping
-//    public String chooseCustomer(Model model) {
-//        List<CustomerView> customers = customerClient.get()
-//                .uri("/customers")
-//                .retrieve()
-//                .body(new ParameterizedTypeReference<List<CustomerView>>() {});
-//        model.addAttribute("customers", customers);
-//        return "customer/select";
-//    }
-//
-//    @PostMapping("/select")
-//    public String loginCustomer(@RequestParam Long customerId, HttpSession session) {
-//        session.setAttribute("customerId", customerId);
-//        return "redirect:/customer/invoices";
-//    }
 
     @GetMapping("/invoices")
     public String invoices(Principal principal, Model model) {
