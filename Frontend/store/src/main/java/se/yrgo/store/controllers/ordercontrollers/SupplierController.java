@@ -5,6 +5,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 import se.yrgo.store.controllers.orderdtos.Supplier;
 
@@ -34,14 +35,14 @@ public class SupplierController {
     @GetMapping(value = "/suppliers", params = "id")
     public String getSupplierById(@RequestParam(required = false) Long id, Model model) {
 
-        if (id != null) {
-            Supplier suppliers = restClient.get()
+        try {
+            Supplier supplier = restClient.get()
                     .uri("/suppliers/{id}", id)
                     .retrieve()
                     .body(Supplier.class);
 
-            model.addAttribute("suppliers", List.of(suppliers));
-        } else {
+            model.addAttribute("suppliers", List.of(supplier));
+        } catch (HttpClientErrorException.NotFound e) {
             List<Supplier> suppliers = restClient.get()
                     .uri("/suppliers")
                     .retrieve()
@@ -49,6 +50,7 @@ public class SupplierController {
                     });
 
             model.addAttribute("suppliers", suppliers);
+            model.addAttribute("errorMessage", "Supplier not found.");
         }
 
         return "order-templates/suppliers";
