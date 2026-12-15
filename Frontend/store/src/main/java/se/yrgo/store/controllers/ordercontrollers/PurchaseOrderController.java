@@ -136,6 +136,7 @@ public class PurchaseOrderController {
 
     @GetMapping(value = "/create-purchase")
     public String showCreatePurchasePage(Model model) {
+        // When we go to create purchase website, we create a new order form object.
         model.addAttribute("orderForm", new OrderForm());
         return "order-templates/create-purchase";
     }
@@ -160,10 +161,17 @@ public class PurchaseOrderController {
         return "order-templates/create-purchase";
     }
 
+    @PostMapping(value = "/delete-cart-row")
+    public String deleteCartRow(@ModelAttribute("orderForm") OrderForm form, @RequestParam int rowIndex, Model model) {
+        form.removeLine(rowIndex);
+
+        return "order-templates/create-purchase";
+    }
+
     @PostMapping(value = "/create-purchase")
     public String createNewPurchase(@ModelAttribute("orderForm") OrderForm form, Model model) {
 
-        PurchaseOrder purchaseOrder = new PurchaseOrder();
+        PurchaseOrder purchaseOrder;
         Long employeeId = form.getEmployeeId();
         Long supplierId = form.getSupplierId();
         List<OrderLineRequest> lines = new ArrayList<>();
@@ -184,8 +192,11 @@ public class PurchaseOrderController {
                     .body(request)
                     .retrieve()
                     .body(PurchaseOrder.class);
-        } catch (HttpClientErrorException.NotFound | ResponseStatusException | HttpClientErrorException.BadRequest e) {
+        } catch (HttpClientErrorException e) {
             model.addAttribute("errorMessage", "Something went wrong while creating a new order. Please, try again.");
+            return "order-templates/create-purchase";
+        } catch (ResponseStatusException e) {
+            model.addAttribute("errorMessage", "Order service currently not available.");
             return "order-templates/create-purchase";
         }
 

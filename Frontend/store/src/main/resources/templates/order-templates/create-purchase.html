@@ -30,23 +30,26 @@
                 <th>Article</th>
                 <th>Quantity</th>
             </tr>
-            <tr th:each="line, stat : *{lines}">
+            <tr th:each="line, status : *{lines}">
                 <td>
                     <span th:text="${line.articleId}"></span>
-                    <input type="hidden" th:field="*{lines[__${stat.index}__].articleId}">
+                    <input type="hidden" th:field="*{lines[__${status.index}__].articleId}">
                 </td>
                 <td>
                     <span th:text="${line.quantity}"></span>
-                    <input type="hidden" th:field="*{lines[__${stat.index}__].quantity}">
+                    <input type="hidden" th:field="*{lines[__${status.index}__].quantity}">
+                </td>
+                <td>
+                    <button type="submit" th:formaction="@{/delete-cart-row(rowIndex=__${status.index}__)}">X</button>
                 </td>
             </tr>
         </table>
 
         <h2>Add Product</h2>
         Article ID:
-        <input type="number" th:field="*{newArticleId}" required/><br><br>
+        <input type="number" th:field="*{newArticleId}"/><br><br>
         Quantity:
-        <input type="number" th:field="*{newQuantity}" min="1" required/><br><br>
+        <input type="number" th:field="*{newQuantity}"/><br><br>
         <button type="submit">Add to cart</button>
         <button type="submit" th:formaction="@{/create-purchase}">Purchase</button>
     </form>

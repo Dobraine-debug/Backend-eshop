@@ -17,6 +17,10 @@ public class OrderForm {
         lines.add(line);
     }
 
+    public void removeLine(int rowIndex) {
+        lines.remove(rowIndex);
+    }
+
     public Long getEmployeeId() {
         return employeeId;
     }
