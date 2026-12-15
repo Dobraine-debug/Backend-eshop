@@ -1,4 +1,4 @@
-package se.yrgo.store.controllers.ordercontrollers;
+package se.yrgo.store.controllers.orderdtos;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

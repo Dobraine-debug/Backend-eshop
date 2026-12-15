@@ -1,6 +1,7 @@
-package se.yrgo.store.controllers.ordercontrollers;
+package se.yrgo.store.controllers.orderdtos;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class PurchaseOrder {
     private Long id;
@@ -9,8 +10,18 @@ public class PurchaseOrder {
     private LocalDate orderDate;
     private LocalDate eta;
     private OrderStatus status;
+    private List<PurchaseOrderLine> purchaseOrderLineList;
 
     public PurchaseOrder() {}
+
+    public PurchaseOrder(Long employeeId, Long supplierId, LocalDate orderDate, LocalDate eta, OrderStatus status, List<PurchaseOrderLine> purchaseOrderLineList) {
+        this.employeeId = employeeId;
+        this.supplierId = supplierId;
+        this.orderDate = orderDate;
+        this.eta = eta;
+        this.status = status;
+        this.purchaseOrderLineList = purchaseOrderLineList;
+    }
 
     public Long getId() {
         return id;
@@ -36,6 +47,10 @@ public class PurchaseOrder {
         return status;
     }
 
+    public List<PurchaseOrderLine> getPurchaseOrderLineList() {
+        return purchaseOrderLineList;
+    }
+
     public void setEmployeeId(Long employeeId) {
         this.employeeId = employeeId;
     }
@@ -54,5 +69,9 @@ public class PurchaseOrder {
 
     public void setStatus(OrderStatus status) {
         this.status = status;
+    }
+
+    public void setPurchaseOrderLineList(List<PurchaseOrderLine> purchaseOrderLineList) {
+        this.purchaseOrderLineList = purchaseOrderLineList;
     }
 }

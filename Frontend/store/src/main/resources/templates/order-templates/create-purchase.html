@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<link rel="stylesheet" th:href="@{/styles.css}">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Purchase</title>
+</head>
+<body>
+
+<nav id="create-purchase-navbar">
+    <a th:href="@{/purchases}">Purchases</a>
+    <a th:href="@{/sales}">Sales</a>
+    <a th:href="@{/suppliers}">Suppliers</a>
+</nav>
+
+<h1>Create new purchase order</h1>
+<h2 th:text="${errorMessage}" style="color: red"></h2>
+
+<div id="create-purchase-form">
+    <form th:action="@{/add-to-cart}" th:object="${orderForm}" method="post">
+        Enter Employee ID:
+        <input type="number" th:field="*{employeeId}" required/><br><br>
+        Enter Supplier ID:
+        <input type="number" th:field="*{supplierId}" required/><br><br>
+
+        <h2>Cart</h2>
+        <p th:if="*{lines.isEmpty()}">The cart is Empty.</p>
+        <table th:unless="*{lines.isEmpty()}">
+            <tr>
+                <th>Article</th>
+                <th>Quantity</th>
+            </tr>
+            <tr th:each="line, status : *{lines}">
+                <td>
+                    <span th:text="${line.articleId}"></span>
+                    <input type="hidden" th:field="*{lines[__${status.index}__].articleId}">
+                </td>
+                <td>
+                    <span th:text="${line.quantity}"></span>
+                    <input type="hidden" th:field="*{lines[__${status.index}__].quantity}">
+                </td>
+                <td>
+                    <button type="submit" th:formaction="@{/delete-cart-row(rowIndex=__${status.index}__)}">X</button>
+                </td>
+            </tr>
+        </table>
+
+        <h2>Add Product</h2>
+        Article ID:
+        <input type="number" th:field="*{newArticleId}"/><br><br>
+        Quantity:
+        <input type="number" th:field="*{newQuantity}"/><br><br>
+        <button type="submit">Add to cart</button>
+        <button type="submit" th:formaction="@{/create-purchase}">Purchase</button>
+    </form>
+</div>
+
+<p th:value="${purchaseOrder}"></p>
+</body>
+</html>
