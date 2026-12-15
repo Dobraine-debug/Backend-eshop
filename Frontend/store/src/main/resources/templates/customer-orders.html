@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6" lang="en">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6"
+      lang="en">
 <link rel="stylesheet" th:href="@{/styles.css}">
 <head>
     <meta charset="UTF-8">
@@ -16,31 +17,99 @@
             <input type="text" placeholder="Search.." th:name="search" name="search">
             <button type="submit" value="search"><i class="fa-solid fa-magnifying-glass"></i></button>
         </form>
-        <table class="user"><tr><td><img th:src="@{/images/user-solid.png}"></img></td>
-            <td><a th:href="@{/store/profile/customer-info}"><span sec:authorize="!isAuthenticated()">Login</span>
-                <span sec:authorize="isAuthenticated()">Profile</span></a>
-                <br>
-                <a sec:authorize="!isAuthenticated()">Register</a>
-                <a sec:authorize="isAuthenticated()" th:href="@{/logout}">Logout</a></td>
-            <td><img sec:authorize="isAuthenticated()" th:src="@{/images/cart-shopping-solid.png}"></img></td>
-            <td><a sec:authorize="isAuthenticated()" th:href="@{/store/cart}">Your cart</a></td></tr></table></div></div>
+        <table class="user">
+            <tr>
+                <td><img th:src="@{/images/user-solid.png}"></img></td>
+                <td><a th:href="@{/store/profile/customer-info}"><span sec:authorize="!isAuthenticated()">Login</span>
+                    <span sec:authorize="isAuthenticated()">Profile</span></a>
+                    <br>
+                    <a sec:authorize="!isAuthenticated()">Register</a>
+                    <a sec:authorize="isAuthenticated()" th:href="@{/logout}">Logout</a></td>
+                <td><img sec:authorize="isAuthenticated()" th:src="@{/images/cart-shopping-solid.png}"></img></td>
+                <td><a sec:authorize="isAuthenticated()" th:href="@{/store/cart}">Your cart</a></td>
+            </tr>
+        </table>
+    </div>
+</div>
 <div class="navbar" th:if="${categories}">
     <div th:each="category: ${categories}" class="dropdown">
-        <button class="dropbtn"><a th:text="${category.name}" th:href="@{/store/category/{category}(category=${category.name})}"></a></button>
+        <button class="dropbtn"><a th:text="${category.name}"
+                                   th:href="@{/store/category/{category}(category=${category.name})}"></a></button>
         <div class="dropdown-content">
-            <a th:each="subcategory : ${category.subcategories}" th:href="@{/store/subcategory/{subcategory}(subcategory=${subcategory.name})}"><span th:text="${subcategory.name}"></span></a>
+            <a th:each="subcategory : ${category.subcategories}"
+               th:href="@{/store/subcategory/{subcategory}(subcategory=${subcategory.name})}"><span
+                    th:text="${subcategory.name}"></span></a>
         </div>
     </div>
 </div>
 <div class="nav-side">
-    <button><a th:href="@{/store/profile/customer-info}" >User information</a></button>
+    <button><a th:href="@{/store/profile/customer-info}">User information</a></button>
     <button class="active"><a th:href="@{/store/profile/customer-orders}">Customer orders</a></button>
     <button><a th:href="@{/store/profile/outgoing-orders}">Outgoing orders</a></button>
     <button><a th:href="@{/store/profile/create-order}">Create new order</a></button>
 </div>
+
 <div class="main-content">
-    <h1></h1>
-    <span></span>
+    <h1>Customer orders</h1>
+    <h2 th:text="${errorMessage}" style="color: red"></h2>
+
+    <div id="sales-search-forms">
+        <h2>Search for customer orders</h2>
+        <form th:action="@{/store/profile/customer-orders}" th:method="get">
+            Search by id: <input type="number" th:name="id"/>
+            <button type="submit">Search</button>
+        </form>
+
+        <form th:action="@{/store/profile/customer-orders}" th:method="get">
+            Search by customer id: <input type="number" th:name="customerId"/>
+            <button type="submit">Search</button>
+        </form>
+
+        <form th:action="@{/store/profile/customer-orders}" th:method="get">
+            Search by date: <input type="date" th:name="date"/>
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <div id="sales-table">
+        <table id="sales-tables">
+            <thead>
+            <tr>
+                <th>Order Id</th>
+                <th>Customer Id</th>
+                <th>Order Date</th>
+                <th>Eta</th>
+                <th>Total Price</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="sale : ${sales}">
+                <td th:text="${sale.id}"></td>
+                <td th:text="${sale.customerId}"></td>
+                <td th:text="${sale.orderDate}"></td>
+                <td th:text="${sale.eta}"></td>
+                <td th:text="${sale.totalPrice}"></td>
+                <td th:text="${sale.status}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="sales-update-div">
+        <h2>Update sales order status</h2>
+        <form th:action="@{/store/profile/customer-orders}" th:method="post">
+            Order id: <input type="number" th:name="id" required/><br><br>
+            <label for="status">Update order status</label>
+            <select name="status" id="status">
+                <option th:value="ORDERED" th:text="ORDERED"></option>
+                <option th:value="SHIPPED" th:text="SHIPPED"></option>
+                <option th:value="DELIVERED" th:text="DELIVERED"></option>
+                <option th:value="CANCELLED" th:text="CANCELLED"></option>
+            </select>
+            <button type="submit">Update</button>
+        </form>
+    </div>
 </div>
 </body>
 </html>

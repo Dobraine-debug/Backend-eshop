@@ -30,7 +30,7 @@ public class PurchaseOrderController {
                 .build();
     }
 
-    @GetMapping("/purchases")
+    @GetMapping("/store/profile/outgoing-orders")
     public String showPurchases(Model model) {
         List<PurchaseOrder> purchases = restClient.get()
                 .uri("/purchase-orders")
@@ -39,10 +39,10 @@ public class PurchaseOrderController {
                 });
 
         model.addAttribute("purchases", purchases);
-        return "order-templates/purchases";
+        return "outgoing-orders";
     }
 
-    @GetMapping(value = "/purchases", params = "id")
+    @GetMapping(value = "/store/profile/outgoing-orders", params = "id")
     public String getById(@RequestParam(required = false) Long id, Model model) {
 
         try {
@@ -58,12 +58,12 @@ public class PurchaseOrderController {
                     .body(new ParameterizedTypeReference<>() {
                     });
             model.addAttribute("purchases", purchases);
-            model.addAttribute("errorMessage", "Purchase order not found");
+            model.addAttribute("errorMessage", "Order not found.");
         }
-        return "order-templates/purchases";
+        return "outgoing-orders";
     }
 
-    @GetMapping(value = "/purchases", params = "supplierId")
+    @GetMapping(value = "/store/profile/outgoing-orders", params = "supplierId")
     public String getBySupplierId(@RequestParam(required = false) Long supplierId, Model model) {
 
         if (supplierId != null) {
@@ -84,10 +84,10 @@ public class PurchaseOrderController {
             model.addAttribute("purchases", purchases);
         }
 
-        return "order-templates/purchases";
+        return "outgoing-orders";
     }
 
-    @GetMapping(value = "/purchases", params = "employeeId")
+    @GetMapping(value = "/store/profile/outgoing-orders", params = "employeeId")
     public String getByEmployeeId(@RequestParam(required = false) Long employeeId, Model model) {
 
         if (employeeId != null) {
@@ -108,10 +108,10 @@ public class PurchaseOrderController {
             model.addAttribute("purchases", purchases);
         }
 
-        return "order-templates/purchases";
+        return "outgoing-orders";
     }
 
-    @GetMapping(value = "/purchases", params = "date")
+    @GetMapping(value = "/store/profile/outgoing-orders", params = "date")
     public String getByOrderDate(@RequestParam(required = false) LocalDate date, Model model) {
 
         if (date != null) {
@@ -131,44 +131,44 @@ public class PurchaseOrderController {
             model.addAttribute("purchases", purchases);
         }
 
-        return "order-templates/purchases";
+        return "outgoing-orders";
     }
 
-    @GetMapping(value = "/create-purchase")
+    @GetMapping(value = "/store/profile/create-order")
     public String showCreatePurchasePage(Model model) {
         // When we go to create purchase website, we create a new order form object.
         model.addAttribute("orderForm", new OrderForm());
-        return "order-templates/create-purchase";
+        return "create-order";
     }
 
-    @PostMapping(value = "/add-to-cart")
+    @PostMapping(value = "/store/profile/add-to-cart")
     public String addToCart(@ModelAttribute("orderForm") OrderForm form, Model model) {
 
         if (form.getNewArticleId() == null) {
             model.addAttribute("errorMessage", "Please, enter a product ID.");
-            return "order-templates/create-purchase";
+            return "create-order";
         }
 
         if (form.getNewQuantity() <= 0) {
             model.addAttribute("errorMessage", "Quantity must be greater than zero.");
-            return "order-templates/create-purchase";
+            return "create-order";
         }
 
         OrderLineForm line = new OrderLineForm(form.getNewArticleId(), form.getNewQuantity());
         form.addLine(line);
         form.setNewArticleId(null);
         form.setNewQuantity(0);
-        return "order-templates/create-purchase";
+        return "create-order";
     }
 
-    @PostMapping(value = "/delete-cart-row")
+    @PostMapping(value = "/store/profile/delete-cart-row")
     public String deleteCartRow(@ModelAttribute("orderForm") OrderForm form, @RequestParam int rowIndex, Model model) {
         form.removeLine(rowIndex);
 
-        return "order-templates/create-purchase";
+        return "create-order";
     }
 
-    @PostMapping(value = "/create-purchase")
+    @PostMapping(value = "/store/profile/create-order")
     public String createNewPurchase(@ModelAttribute("orderForm") OrderForm form, Model model) {
 
         PurchaseOrder purchaseOrder;
@@ -194,17 +194,17 @@ public class PurchaseOrderController {
                     .body(PurchaseOrder.class);
         } catch (HttpClientErrorException e) {
             model.addAttribute("errorMessage", "Something went wrong while creating a new order. Please, try again.");
-            return "order-templates/create-purchase";
+            return "create-order";
         } catch (ResponseStatusException e) {
             model.addAttribute("errorMessage", "Order service currently not available.");
-            return "order-templates/create-purchase";
+            return "create-order";
         }
 
         model.addAttribute("purchaseOrder", purchaseOrder);
-        return "redirect:/purchases";
+        return "redirect:/store/profile/outgoing-orders";
     }
 
-    @PostMapping(value = "/purchases", params = {"status", "id"})
+    @PostMapping(value = "/store/profile/outgoing-orders", params = {"status", "id"})
     public String updateStatus(@RequestParam OrderStatus status, @RequestParam Long id, Model model) {
         try {
             restClient.get()
@@ -218,8 +218,8 @@ public class PurchaseOrderController {
                     .body(new ParameterizedTypeReference<>() {
                     });
             model.addAttribute("purchase", purchase);
-            model.addAttribute("errorMessage", "Purchase order not found");
-            return "order-templates/purchases";
+            model.addAttribute("errorMessage", "Order not found.");
+            return "outgoing-orders";
         }
 
         restClient.put()
@@ -227,6 +227,6 @@ public class PurchaseOrderController {
                 .retrieve()
                 .toBodilessEntity();
 
-        return "redirect:/purchases";
+        return "redirect:/store/profile/outgoing-orders";
     }
 }
