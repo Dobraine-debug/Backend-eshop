@@ -61,7 +61,14 @@ public class CustomerDetailsService implements UserDetailsService {
         }
     }
 
+    public EmployeeLogin findByUsername(String username) {
+        return employeeClient.get()
+                .uri("employees/user/{username}", username)
+                .retrieve()
+                .body(EmployeeLogin.class);
+    }
+
 public record CustomerLogin(Long id, String name, String email, String password){}
-    public record EmployeeLogin(Long id, String username, String password){}
+    public record EmployeeLogin(Long id, String name, String username, String password){}
 }
 

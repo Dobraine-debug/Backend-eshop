@@ -1,42 +1,66 @@
 <!DOCTYPE html>
-<html land="en" xlmns:th="http://www.thymeleaf.org" xmlns:xlmns="http://www.w3.org/1999/xhtml">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6" lang="en">
+<link rel="stylesheet" th:href="@{/styles.css}">
 <head>
+    <script src="https://kit.fontawesome.com/b45b4b47dc.js" crossorigin="anonymous"></script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, intial-scale=1">
-    <title>Register new customer</title>
-    <link rel="stylesheet" th:href="@{style.css}">
+    <title>Backend store</title>
 </head>
 <body>
-<main>
+<div class="topbar">
+    <div class="topbar-content">
+        <form th:action="@{/store/search}" method="post" autocomplete="off">
+            <input type="text" placeholder="Search.." th:name="search" name="search">
+            <button type="submit" value="search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+        <table class="user"><tr><td><img th:src="@{/images/user-solid.png}"></img></td>
+            <td><a th:href="@{/store/profile/customer-info}"><span sec:authorize="!isAuthenticated()">Login</span>
+                <span sec:authorize="isAuthenticated()">Profile</span></a>
+                <br>
+                <a sec:authorize="!isAuthenticated()" th:href="@{/register}">Register</a>
+                <a sec:authorize="isAuthenticated()" th:href="@{/logout}">Logout</a></td>
+            <td><img sec:authorize="isAuthenticated()" th:src="@{/images/cart-shopping-solid.png}"></img></td>
+            <td><a sec:authorize="isAuthenticated()" th:href="@{/store/cart}">Your cart</a></td></tr></table></div></div>
+<div class="navbar" th:if="${categories}">
+    <div th:each="category: ${categories}" class="dropdown">
+        <button class="dropbtn"><a th:text="${category.name}" th:href="@{/store/category/{category}(category=${category.name})}"></a></button>
+        <div class="dropdown-content">
+            <a th:each="subcategory : ${category.subcategories}" th:href="@{/store/subcategory/{subcategory}(subcategory=${subcategory.name})}"><span th:text="${subcategory.name}"></span></a>
+        </div>
+    </div>
+</div>
+<div class="main-content">
+    <main>
     <h1>Register new customer</h1>
 
     <form th:action="@{/register}" method="post">
-    <table>
-        <tr>
-            <td>Name:</td>
-            <td><input type="text" name="name" required></td>
-        </tr>
-        <tr>
-            <td>Email:</td>
-            <td><input type="email" name="email" required></td>
-        </tr>
-        <tr>
-            <td>Address:</td>
-            <td><input type="text" name="address" required></td>
-        </tr>
-        <tr>
-            <td>Password:</td>
-            <td><input type="password" name="password" required></td>
-        </tr>
-        <tr>
-            <td colspan="2">
-    <input type="submit" value="Submit">
-            </td>
-        </tr>
-    </table>
+        <table>
+            <tr>
+                <td>Name:</td>
+                <td><input type="text" name="name" required></td>
+            </tr>
+            <tr>
+                <td>Email:</td>
+                <td><input type="email" name="email" required></td>
+            </tr>
+            <tr>
+                <td>Address:</td>
+                <td><input type="text" name="address" required></td>
+            </tr>
+            <tr>
+                <td>Password:</td>
+                <td><input type="password" name="password" required></td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <input type="submit" value="Register">
+                </td>
+            </tr>
+        </table>
     </form>
 
     <p><a th:href="@{/store}">Back to home</a></p>
 </main>
+</div>
 </body>
 </html>

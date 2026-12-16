@@ -39,7 +39,7 @@
     <button sec:authorize="hasRole('EMPLOYEE')"><a th:href="@{/store/profile/create-order}">Create new order</a></button>
 </div>
 <div class="main-content">
-    <h1>Welcome, <span th:text="${name}">Name</span></h1>
+    <h1>Welcome, <span th:text="${displayname}">DisplayName</span></h1>
 
 </div>
 </body>

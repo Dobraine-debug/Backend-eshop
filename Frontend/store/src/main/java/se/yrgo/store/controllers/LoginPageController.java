@@ -3,6 +3,7 @@ package se.yrgo.store.controllers;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -19,15 +20,29 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
 import se.yrgo.store.dto.CustomerRequest;
 
+import java.util.List;
+
 @Controller
 public class LoginPageController {
     private final RestClient customerClient;
     private final UserDetailsService userDetailsService;
     private final SecurityContextRepository securityContextRepo = new HttpSessionSecurityContextRepository();
+    private final RestClient warehouseClient;
 
-    public LoginPageController(@Value("${customers.url}") String customerUrl, UserDetailsService userDetailsService) {
+    public LoginPageController(@Value("${customers.url}") String customerUrl,
+                               UserDetailsService userDetailsService,
+                               @Value("http://localhost:8090") String warehouseUrl) {
         this.customerClient = RestClient.builder().baseUrl(customerUrl).build();
         this.userDetailsService = userDetailsService;
+        this.warehouseClient = RestClient.builder().baseUrl(warehouseUrl).build();
+    }
+
+    public List<Category> getCategories() {
+        return warehouseClient.get()
+                .uri("/warehouse/categories")
+                .retrieve()
+                .body(new ParameterizedTypeReference<>() {
+                });
     }
 
     @GetMapping("/login")
@@ -37,7 +52,8 @@ public class LoginPageController {
 
 
     @GetMapping("/register")
-    public String registerForm() {
+    public String registerForm(Model model) {
+        model.addAttribute("categories", getCategories());
         return "customer/register";
     }
 
@@ -67,7 +83,7 @@ public class LoginPageController {
         SecurityContextHolder.setContext(context);
         securityContextRepo.saveContext(context, request, response);
 
-        return "/customer-info";
+        return "redirect:store/profile/customer-info";
     }
 }
 

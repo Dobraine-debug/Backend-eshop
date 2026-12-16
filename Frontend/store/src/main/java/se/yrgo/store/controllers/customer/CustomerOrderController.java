@@ -22,15 +22,18 @@ public class CustomerOrderController {
     private final RestClient invoiceClient;
     private final RestClient orderClient;
     private final RestClient warehouseClient;
+    private final CustomerDetailsService detailsService;
 
     public CustomerOrderController(@Value("${customers.url}") String customersUrl,
                                    @Value("${invoice.url}") String invoiceUrl,
                                    @Value("http://localhost:8085") String orderUrl,
-                                   @Value("http://localhost:8090") String warehouseUrl) {
+                                   @Value("http://localhost:8090") String warehouseUrl,
+                                   CustomerDetailsService detailsService) {
         this.customerClient = RestClient.builder().baseUrl(customersUrl).build();
         this.invoiceClient = RestClient.builder().baseUrl(invoiceUrl).build();
         this.orderClient = RestClient.builder().baseUrl(orderUrl).build();
         this.warehouseClient = RestClient.builder().baseUrl(warehouseUrl).build();
+        this.detailsService = detailsService;
     }
 
     public List<Category> getCategories() {
@@ -86,13 +89,24 @@ public class CustomerOrderController {
 
     @GetMapping("/profile/customer-info")
     public String customerInfo(Authentication authentication, Model model) {
-        String name = customerClient.get()
-                .uri("/customers/by-email?email={e}", authentication.getName())
-                .retrieve()
-                .body(CustomerDetailsService.CustomerLogin.class)
-                .name();
-        model.addAttribute("name", name);
+        boolean employee = authentication.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_EMPLOYEE"));
+
+        String displayName = authentication.getName();
+
+        if (employee) {
+            CustomerDetailsService.EmployeeLogin e = detailsService.findByUsername(authentication.getName());
+            if (e != null && e.username() != null) displayName = e.name();
+        } else {
+            CustomerDetailsService.CustomerLogin c = customerClient.get()
+                    .uri("/customers/by-email?email={e}", authentication.getName())
+                    .retrieve()
+                    .body(CustomerDetailsService.CustomerLogin.class);
+            if (c != null && c.name() != null) displayName = c.name();
+        }
+        model.addAttribute("displayname", displayName);
         model.addAttribute("categories", getCategories());
+
         return "customer-info";
     }
 }
