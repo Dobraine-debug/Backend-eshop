@@ -42,11 +42,13 @@
 
         <table th:unless="${#lists.isEmpty(orders)}">
             <thead>
-            <tr><th>Order date</th><th>Total price</th><th>Status</th></tr>
+            <tr><th>Order date</th><th>Products</th><th>Total price</th><th>Status</th></tr>
             </thead>
             <tbody>
             <tr th:each="o : ${orders}">
                 <td th:text="${o.orderDate()}"></td>
+                <td><ul th:each="l : ${o.orderLine()}"><li><span th:text="${l.getName()}"></span><span> x </span>
+                    <span th:text="${l.getQuantity()}"></span></li></ul></td>
                 <td th:text="${o.totalPrice()}"></td>
                 <td th:text="${o.status()}"></td>
             </tr>

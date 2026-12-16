@@ -20,10 +20,11 @@ public class SalesOrderLineController {
     @PostMapping("/sales-order-lines")
     public ResponseEntity<SalesOrderLineDto> createSalesOrderLine(@RequestParam Long salesOrderId,
                                                                   @RequestParam Long articleId,
-                                                                  @RequestParam int quantity) {
+                                                                  @RequestParam int quantity,
+                                                                  @RequestParam String name) {
 
         try {
-            SalesOrderLineDto response = lineService.createSalesOrderLine(salesOrderId, articleId, quantity);
+            SalesOrderLineDto response = lineService.createSalesOrderLine(salesOrderId, articleId, quantity, name);
             return ResponseEntity.status(HttpStatus.CREATED).body(response);
         } catch (NotFoundException e) {
             return ResponseEntity.notFound().build();

@@ -40,7 +40,7 @@
             </tr>
             <tr th:each="line, status : *{getLines()}">
                 <td>
-                    <span th:text="${line.articleId}"></span>
+                    <span th:text="${line.name}"></span>
                     <input type="hidden" th:field="*{lines[__${status.index}__].articleId}">
                 </td>
                 <td>

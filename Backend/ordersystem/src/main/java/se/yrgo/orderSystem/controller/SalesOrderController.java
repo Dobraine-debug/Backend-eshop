@@ -25,7 +25,7 @@ public class SalesOrderController {
         this.salesOrderService = salesOrderService;
     }
 
-    public record OrderLineRequest(Long articleId, int quantity) {}
+    public record OrderLineRequest(Long articleId, int quantity, String name) {}
     public record CreateSalesOrderRequest(Long customerId, List<SalesOrderController.OrderLineRequest> orderLines) {}
 
     @PostMapping(value = "/sales-orders")

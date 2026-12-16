@@ -11,6 +11,7 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.server.ResponseStatusException;
 import se.yrgo.store.controllers.Category;
+import se.yrgo.store.controllers.Product;
 import se.yrgo.store.controllers.orderdtos.*;
 import se.yrgo.store.dto.CustomerView;
 import se.yrgo.store.dto.EmployeeView;
@@ -23,9 +24,10 @@ import java.util.List;
 public class SalesOrderController {
     private final RestClient restClient;
     private final RestClient customerClient;
+    private final RestClient warehouseClient;
     private final SalesCart cart;
 
-    public record OrderLineRequest(Long articleId, int quantity) {
+    public record OrderLineRequest(Long articleId, int quantity, String name) {
     }
 
     public record CreateSalesOrderRequest(Long customerId, List<SalesOrderController.OrderLineRequest> orderLines) {
@@ -37,6 +39,9 @@ public class SalesOrderController {
                 .build();
         this.customerClient = RestClient.builder()
                 .baseUrl("http://localhost:8081")
+                .build();
+        this.warehouseClient = RestClient.builder()
+                .baseUrl("http://localhost:8090")
                 .build();
         this.cart = cart;
     }
@@ -181,7 +186,12 @@ public class SalesOrderController {
         //model.addAttribute("categories", getCategories());
         model.addAttribute("search", search);
 
-        cart.addToCart(articleId, quantity);
+        Product product = warehouseClient.get()
+                .uri("warehouse/product/" + articleId)
+                .retrieve()
+                .body(Product.class);
+
+        cart.addToCart(articleId, product.getName(), quantity);
 
         return "redirect:/store/product/" + articleId;
     }
@@ -215,7 +225,7 @@ public class SalesOrderController {
                 .body(new ParameterizedTypeReference<>() {});
 
         for (SalesCartLine line : cart.getLines()) {
-            lines.add(new SalesOrderController.OrderLineRequest(line.articleId(), line.quantity()));
+            lines.add(new SalesOrderController.OrderLineRequest(line.articleId(), line.quantity(), line.name()));
         }
 
         SalesOrderController.CreateSalesOrderRequest request = new SalesOrderController.CreateSalesOrderRequest(

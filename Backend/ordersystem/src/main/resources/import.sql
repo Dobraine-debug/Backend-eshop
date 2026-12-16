@@ -54,25 +54,25 @@ INSERT INTO sales_order(customer_id, order_date, eta, total_price, status) VALUE
 INSERT INTO sales_order(customer_id, order_date, eta, total_price, status) VALUES (4, '2026-12-07', '2026-12-14', 36998.00, 'ORDERED');
 
 -- Sales Order 1: Customer 1
-INSERT INTO sales_order_line(sales_order, article_id, quantity, unit_price) VALUES (1, 10, 1, 2000.00);  -- Apple 99iFruit
-INSERT INTO sales_order_line(sales_order, article_id, quantity, unit_price) VALUES (1, 1, 2, 700.00);    -- Action Bob
-INSERT INTO sales_order_line(sales_order, article_id, quantity, unit_price) VALUES (1, 2, 1, 650.00);    -- World War 5
+INSERT INTO sales_order_line(sales_order, article_id, name, quantity, unit_price) VALUES (1, 10, 'Apple 99iFruit', 1, 2000.00);  -- Apple 99iFruit
+INSERT INTO sales_order_line(sales_order, article_id, name, quantity, unit_price) VALUES (1, 1, 'Action Bob', 2, 700.00);    -- Action Bob
+INSERT INTO sales_order_line(sales_order, article_id, name, quantity, unit_price) VALUES (1, 2, 'World War 5', 1, 650.00);    -- World War 5
 
     -- Sales Order 2: Customer 2
-INSERT INTO sales_order_line(sales_order, article_id, quantity, unit_price) VALUES (2, 7, 1, 800.00);    -- Ultra action blender
-INSERT INTO sales_order_line(sales_order, article_id, quantity, unit_price) VALUES (2, 9, 2, 799.00);    -- Mega Vacuum home edition
-INSERT INTO sales_order_line(sales_order, article_id, quantity, unit_price) VALUES (2, 8, 1, 5050.00);   -- Hurricane air conditioner
+INSERT INTO sales_order_line(sales_order, article_id, name, quantity, unit_price) VALUES (2, 7, 'Ultra action blender', 1, 800.00);    -- Ultra action blender
+INSERT INTO sales_order_line(sales_order, article_id, name, quantity, unit_price) VALUES (2, 9, 'Mega Vacuum home edition', 2, 799.00);    -- Mega Vacuum home edition
+INSERT INTO sales_order_line(sales_order, article_id, name, quantity, unit_price) VALUES (2, 8, 'Hurricane air conditioner', 1, 5050.00);   -- Hurricane air conditioner
 
     -- Sales Order 3: Customer 3
-INSERT INTO sales_order_line(sales_order, article_id, quantity, unit_price) VALUES (3, 12, 1, 40000.00); -- GMR-Computer 5000
-INSERT INTO sales_order_line(sales_order, article_id, quantity, unit_price) VALUES (3, 13, 1, 25000.00); -- Office computer Beige edition
-INSERT INTO sales_order_line(sales_order, article_id, quantity, unit_price) VALUES (3, 6, 2, 4999.00);   -- Benson 2km ultra cable
+INSERT INTO sales_order_line(sales_order, article_id, name, quantity, unit_price) VALUES (3, 12, 'GMR-Computer 5000', 1, 40000.00); -- GMR-Computer 5000
+INSERT INTO sales_order_line(sales_order, article_id, name, quantity, unit_price) VALUES (3, 13, 'Office computer Beige edition', 1, 25000.00); -- Office computer Beige edition
+INSERT INTO sales_order_line(sales_order, article_id, name, quantity, unit_price) VALUES (3, 6, 'Benson 2km ultra cable', 2, 4999.00);   -- Benson 2km ultra cable
 
     -- Sales Order 4: Customer 1
-INSERT INTO sales_order_line(sales_order, article_id, quantity, unit_price) VALUES (4, 3, 2, 799.00);    -- Labyrinths & Lamiae
-INSERT INTO sales_order_line(sales_order, article_id, quantity, unit_price) VALUES (4, 4, 1, 899.00);    -- X-treme Dodgeball
+INSERT INTO sales_order_line(sales_order, article_id, name, quantity, unit_price) VALUES (4, 3, 'Labyrinths & Lamiae', 2, 799.00);    -- Labyrinths & Lamiae
+INSERT INTO sales_order_line(sales_order, article_id, name,quantity, unit_price) VALUES (4, 4, 'X-treme Dodgeball' 1, 899.00);    -- X-treme Dodgeball
 
     -- Sales Order 5: Customer 4
-INSERT INTO sales_order_line(sales_order, article_id, quantity, unit_price) VALUES (5, 5, 1, 3000.00);   -- Mjolnir-5000 construction hammer
-INSERT INTO sales_order_line(sales_order, article_id, quantity, unit_price) VALUES (5, 14, 1, 30000.00); -- Porta-bot
-INSERT INTO sales_order_line(sales_order, article_id, quantity, unit_price) VALUES (5, 11, 2, 1999.00);  -- Android T-800
+INSERT INTO sales_order_line(sales_order, article_id, name, quantity, unit_price) VALUES (5, 5, 'Mjolnir-5000 construction hammer', 1, 3000.00);   -- Mjolnir-5000 construction hammer
+INSERT INTO sales_order_line(sales_order, article_id, name, quantity, unit_price) VALUES (5, 14, 'Porta-bot', 1, 30000.00); -- Porta-bot
+INSERT INTO sales_order_line(sales_order, article_id, name, quantity, unit_price) VALUES (5, 11, 'Android T-800', 2, 1999.00);  -- Android T-800

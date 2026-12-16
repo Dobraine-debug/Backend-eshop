@@ -8,9 +8,11 @@ import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.server.ResponseStatusException;
 import se.yrgo.orderSystem.controller.SalesOrderController;
+import se.yrgo.orderSystem.data.SalesOrderLineRepository;
 import se.yrgo.orderSystem.data.SalesOrderRepository;
 import se.yrgo.orderSystem.domain.OrderStatus;
 import se.yrgo.orderSystem.domain.SalesOrder;
+import se.yrgo.orderSystem.domain.SalesOrderLine;
 import se.yrgo.orderSystem.dto.SalesOrderDto;
 import se.yrgo.orderSystem.dto.SalesOrderSummaryDto;
 import se.yrgo.orderSystem.exceptions.NotFoundException;
@@ -24,11 +26,15 @@ import java.util.Optional;
 @Service
 public class SalesOrderServiceImpl implements SalesOrderService {
     private final SalesOrderRepository repository;
+    private final SalesOrderLineRepository salesOrderLineRepository;
     private final SalesOrderLineService salesOrderLineService;
     private final RestClient customerClient = RestClient.create("http://localhost:8081");
 
-    public SalesOrderServiceImpl(SalesOrderRepository repository, SalesOrderLineService salesOrderLineService) {
+    public SalesOrderServiceImpl(SalesOrderRepository repository, SalesOrderLineService salesOrderLineService,
+                                 SalesOrderLineRepository salesOrderLineRepository) {
         this.repository = repository;
+        this.salesOrderLineRepository = salesOrderLineRepository;
+
         this.salesOrderLineService = salesOrderLineService;
     }
 
@@ -69,7 +75,8 @@ public class SalesOrderServiceImpl implements SalesOrderService {
         for (SalesOrderController.OrderLineRequest lineRequest : request.orderLines()) {
             Long articleId = lineRequest.articleId();
             int quantity = lineRequest.quantity();
-            salesOrderLineService.createSalesOrderLine(savedOrder.getId(), articleId, quantity);
+            String name = lineRequest.name();
+            salesOrderLineService.createSalesOrderLine(savedOrder.getId(), articleId, quantity, name);
         }
 
         SalesOrderDto orderDto = new SalesOrderDto(
@@ -96,17 +103,19 @@ public class SalesOrderServiceImpl implements SalesOrderService {
                         order.getOrderDate(),
                         order.getEta(),
                         order.getTotalPrice(),
-                        order.getStatus())).toList();
+                        order.getStatus(),
+                        order.getSalesOrderLineList())).toList();
     }
 
     @Override
     public SalesOrderDto getById(Long id) throws NotFoundException {
         Optional<SalesOrder> maybeOrder = repository.findById(id);
+
         if (maybeOrder.isEmpty()) {
             throw new NotFoundException("Sales order: " + id + " not found.");
         }
-
         SalesOrder order = maybeOrder.get();
+        List<SalesOrderLine> lines = salesOrderLineRepository.findAllBySalesOrder_Id(order.getId());
         SalesOrderDto dto = new SalesOrderDto(
                 order.getId(),
                 order.getCustomerId(),
@@ -114,7 +123,7 @@ public class SalesOrderServiceImpl implements SalesOrderService {
                 order.getEta(),
                 order.getTotalPrice(),
                 order.getStatus(),
-                order.getSalesOrderLineList());
+                lines);
 
         return dto;
     }
@@ -130,7 +139,8 @@ public class SalesOrderServiceImpl implements SalesOrderService {
                         order.getOrderDate(),
                         order.getEta(),
                         order.getTotalPrice(),
-                        order.getStatus())).toList();
+                        order.getStatus(),
+                        order.getSalesOrderLineList())).toList();
     }
 
     @Override
@@ -143,7 +153,8 @@ public class SalesOrderServiceImpl implements SalesOrderService {
                         order.getOrderDate(),
                         order.getEta(),
                         order.getTotalPrice(),
-                        order.getStatus())).toList();
+                        order.getStatus(),
+                        order.getSalesOrderLineList())).toList();
     }
 
     @Override

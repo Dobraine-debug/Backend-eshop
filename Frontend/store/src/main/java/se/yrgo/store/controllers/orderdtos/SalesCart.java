@@ -13,8 +13,8 @@ public class SalesCart implements Serializable {
 
     private final List<SalesCartLine> cartLines = new ArrayList<>();
 
-    public void addToCart(Long articleId, int quantity) {
-        cartLines.add(new SalesCartLine(articleId, quantity));
+    public void addToCart(Long articleId, String name, int quantity) {
+        cartLines.add(new SalesCartLine(articleId, name, quantity));
     }
 
     public void remove(int index) {

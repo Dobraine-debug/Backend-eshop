@@ -9,7 +9,7 @@ import java.util.Optional;
 import java.util.List;
 
 public interface SalesOrderLineService {
-    SalesOrderLineDto createSalesOrderLine(Long orderId, Long articleId, int quantity);
+    SalesOrderLineDto createSalesOrderLine(Long orderId, Long articleId, int quantity, String name);
     SalesOrderLineDto getById(Long id);
     Long getTotalQuantitiesForAnArticle(Long articleId);
     List<ArticleQuantityDto> getTotalQuantitiesPerArticle();

@@ -31,7 +31,7 @@ public class SalesOrderLineServiceImpl implements SalesOrderLineService {
     }
 
     @Override
-    public SalesOrderLineDto createSalesOrderLine(Long salesOrderId, Long articleId, int quantity) throws NotFoundException, IllegalArgumentException {
+    public SalesOrderLineDto createSalesOrderLine(Long salesOrderId, Long articleId, int quantity, String name) throws NotFoundException, IllegalArgumentException {
         Optional<SalesOrder> maybeSalesOrder = orderRepository.findById(salesOrderId);
         if (maybeSalesOrder.isEmpty()) {
             throw new NotFoundException("Order " + salesOrderId + " not found.");
@@ -64,6 +64,7 @@ public class SalesOrderLineServiceImpl implements SalesOrderLineService {
         orderLine.setSalesOrder(order);
         orderLine.setArticleId(articleId);
         orderLine.setQuantity(quantity);
+        orderLine.setName(name);
         orderLine.setUnitPrice(BigDecimal.valueOf(unitPrice));
 
         SalesOrderLine savedSalesOrderLine = lineRepository.save(orderLine);
@@ -82,6 +83,7 @@ public class SalesOrderLineServiceImpl implements SalesOrderLineService {
                 savedSalesOrderLine.getId(),
                 savedSalesOrderLine.getArticleId(),
                 savedSalesOrderLine.getQuantity(),
+                savedSalesOrderLine.getName(),
                 savedSalesOrderLine.getUnitPrice());
 
         return dto;
@@ -99,6 +101,7 @@ public class SalesOrderLineServiceImpl implements SalesOrderLineService {
                 line.getId(),
                 line.getArticleId(),
                 line.getQuantity(),
+                line.getName(),
                 line.getUnitPrice());
 
         return dto;

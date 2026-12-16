@@ -18,15 +18,17 @@ public class SalesOrderLine {
 
     private Long articleId;
     private int quantity;
+    private String name;
     private BigDecimal unitPrice = BigDecimal.ZERO;
 
     public SalesOrderLine() {
     }
 
-    public SalesOrderLine(Long articleId, int quantity, BigDecimal unitPrice) {
+    public SalesOrderLine(Long articleId, int quantity, BigDecimal unitPrice, String name) {
         this.articleId = articleId;
         this.quantity = quantity;
         this.unitPrice = unitPrice;
+        this.name = name;
     }
 
     public Long getId() {
@@ -49,6 +51,8 @@ public class SalesOrderLine {
         return unitPrice;
     }
 
+    public String getName(){ return name;}
+
     public void setSalesOrder(SalesOrder salesOrder) {
         this.salesOrder = salesOrder;
     }
@@ -64,4 +68,6 @@ public class SalesOrderLine {
     public void setUnitPrice(BigDecimal unitPrice) {
         this.unitPrice = unitPrice;
     }
+
+    public void setName(String name) { this.name = name;}
 }

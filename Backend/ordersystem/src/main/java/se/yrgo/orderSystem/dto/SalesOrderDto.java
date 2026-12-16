@@ -14,16 +14,16 @@ public class SalesOrderDto {
     private LocalDate eta;
     private BigDecimal totalPrice;
     private OrderStatus status;
-    private List<SalesOrderLine> salesOrderLineList;
+    private List<SalesOrderLine> orderLine;
 
-    public SalesOrderDto(Long id, Long customerId, LocalDate orderDate, LocalDate eta, BigDecimal totalPrice, OrderStatus status, List<SalesOrderLine> salesOrderLineList) {
+    public SalesOrderDto(Long id, Long customerId, LocalDate orderDate, LocalDate eta, BigDecimal totalPrice, OrderStatus status, List<SalesOrderLine> orderLine) {
         this.id = id;
         this.customerId = customerId;
         this.orderDate = orderDate;
         this.eta = eta;
         this.totalPrice = totalPrice;
         this.status = status;
-        this.salesOrderLineList = salesOrderLineList;
+        this.orderLine = orderLine;
     }
 
     public Long getId() {
@@ -51,7 +51,7 @@ public class SalesOrderDto {
     }
 
     public List<SalesOrderLine> getSalesOrderLineList() {
-        return salesOrderLineList;
+        return orderLine;
     }
 
     public void setCustomerId(Long customerId) {
@@ -75,6 +75,6 @@ public class SalesOrderDto {
     }
 
     public void setSalesOrderLineList(List<SalesOrderLine> salesOrderLineList) {
-        this.salesOrderLineList = salesOrderLineList;
+        this.orderLine = salesOrderLineList;
     }
 }
