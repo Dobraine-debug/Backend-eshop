@@ -67,7 +67,7 @@ public class LoginPageController {
         SecurityContextHolder.setContext(context);
         securityContextRepo.saveContext(context, request, response);
 
-        return "/customer-info";
+        return "redirect:store/profile/customer-info";
     }
 }
 
