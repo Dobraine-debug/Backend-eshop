@@ -1,4 +1,4 @@
-package se.yrgo.store.controllers;
+package se.yrgo.store.controllers.customer;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
@@ -18,8 +18,8 @@ public class CustomerPagesController {
     private final RestClient customerClient;
     private final RestClient invoiceClient;
 
-    public CustomerPagesController(@Value("${customers.url}")String customersUrl,
-                                   @Value("${invoice.url}")String invoiceUrl) {
+    public CustomerPagesController(@Value("${customers.url}") String customersUrl,
+                                   @Value("${invoice.url}") String invoiceUrl) {
         this.customerClient = RestClient.builder().baseUrl(customersUrl).build();
         this.invoiceClient = RestClient.builder().baseUrl(invoiceUrl).build();
     }
@@ -34,7 +34,8 @@ public class CustomerPagesController {
         List<InvoiceView> invoices = invoiceClient.get()
                 .uri("/invoices/customer/{id}", customer.id())
                 .retrieve()
-                .body(new ParameterizedTypeReference<List<InvoiceView>>() {});
+                .body(new ParameterizedTypeReference<List<InvoiceView>>() {
+                });
         model.addAttribute("invoices", invoices);
         return "customer/invoices";
     }
@@ -43,7 +44,7 @@ public class CustomerPagesController {
     public String payInvoice(@PathVariable Long id, Principal principal) {
         CustomerDetailsService.CustomerLogin customer = customerClient.get()
                 .uri("/customers/by-email?email={e}", principal.getName())
-                        .retrieve()
+                .retrieve()
                 .body(CustomerDetailsService.CustomerLogin.class);
 
         InvoiceView invoice = invoiceClient.get()
