@@ -91,6 +91,12 @@
                 <td th:text="${sale.eta}"></td>
                 <td th:text="${sale.totalPrice}"></td>
                 <td th:text="${sale.status}"></td>
+                <td>
+                    <ul>
+                        <li th:each="line : ${sale.salesOrderLineList}"
+                            th:text="'Product ID: ' + ${line.articleId} + '; Quantity: ' + ${line.quantity}"></li>
+                    </ul>
+                </td>
             </tr>
             </tbody>
         </table>

@@ -30,6 +30,33 @@
     </div>
 </div>
 <div class="main-content">
+    <form th:action="@{/store/create-sales-order}" th:object="${cart}" method="post">
+        <h2>Cart</h2>
+        <p th:if="*{isEmpty()}">The cart is Empty.</p>
+        <table th:unless="*{isEmpty()}">
+            <tr>
+                <th>Article</th>
+                <th>Quantity</th>
+            </tr>
+            <tr th:each="line, status : *{getLines()}">
+                <td>
+                    <span th:text="${line.articleId}"></span>
+                    <input type="hidden" th:field="*{lines[__${status.index}__].articleId}">
+                </td>
+                <td>
+                    <span th:text="${line.quantity}"></span>
+                    <input type="hidden" th:field="*{lines[__${status.index}__].quantity}">
+                </td>
+                <td>
+                    <button type="submit" th:formaction="@{/store/remove-from-cart(rowIndex=__${status.index}__)}">X
+                    </button>
+                </td>
+            </tr>
+        </table>
+        <label for="customerId">Customer ID:</label>
+        <input type="number" id="customerId" name="customerId">
+        <button type="submit">Purchase</button>
+    </form>
 </div>
 </body>
 </html>

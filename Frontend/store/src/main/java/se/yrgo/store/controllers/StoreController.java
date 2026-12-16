@@ -10,6 +10,8 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.client.RestClient;
+import se.yrgo.store.controllers.orderdtos.OrderForm;
+import se.yrgo.store.controllers.orderdtos.OrderLineForm;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -146,12 +148,5 @@ public class StoreController {
                 .body(new ParameterizedTypeReference<>() {
                 });
     }
-    @RequestMapping("/store/cart")
-    public String getCart(Model model){
-        String search = "";
-        model.addAttribute("categories", getCategories());
-        model.addAttribute("search", search);
-        return "cart";
 
-    }
 }
