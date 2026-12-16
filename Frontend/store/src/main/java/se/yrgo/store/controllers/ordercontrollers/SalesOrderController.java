@@ -1,31 +1,44 @@
 package se.yrgo.store.controllers.ordercontrollers;
 
 import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
-import se.yrgo.store.controllers.orderdtos.OrderStatus;
-import se.yrgo.store.controllers.orderdtos.SalesOrder;
+import org.springframework.web.server.ResponseStatusException;
+import se.yrgo.store.controllers.Category;
+import se.yrgo.store.controllers.orderdtos.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Controller
 public class SalesOrderController {
     private final RestClient restClient;
+    private final SalesCart cart;
 
-    public SalesOrderController() {
+    public record OrderLineRequest(Long articleId, int quantity) {
+    }
+
+    public record CreateSalesOrderRequest(Long customerId, List<SalesOrderController.OrderLineRequest> orderLines) {
+    }
+
+    public SalesOrderController(SalesCart cart) {
         this.restClient = RestClient.builder()
                 .baseUrl("http://localhost:8085")
                 .build();
+        this.cart = cart;
     }
 
     @GetMapping("/store/profile/customer-orders")
     public String showSales(Model model) {
+        String search = "";
+        //model.addAttribute("categories", getCategories());
+        model.addAttribute("search", search);
+        
         List<SalesOrder> sales = restClient.get()
                 .uri("/sales-orders")
                 .retrieve()
@@ -37,7 +50,10 @@ public class SalesOrderController {
 
     @GetMapping(value = "/store/profile/customer-orders", params = "id")
     public String getById(@RequestParam(required = false) Long id, Model model) {
-
+        String search = "";
+        //model.addAttribute("categories", getCategories());
+        model.addAttribute("search", search);
+        
         try {
             SalesOrder sales = restClient.get()
                     .uri("/sales-orders/{id}", id)
@@ -58,7 +74,10 @@ public class SalesOrderController {
 
     @GetMapping(value = "/store/profile/customer-orders", params = "customerId")
     public String getByCustomerId(@RequestParam(required = false) Long customerId, Model model) {
-
+        String search = "";
+        //model.addAttribute("categories", getCategories());
+        model.addAttribute("search", search);
+        
         if (customerId != null) {
             List<SalesOrder> sales = restClient.get()
                     .uri("/sales-orders?customerId={customerId}", customerId)
@@ -82,7 +101,10 @@ public class SalesOrderController {
 
     @GetMapping(value = "/store/profile/customer-orders", params = "date")
     public String getByOrderDate(@RequestParam(required = false) LocalDate date, Model model) {
-
+        String search = "";
+        //model.addAttribute("categories", getCategories());
+        model.addAttribute("search", search);
+        
         if (date != null) {
             List<SalesOrder> sales = restClient.get()
                     .uri("/sales-orders?date={date}", date)
@@ -107,6 +129,10 @@ public class SalesOrderController {
 
     @PostMapping(value = "/store/profile/customer-orders", params = {"status", "id"})
     public String updateStatus(@RequestParam OrderStatus status, @RequestParam Long id, Model model) {
+        String search = "";
+        //model.addAttribute("categories", getCategories());
+        model.addAttribute("search", search);
+
         try {
             restClient.get()
                     .uri("/sales-orders/{id}", id)
@@ -129,5 +155,83 @@ public class SalesOrderController {
                 .toBodilessEntity();
 
         return "redirect:/store/profile/customer-orders";
+    }
+
+    @RequestMapping("/store/cart")
+    public String getCart(Model model) {
+        String search = "";
+        //model.addAttribute("categories", getCategories());
+        model.addAttribute("search", search);
+
+        model.addAttribute("cart", cart);
+
+        return "cart";
+    }
+
+    @PostMapping("/store/add-to-cart")
+    public String addToCart(@RequestParam("articleId") Long articleId, @RequestParam("quantity") int quantity, Model model) {
+        String search = "";
+        //model.addAttribute("categories", getCategories());
+        model.addAttribute("search", search);
+
+        cart.addToCart(articleId, quantity);
+
+        return "redirect:/store/product/" + articleId;
+    }
+
+    @PostMapping("/store/remove-from-cart")
+    public String removeFromCart(@RequestParam int rowIndex, Model model) {
+        String search = "";
+        //model.addAttribute("categories", getCategories());
+        model.addAttribute("search", search);
+
+        cart.remove(rowIndex);
+
+        return "redirect:/store/cart";
+    }
+
+    @PostMapping("/store/create-sales-order")
+    public String createSalesOrder(@RequestParam("customerId") Long customerId, Model model) {
+        String search = "";
+        //model.addAttribute("categories", getCategories());
+        model.addAttribute("search", search);
+
+        SalesOrder salesOrder;
+        List<SalesOrderController.OrderLineRequest> lines = new ArrayList<>();
+
+        for (SalesCartLine line : cart.getLines()) {
+            lines.add(new SalesOrderController.OrderLineRequest(line.articleId(), line.quantity()));
+        }
+
+        SalesOrderController.CreateSalesOrderRequest request = new SalesOrderController.CreateSalesOrderRequest(
+                customerId,
+                lines);
+
+        try {
+            salesOrder = restClient.post()
+                    .uri("/sales-orders")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(request)
+                    .retrieve()
+                    .body(SalesOrder.class);
+        } catch (HttpClientErrorException e) {
+            model.addAttribute("errorMessage", "Something went wrong while creating a new order. Please, try again.");
+            return "redirect:/store/cart";
+        } catch (ResponseStatusException e) {
+            model.addAttribute("errorMessage", "Order service currently not available.");
+            return "redirect:/store/cart";
+        }
+
+        model.addAttribute("salesOrder", salesOrder);
+        cart.clear();
+        return "redirect:/store/cart";
+    }
+
+    public List<Category> getCategories() {
+        return restClient.get()
+                .uri("/warehouse/categories")
+                .retrieve()
+                .body(new ParameterizedTypeReference<>() {
+                });
     }
 }

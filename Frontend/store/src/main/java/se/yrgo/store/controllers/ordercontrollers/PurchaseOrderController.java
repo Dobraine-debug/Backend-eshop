@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.server.ResponseStatusException;
+import se.yrgo.store.controllers.Category;
 import se.yrgo.store.controllers.orderdtos.*;
 
 import java.time.LocalDate;
@@ -32,6 +33,10 @@ public class PurchaseOrderController {
 
     @GetMapping("/store/profile/outgoing-orders")
     public String showPurchases(Model model) {
+        String search = "";
+        //model.addAttribute("categories", getCategories());
+        model.addAttribute("search", search);
+
         List<PurchaseOrder> purchases = restClient.get()
                 .uri("/purchase-orders")
                 .retrieve()
@@ -44,6 +49,9 @@ public class PurchaseOrderController {
 
     @GetMapping(value = "/store/profile/outgoing-orders", params = "id")
     public String getById(@RequestParam(required = false) Long id, Model model) {
+        String search = "";
+        //model.addAttribute("categories", getCategories());
+        model.addAttribute("search", search);
 
         try {
             PurchaseOrder purchases = restClient.get()
@@ -65,6 +73,9 @@ public class PurchaseOrderController {
 
     @GetMapping(value = "/store/profile/outgoing-orders", params = "supplierId")
     public String getBySupplierId(@RequestParam(required = false) Long supplierId, Model model) {
+        String search = "";
+        //model.addAttribute("categories", getCategories());
+        model.addAttribute("search", search);
 
         if (supplierId != null) {
             List<PurchaseOrder> purchases = restClient.get()
@@ -89,6 +100,9 @@ public class PurchaseOrderController {
 
     @GetMapping(value = "/store/profile/outgoing-orders", params = "employeeId")
     public String getByEmployeeId(@RequestParam(required = false) Long employeeId, Model model) {
+        String search = "";
+        //model.addAttribute("categories", getCategories());
+        model.addAttribute("search", search);
 
         if (employeeId != null) {
             List<PurchaseOrder> purchases = restClient.get()
@@ -113,6 +127,9 @@ public class PurchaseOrderController {
 
     @GetMapping(value = "/store/profile/outgoing-orders", params = "date")
     public String getByOrderDate(@RequestParam(required = false) LocalDate date, Model model) {
+        String search = "";
+        //model.addAttribute("categories", getCategories());
+        model.addAttribute("search", search);
 
         if (date != null) {
             List<PurchaseOrder> purchases = restClient.get()
@@ -136,6 +153,10 @@ public class PurchaseOrderController {
 
     @GetMapping(value = "/store/profile/create-order")
     public String showCreatePurchasePage(Model model) {
+        String search = "";
+        //model.addAttribute("categories", getCategories());
+        model.addAttribute("search", search);
+
         // When we go to create purchase website, we create a new order form object.
         model.addAttribute("orderForm", new OrderForm());
         return "create-order";
@@ -143,6 +164,9 @@ public class PurchaseOrderController {
 
     @PostMapping(value = "/store/profile/add-to-cart")
     public String addToCart(@ModelAttribute("orderForm") OrderForm form, Model model) {
+        String search = "";
+        //model.addAttribute("categories", getCategories());
+        model.addAttribute("search", search);
 
         if (form.getNewArticleId() == null) {
             model.addAttribute("errorMessage", "Please, enter a product ID.");
@@ -163,6 +187,10 @@ public class PurchaseOrderController {
 
     @PostMapping(value = "/store/profile/delete-cart-row")
     public String deleteCartRow(@ModelAttribute("orderForm") OrderForm form, @RequestParam int rowIndex, Model model) {
+        String search = "";
+        //model.addAttribute("categories", getCategories());
+        model.addAttribute("search", search);
+
         form.removeLine(rowIndex);
 
         return "create-order";
@@ -170,6 +198,9 @@ public class PurchaseOrderController {
 
     @PostMapping(value = "/store/profile/create-order")
     public String createNewPurchase(@ModelAttribute("orderForm") OrderForm form, Model model) {
+        String search = "";
+        //model.addAttribute("categories", getCategories());
+        model.addAttribute("search", search);
 
         PurchaseOrder purchaseOrder;
         Long employeeId = form.getEmployeeId();
@@ -206,6 +237,9 @@ public class PurchaseOrderController {
 
     @PostMapping(value = "/store/profile/outgoing-orders", params = {"status", "id"})
     public String updateStatus(@RequestParam OrderStatus status, @RequestParam Long id, Model model) {
+        String search = "";
+        //model.addAttribute("categories", getCategories());
+        model.addAttribute("search", search);
         try {
             restClient.get()
                     .uri("/purchase-orders/{id}", id)
@@ -228,5 +262,13 @@ public class PurchaseOrderController {
                 .toBodilessEntity();
 
         return "redirect:/store/profile/outgoing-orders";
+    }
+
+    public List<Category> getCategories() {
+        return restClient.get()
+                .uri("/warehouse/categories")
+                .retrieve()
+                .body(new ParameterizedTypeReference<>() {
+                });
     }
 }
