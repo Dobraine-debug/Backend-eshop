@@ -36,8 +36,24 @@
     <button><a th:href="@{/customer/invoices}">Invoices</a></button>
 </div>
 <div class="main-content">
-    <h1></h1>
-    <span></span>
+    <h1>Active orders</h1>
+    <div class="invoice-table">
+        <p th:if="${#lists.isEmpty(orders)}">You have active orders.</p>
+
+        <table th:unless="${#lists.isEmpty(orders)}">
+            <thead>
+            <tr><th>Order date</th><th>Total price</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="o : ${orders}">
+                <td th:text="${o.orderDate()}"></td>
+                <td th:text="${o.totalPrice()}"></td>
+                <td th:text="${o.status()}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
 </div>
 </body>
 </html>
