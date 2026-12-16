@@ -20,7 +20,7 @@ public class StoreController {
 
     public StoreController(){
         this.restClient = RestClient.builder()
-                .baseUrl("http://host.docker.internal:8090")
+                .baseUrl("http://localhost:8090")
                 .build();
     }
 

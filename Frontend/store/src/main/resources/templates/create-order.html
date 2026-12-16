@@ -54,8 +54,6 @@
 
     <div id="create-purchase-form">
         <form th:action="@{/store/profile/add-to-cart}" th:object="${orderForm}" method="post">
-            Enter Employee ID:
-            <input type="number" th:field="*{employeeId}" required/><br><br>
             Enter Supplier ID:
             <input type="number" th:field="*{supplierId}" required/><br><br>
 

@@ -2,6 +2,8 @@ package se.yrgo.store.controllers.ordercontrollers;
 
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -9,14 +11,17 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.server.ResponseStatusException;
 import se.yrgo.store.controllers.orderdtos.*;
+import se.yrgo.store.dto.EmployeeView;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Controller
 public class PurchaseOrderController {
     private final RestClient restClient;
+    private final RestClient employeeClient;
 
     public record OrderLineRequest(Long articleId, int quantity) {
     }
@@ -27,6 +32,9 @@ public class PurchaseOrderController {
     public PurchaseOrderController() {
         this.restClient = RestClient.builder()
                 .baseUrl("http://localhost:8085")
+                .build();
+        this.employeeClient = RestClient.builder()
+                .baseUrl("http://localhost:8083")
                 .build();
     }
 
@@ -172,7 +180,14 @@ public class PurchaseOrderController {
     public String createNewPurchase(@ModelAttribute("orderForm") OrderForm form, Model model) {
 
         PurchaseOrder purchaseOrder;
-        Long employeeId = form.getEmployeeId();
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        assert authentication != null;
+        String name = authentication.getName();
+        EmployeeView employee = employeeClient.get().
+                uri("/employees/user/" + name)
+                .retrieve()
+                .body(new ParameterizedTypeReference<>() {});
+        Long employeeId = employee.id();
         Long supplierId = form.getSupplierId();
         List<OrderLineRequest> lines = new ArrayList<>();
 
