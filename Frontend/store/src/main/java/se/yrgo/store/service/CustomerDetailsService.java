@@ -61,7 +61,7 @@ public class CustomerDetailsService implements UserDetailsService {
         }
     }
 
-public record CustomerLogin(Long id, String email, String password){}
+public record CustomerLogin(Long id, String name, String email, String password){}
     public record EmployeeLogin(Long id, String username, String password){}
 }
 
