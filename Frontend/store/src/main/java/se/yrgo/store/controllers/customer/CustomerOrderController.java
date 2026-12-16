@@ -2,6 +2,7 @@ package se.yrgo.store.controllers.customer;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -32,7 +33,7 @@ public class CustomerOrderController {
         this.warehouseClient = RestClient.builder().baseUrl(warehouseUrl).build();
     }
 
-    public List<Category> getCategories(){
+    public List<Category> getCategories() {
         return warehouseClient.get()
                 .uri("/warehouse/categories")
                 .retrieve()
@@ -50,7 +51,8 @@ public class CustomerOrderController {
         List<CustomerOrderView> orders = orderClient.get()
                 .uri("/sales-orders?customerId={id}", customer.id())
                 .retrieve()
-                .body(new ParameterizedTypeReference<List<CustomerOrderView>>() {});
+                .body(new ParameterizedTypeReference<List<CustomerOrderView>>() {
+                });
 
         List<CustomerOrderView> activeOrders = orders.stream()
                 .filter(o -> !"CANCELLED".equals(o.status()) && !"DELIVERED".equals(o.status()))
@@ -70,7 +72,8 @@ public class CustomerOrderController {
         List<CustomerOrderView> orders = orderClient.get()
                 .uri("/sales-orders?customerId={id}", customer.id())
                 .retrieve()
-                .body(new ParameterizedTypeReference<List<CustomerOrderView>>() {});
+                .body(new ParameterizedTypeReference<List<CustomerOrderView>>() {
+                });
 
         List<CustomerOrderView> inactiveOrders = orders.stream()
                 .filter(o -> !"ORDERED".equals(o.status()) && !"SHIPPED".equals(o.status()))
@@ -78,6 +81,18 @@ public class CustomerOrderController {
 
         model.addAttribute("orders", inactiveOrders);
         model.addAttribute("categories", getCategories());
-        return  "order-history";
+        return "order-history";
+    }
+
+    @GetMapping("/profile/customer-info")
+    public String customerInfo(Authentication authentication, Model model) {
+        String name = customerClient.get()
+                .uri("/customers/by-email?email={e}", authentication.getName())
+                .retrieve()
+                .body(CustomerDetailsService.CustomerLogin.class)
+                .name();
+        model.addAttribute("name", name);
+        model.addAttribute("categories", getCategories());
+        return "customer-info";
     }
 }
