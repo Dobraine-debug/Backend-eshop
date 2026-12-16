@@ -2,6 +2,8 @@ package se.yrgo.store.controllers.ordercontrollers;
 
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -10,6 +12,8 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.server.ResponseStatusException;
 import se.yrgo.store.controllers.Category;
 import se.yrgo.store.controllers.orderdtos.*;
+import se.yrgo.store.dto.CustomerView;
+import se.yrgo.store.dto.EmployeeView;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -18,6 +22,7 @@ import java.util.List;
 @Controller
 public class SalesOrderController {
     private final RestClient restClient;
+    private final RestClient customerClient;
     private final SalesCart cart;
 
     public record OrderLineRequest(Long articleId, int quantity) {
@@ -30,6 +35,9 @@ public class SalesOrderController {
         this.restClient = RestClient.builder()
                 .baseUrl("http://localhost:8085")
                 .build();
+        this.customerClient = RestClient.builder()
+                .baseUrl("http://localhost:8081")
+                .build();
         this.cart = cart;
     }
 
@@ -38,8 +46,7 @@ public class SalesOrderController {
         String search = "";
         //model.addAttribute("categories", getCategories());
         model.addAttribute("search", search);
-        
-        List<SalesOrder> sales = restClient.get()
+        List<SalesOrderDto> sales = restClient.get()
                 .uri("/sales-orders")
                 .retrieve()
                 .body(new ParameterizedTypeReference<>() {
@@ -61,7 +68,7 @@ public class SalesOrderController {
                     .body(SalesOrder.class);
             model.addAttribute("sales", List.of(sales));
         } catch (HttpClientErrorException.NotFound e) {
-            List<SalesOrder> sales = restClient.get()
+            List<SalesOrderDto> sales = restClient.get()
                     .uri("/sales-orders")
                     .retrieve()
                     .body(new ParameterizedTypeReference<>() {
@@ -79,7 +86,7 @@ public class SalesOrderController {
         model.addAttribute("search", search);
         
         if (customerId != null) {
-            List<SalesOrder> sales = restClient.get()
+            List<SalesOrderDto> sales = restClient.get()
                     .uri("/sales-orders?customerId={customerId}", customerId)
                     .retrieve()
                     .body(new ParameterizedTypeReference<>() {
@@ -88,7 +95,7 @@ public class SalesOrderController {
             model.addAttribute("sales", sales);
 
         } else {
-            List<SalesOrder> sales = restClient.get()
+            List<SalesOrderDto> sales = restClient.get()
                     .uri("/sales-orders")
                     .retrieve()
                     .body(new ParameterizedTypeReference<>() {
@@ -106,7 +113,7 @@ public class SalesOrderController {
         model.addAttribute("search", search);
         
         if (date != null) {
-            List<SalesOrder> sales = restClient.get()
+            List<SalesOrderDto> sales = restClient.get()
                     .uri("/sales-orders?date={date}", date)
                     .retrieve()
                     .body(new ParameterizedTypeReference<>() {
@@ -114,7 +121,7 @@ public class SalesOrderController {
 
             model.addAttribute("sales", sales);
         } else {
-            List<SalesOrder> sales = restClient.get()
+            List<SalesOrderDto> sales = restClient.get()
                     .uri("/sales-orders")
                     .retrieve()
                     .body(new ParameterizedTypeReference<>() {
@@ -139,7 +146,7 @@ public class SalesOrderController {
                     .retrieve()
                     .body(SalesOrder.class);
         } catch (HttpClientErrorException.NotFound e) {
-            List<SalesOrder> sales = restClient.get()
+            List<SalesOrderDto> sales = restClient.get()
                     .uri("/sales-orders")
                     .retrieve()
                     .body(new ParameterizedTypeReference<>() {
@@ -191,20 +198,28 @@ public class SalesOrderController {
     }
 
     @PostMapping("/store/create-sales-order")
-    public String createSalesOrder(@RequestParam("customerId") Long customerId, Model model) {
+    public String createSalesOrder(Model model) {
         String search = "";
         //model.addAttribute("categories", getCategories());
         model.addAttribute("search", search);
 
-        SalesOrder salesOrder;
+        SalesOrderDto salesOrder;
         List<SalesOrderController.OrderLineRequest> lines = new ArrayList<>();
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        assert authentication != null;
+        String name = authentication.getName();
+        CustomerView customer = customerClient.get().
+                uri("/customers/by-email?email=" + name)
+                .retrieve()
+                .body(new ParameterizedTypeReference<>() {});
 
         for (SalesCartLine line : cart.getLines()) {
             lines.add(new SalesOrderController.OrderLineRequest(line.articleId(), line.quantity()));
         }
 
         SalesOrderController.CreateSalesOrderRequest request = new SalesOrderController.CreateSalesOrderRequest(
-                customerId,
+                customer.id(),
                 lines);
 
         try {
@@ -213,7 +228,7 @@ public class SalesOrderController {
                     .contentType(MediaType.APPLICATION_JSON)
                     .body(request)
                     .retrieve()
-                    .body(SalesOrder.class);
+                    .body(SalesOrderDto.class);
         } catch (HttpClientErrorException e) {
             model.addAttribute("errorMessage", "Something went wrong while creating a new order. Please, try again.");
             return "redirect:/store/cart";

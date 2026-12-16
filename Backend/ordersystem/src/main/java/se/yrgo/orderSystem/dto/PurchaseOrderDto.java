@@ -15,12 +15,12 @@ public class PurchaseOrderDto {
     private LocalDate eta;
     private OrderStatus status;
 
-    private List<PurchaseOrderLine> purchaseOrderLineList;
+    private List<PurchaseOrderLineDto> purchaseOrderLineList;
 
     public PurchaseOrderDto() {
     }
 
-    public PurchaseOrderDto(Long id, Long employeeId, Long supplierId, LocalDate orderDate, LocalDate eta, OrderStatus status, List<PurchaseOrderLine> purchaseOrderLineList) {
+    public PurchaseOrderDto(Long id, Long employeeId, Long supplierId, LocalDate orderDate, LocalDate eta, OrderStatus status, List<PurchaseOrderLineDto> purchaseOrderLineList) {
         this.id = id;
         this.employeeId = employeeId;
         this.supplierId = supplierId;
@@ -54,7 +54,7 @@ public class PurchaseOrderDto {
         return eta;
     }
 
-    public List<PurchaseOrderLine> getPurchaseOrderLineList() {
+    public List<PurchaseOrderLineDto> getPurchaseOrderLineList() {
         return purchaseOrderLineList;
     }
 
@@ -78,7 +78,7 @@ public class PurchaseOrderDto {
         this.eta = eta;
     }
 
-    public void setPurchaseOrderLineList(List<PurchaseOrderLine> purchaseOrderLineList) {
+    public void setPurchaseOrderLineList(List<PurchaseOrderLineDto> purchaseOrderLineList) {
         this.purchaseOrderLineList = purchaseOrderLineList;
     }
 }

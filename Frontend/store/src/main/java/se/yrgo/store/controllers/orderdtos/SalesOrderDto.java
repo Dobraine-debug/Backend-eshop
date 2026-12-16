@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-public class SalesOrder {
+public class SalesOrderDto {
     private Long id;
     private Long customerId;
     private LocalDate orderDate;
@@ -13,7 +13,7 @@ public class SalesOrder {
     private OrderStatus status;
     private List<SalesOrderLine> salesOrderLineList;
 
-    public SalesOrder() {}
+    public SalesOrderDto() {}
 
     public Long getId() {
         return id;

@@ -11,7 +11,9 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.server.ResponseStatusException;
 import se.yrgo.store.controllers.Category;
-import se.yrgo.store.controllers.orderdtos.*;
+import se.yrgo.store.controllers.orderdtos.OrderForm;
+import se.yrgo.store.controllers.orderdtos.OrderLineForm;
+import se.yrgo.store.controllers.orderdtos.PurchaseOrderDto;
 import se.yrgo.store.dto.EmployeeView;
 
 import java.time.LocalDate;
@@ -45,7 +47,7 @@ public class PurchaseOrderController {
         //model.addAttribute("categories", getCategories());
         model.addAttribute("search", search);
 
-        List<PurchaseOrder> purchases = restClient.get()
+        List<PurchaseOrderDto> purchases = restClient.get()
                 .uri("/purchase-orders")
                 .retrieve()
                 .body(new ParameterizedTypeReference<>() {
@@ -68,7 +70,7 @@ public class PurchaseOrderController {
                     .body(PurchaseOrder.class);
             model.addAttribute("purchases", List.of(purchases));
         } catch (HttpClientErrorException.NotFound e) {
-            List<PurchaseOrder> purchases = restClient.get()
+            List<PurchaseOrderDto> purchases = restClient.get()
                     .uri("/purchase-orders")
                     .retrieve()
                     .body(new ParameterizedTypeReference<>() {
@@ -86,7 +88,7 @@ public class PurchaseOrderController {
         model.addAttribute("search", search);
 
         if (supplierId != null) {
-            List<PurchaseOrder> purchases = restClient.get()
+            List<PurchaseOrderDto> purchases = restClient.get()
                     .uri("/purchase-orders?supplierId={supplierId}", supplierId)
                     .retrieve()
                     .body(new ParameterizedTypeReference<>() {
@@ -95,7 +97,7 @@ public class PurchaseOrderController {
             model.addAttribute("purchases", purchases);
 
         } else {
-            List<PurchaseOrder> purchases = restClient.get()
+            List<PurchaseOrderDto> purchases = restClient.get()
                     .uri("/purchase-orders")
                     .retrieve()
                     .body(new ParameterizedTypeReference<>() {
@@ -113,7 +115,7 @@ public class PurchaseOrderController {
         model.addAttribute("search", search);
 
         if (employeeId != null) {
-            List<PurchaseOrder> purchases = restClient.get()
+            List<PurchaseOrderDto> purchases = restClient.get()
                     .uri("/purchase-orders?employeeId={employeeId}", employeeId)
                     .retrieve()
                     .body(new ParameterizedTypeReference<>() {
@@ -122,7 +124,7 @@ public class PurchaseOrderController {
             model.addAttribute("purchases", purchases);
 
         } else {
-            List<PurchaseOrder> purchases = restClient.get()
+            List<PurchaseOrderDto> purchases = restClient.get()
                     .uri("/purchase-orders")
                     .retrieve()
                     .body(new ParameterizedTypeReference<>() {
@@ -140,7 +142,7 @@ public class PurchaseOrderController {
         model.addAttribute("search", search);
 
         if (date != null) {
-            List<PurchaseOrder> purchases = restClient.get()
+            List<PurchaseOrderDto> purchases = restClient.get()
                     .uri("/purchase-orders?date={date}", date)
                     .retrieve()
                     .body(new ParameterizedTypeReference<>() {
@@ -148,7 +150,7 @@ public class PurchaseOrderController {
 
             model.addAttribute("purchases", purchases);
         } else {
-            List<PurchaseOrder> purchases = restClient.get()
+            List<PurchaseOrderDto> purchases = restClient.get()
                     .uri("/purchase-orders")
                     .retrieve()
                     .body(new ParameterizedTypeReference<>() {

@@ -12,12 +12,15 @@ import se.yrgo.orderSystem.data.PurchaseOrderRepository;
 import se.yrgo.orderSystem.data.SupplierRepository;
 import se.yrgo.orderSystem.domain.OrderStatus;
 import se.yrgo.orderSystem.domain.PurchaseOrder;
+import se.yrgo.orderSystem.domain.PurchaseOrderLine;
 import se.yrgo.orderSystem.domain.Supplier;
 import se.yrgo.orderSystem.dto.PurchaseOrderDto;
+import se.yrgo.orderSystem.dto.PurchaseOrderLineDto;
 import se.yrgo.orderSystem.dto.PurchaseOrderSummaryDto;
 import se.yrgo.orderSystem.exceptions.NotFoundException;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -78,7 +81,16 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
             int quantity = lineRequest.quantity();
             purchaseOrderLineService.createPurchaseOrderLine(savedOrder.getId(), articleId, quantity);
         }
-
+        List<PurchaseOrderLineDto> purchaseOrderLineListDto = new ArrayList<>();
+        List<PurchaseOrderLine> purchaseOrderLineList = savedOrder.getPurchaseOrderLineList();
+        for(PurchaseOrderLine line : purchaseOrderLineList){
+            PurchaseOrderLineDto lineDto = new PurchaseOrderLineDto(
+                    line.getId(),
+                    line.getArticleId(),
+                    line.getQuantity()
+            );
+            purchaseOrderLineListDto.add(lineDto);
+        }
         PurchaseOrderDto orderDto = new PurchaseOrderDto(
                 savedOrder.getId(),
                 savedOrder.getEmployeeId(),
@@ -86,7 +98,7 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
                 savedOrder.getOrderDate(),
                 savedOrder.getEta(),
                 savedOrder.getStatus(),
-                savedOrder.getPurchaseOrderLineList());
+                purchaseOrderLineListDto);
 
         return orderDto;
     }
@@ -114,6 +126,16 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
         PurchaseOrder order = maybeOrder.get();
 
         // Here we use the "normal" Dto to get even the details, i.e., lines.
+        List<PurchaseOrderLineDto> purchaseOrderLineListDto = new ArrayList<>();
+        List<PurchaseOrderLine> purchaseOrderLineList = order.getPurchaseOrderLineList();
+        for(PurchaseOrderLine line : purchaseOrderLineList){
+            PurchaseOrderLineDto lineDto = new PurchaseOrderLineDto(
+                    line.getId(),
+                    line.getArticleId(),
+                    line.getQuantity()
+            );
+            purchaseOrderLineListDto.add(lineDto);
+        }
         PurchaseOrderDto dto = new PurchaseOrderDto(
                 order.getId(),
                 order.getEmployeeId(),
@@ -121,8 +143,7 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
                 order.getOrderDate(),
                 order.getEta(),
                 order.getStatus(),
-                order.getPurchaseOrderLineList()
-        );
+                purchaseOrderLineListDto);
 
         return dto;
     }
