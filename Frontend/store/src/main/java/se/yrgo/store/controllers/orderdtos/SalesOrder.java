@@ -2,6 +2,7 @@ package se.yrgo.store.controllers.orderdtos;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 public class SalesOrder {
     private Long id;
@@ -10,6 +11,7 @@ public class SalesOrder {
     private LocalDate eta;
     private BigDecimal totalPrice;
     private OrderStatus status;
+    private List<SalesOrderLine> salesOrderLineList;
 
     public SalesOrder() {}
 
@@ -37,6 +39,10 @@ public class SalesOrder {
         return status;
     }
 
+    public List<SalesOrderLine> getSalesOrderLineList() {
+        return salesOrderLineList;
+    }
+    
     public void setCustomerId(Long customerId) {
         this.customerId = customerId;
     }
@@ -55,5 +61,9 @@ public class SalesOrder {
 
     public void setStatus(OrderStatus status) {
         this.status = status;
+    }
+
+    public void setSalesOrderLineList(List<SalesOrderLine> salesOrderLineList) {
+        this.salesOrderLineList = salesOrderLineList;
     }
 }
