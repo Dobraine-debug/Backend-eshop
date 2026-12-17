@@ -64,10 +64,10 @@ public class PurchaseOrderController {
         model.addAttribute("search", search);
 
         try {
-            PurchaseOrder purchases = restClient.get()
-                    .uri("/purchase-orders/{id}", id)
+            PurchaseOrderDto purchases = restClient.get()
+                    .uri("/purchase-orders/" + id)
                     .retrieve()
-                    .body(PurchaseOrder.class);
+                    .body(PurchaseOrderDto.class);
             model.addAttribute("purchases", List.of(purchases));
         } catch (HttpClientErrorException.NotFound e) {
             List<PurchaseOrderDto> purchases = restClient.get()

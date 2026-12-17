@@ -68,10 +68,10 @@ public class SalesOrderController {
         model.addAttribute("search", search);
         
         try {
-            SalesOrder sales = restClient.get()
+            SalesOrderDto sales = restClient.get()
                     .uri("/sales-orders/{id}", id)
                     .retrieve()
-                    .body(SalesOrder.class);
+                    .body(SalesOrderDto.class);
             model.addAttribute("sales", List.of(sales));
         } catch (HttpClientErrorException.NotFound e) {
             List<SalesOrderDto> sales = restClient.get()
@@ -150,7 +150,7 @@ public class SalesOrderController {
             restClient.get()
                     .uri("/sales-orders/{id}", id)
                     .retrieve()
-                    .body(SalesOrder.class);
+                    .body(SalesOrderDto.class);
         } catch (HttpClientErrorException.NotFound e) {
             List<SalesOrderDto> sales = restClient.get()
                     .uri("/sales-orders")
