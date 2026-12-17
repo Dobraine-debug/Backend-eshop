@@ -9,7 +9,8 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
-import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.client.RestClientException;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import se.yrgo.store.controllers.Category;
 import se.yrgo.store.controllers.Product;
 import se.yrgo.store.controllers.orderdtos.*;
@@ -208,46 +209,45 @@ public class SalesOrderController {
     }
 
     @PostMapping("/store/create-sales-order")
-    public String createSalesOrder(Model model) {
+    public String createSalesOrder(Model model, RedirectAttributes redirectAttributes) {
         String search = "";
         //model.addAttribute("categories", getCategories());
         model.addAttribute("search", search);
 
-        SalesOrderDto salesOrder;
         List<SalesOrderController.OrderLineRequest> lines = new ArrayList<>();
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         assert authentication != null;
         String name = authentication.getName();
-        CustomerView customer = customerClient.get().
-                uri("/customers/by-email?email=" + name)
-                .retrieve()
-                .body(new ParameterizedTypeReference<>() {});
-
         for (SalesCartLine line : cart.getLines()) {
             lines.add(new SalesOrderController.OrderLineRequest(line.articleId(), line.quantity(), line.name()));
         }
 
-        SalesOrderController.CreateSalesOrderRequest request = new SalesOrderController.CreateSalesOrderRequest(
-                customer.id(),
-                lines);
-
         try {
-            salesOrder = restClient.post()
+            CustomerView customer = customerClient.get()
+                    .uri("/customers/by-email?email=" + name)
+                    .retrieve()
+                    .body(CustomerView.class);
+
+            SalesOrderController.CreateSalesOrderRequest request = new SalesOrderController.CreateSalesOrderRequest(
+                    customer.id(),
+                    lines);
+
+            restClient.post()
                     .uri("/sales-orders")
                     .contentType(MediaType.APPLICATION_JSON)
                     .body(request)
                     .retrieve()
-                    .body(SalesOrderDto.class);
+                    .toBodilessEntity();
         } catch (HttpClientErrorException e) {
-            model.addAttribute("errorMessage", "Something went wrong while creating a new order. Please, try again.");
+            redirectAttributes.addFlashAttribute("errorMessage", "Something went wrong while creating a new order. Please, try again.");
             return "redirect:/store/cart";
-        } catch (ResponseStatusException e) {
-            model.addAttribute("errorMessage", "Order service currently not available.");
+        } catch (RestClientException e) {
+            redirectAttributes.addFlashAttribute("errorMessage", "Order services are currently unavailable. Please try again.");
             return "redirect:/store/cart";
         }
 
-        model.addAttribute("salesOrder", salesOrder);
+        redirectAttributes.addFlashAttribute("successMessage", "Order created successfully.");
         cart.clear();
         return "redirect:/store/cart";
     }

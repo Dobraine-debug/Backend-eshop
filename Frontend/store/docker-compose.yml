@@ -1,8 +1,0 @@
-services:
-  app:
-    container_name: "frontend"
-    build:
-      context: .
-      dockerfile: dockerfile
-    ports:
-      - "8080:8080"

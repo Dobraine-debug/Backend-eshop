@@ -32,7 +32,7 @@ public class CustomerDetailsService implements UserDetailsService {
         System.out.println("LOOKUP CALLED FOR " + email);
         try {
             Optional<CustomerLogin> c = customerClient.get()
-                    .uri("/customers/by-email?email={e}", email)
+                    .uri("/customers/by-email?email=" + email)
                     .retrieve()
                     .body(new ParameterizedTypeReference<>() {});
             Optional<EmployeeLogin> e = employeeClient.get()

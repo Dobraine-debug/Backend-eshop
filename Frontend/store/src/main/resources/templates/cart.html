@@ -30,6 +30,8 @@
     </div>
 </div>
 <div class="main-content">
+    <p th:if="${errorMessage}" th:text="${errorMessage}" style="color: red"></p>
+    <p th:if="${successMessage}" th:text="${successMessage}" style="color: green"></p>
     <form th:action="@{/store/create-sales-order}" th:object="${cart}" method="post">
         <h2>Cart</h2>
         <p th:if="*{isEmpty()}">The cart is Empty.</p>

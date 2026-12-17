@@ -1,0 +1,10 @@
+services:
+  app:
+    container_name: "order-service"
+    build:
+      context: .
+      dockerfile: dockerfile
+    ports:
+      - "8085:8085"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:h2:mem:orders

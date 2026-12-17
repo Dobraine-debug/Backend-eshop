@@ -3,6 +3,19 @@ docker build -t warehouse-app .
 docker compose up --build -d
 cd ..
 cd ..
-cd Frontend/Store
-docker build -t store-app .
+cd Backend/ordersystem
+docker build -t ordersystem-app .
+docker compose up --build -d
+cd ..
+cd ..
+cd customers
+docker build -t customers-app .
+docker compose up --build -d
+cd ..
+cd employee
+docker build -t employee-app .
+docker compose up --build -d
+cd ..
+cd invoice
+docker build -t invoice-app .
 docker compose up --build -d

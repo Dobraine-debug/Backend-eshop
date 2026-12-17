@@ -22,7 +22,7 @@ import java.util.Optional;
 public class PurchaseOrderLineServiceImpl implements PurchaseOrderLineService {
     private final PurchaseOrderLineRepository lineRepository;
     private final PurchaseOrderRepository orderRepository;
-    private final RestClient warehouseClient = RestClient.create("http://localhost:8090");
+    private final RestClient warehouseClient = RestClient.create("http://host.docker.internal:8090");
 
     public PurchaseOrderLineServiceImpl(PurchaseOrderLineRepository lineRepository, PurchaseOrderRepository orderRepository) {
         this.lineRepository = lineRepository;

@@ -70,7 +70,7 @@ INSERT INTO sales_order_line(sales_order, article_id, name, quantity, unit_price
 
     -- Sales Order 4: Customer 1
 INSERT INTO sales_order_line(sales_order, article_id, name, quantity, unit_price) VALUES (4, 3, 'Labyrinths & Lamiae', 2, 799.00);    -- Labyrinths & Lamiae
-INSERT INTO sales_order_line(sales_order, article_id, name,quantity, unit_price) VALUES (4, 4, 'X-treme Dodgeball' 1, 899.00);    -- X-treme Dodgeball
+INSERT INTO sales_order_line(sales_order, article_id, name, quantity, unit_price) VALUES (4, 4, 'X-treme Dodgeball', 1, 899.00);    -- X-treme Dodgeball
 
     -- Sales Order 5: Customer 4
 INSERT INTO sales_order_line(sales_order, article_id, name, quantity, unit_price) VALUES (5, 5, 'Mjolnir-5000 construction hammer', 1, 3000.00);   -- Mjolnir-5000 construction hammer

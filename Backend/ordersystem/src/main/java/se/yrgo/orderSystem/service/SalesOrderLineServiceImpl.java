@@ -23,7 +23,7 @@ import java.util.Optional;
 public class SalesOrderLineServiceImpl implements SalesOrderLineService {
     private final SalesOrderLineRepository lineRepository;
     private final SalesOrderRepository orderRepository;
-    private final RestClient warehouseClient = RestClient.create("http://localhost:8090");
+    private final RestClient warehouseClient = RestClient.create("http://host.docker.internal:8090");
 
     public SalesOrderLineServiceImpl(SalesOrderLineRepository lineRepository, SalesOrderRepository orderRepository) {
         this.lineRepository = lineRepository;

@@ -28,7 +28,7 @@ public class SalesOrderServiceImpl implements SalesOrderService {
     private final SalesOrderRepository repository;
     private final SalesOrderLineRepository salesOrderLineRepository;
     private final SalesOrderLineService salesOrderLineService;
-    private final RestClient customerClient = RestClient.create("http://localhost:8081");
+    private final RestClient customerClient = RestClient.create("http://host.docker.internal:8081");
 
     public SalesOrderServiceImpl(SalesOrderRepository repository, SalesOrderLineService salesOrderLineService,
                                  SalesOrderLineRepository salesOrderLineRepository) {
