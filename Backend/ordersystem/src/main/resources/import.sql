@@ -52,7 +52,6 @@ INSERT INTO sales_order(customer_id, order_date, eta, total_price, status) VALUE
 INSERT INTO sales_order(customer_id, order_date, eta, total_price, status) VALUES (3, '2026-12-06', '2026-12-13', 74998.00, 'ORDERED');
 INSERT INTO sales_order(customer_id, order_date, eta, total_price, status) VALUES (1, '2026-12-06', '2026-12-13', 2497.00, 'ORDERED');
 INSERT INTO sales_order(customer_id, order_date, eta, total_price, status) VALUES (4, '2026-12-07', '2026-12-14', 36998.00, 'ORDERED');
-INSERT INTO sales_order(customer_id, order_date, eta, total_price, status) VALUES (1, '2026-12-16', '2026-12-30', 5999.00, 'DELIVERED');
 
 -- Sales Order 1: Customer 1
 INSERT INTO sales_order_line(sales_order, article_id, name, quantity, unit_price) VALUES (1, 10, 'Apple 99iFruit', 1, 2000.00);  -- Apple 99iFruit

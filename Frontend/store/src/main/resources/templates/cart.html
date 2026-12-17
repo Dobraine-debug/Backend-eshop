@@ -55,9 +55,7 @@
                 </td>
             </tr>
         </table>
-        <form sec:authorize="hasRole('CUSTOMER')" th:action="@{/store/cart/purchase}" method="post">
         <button type="submit">Purchase</button>
-        </form>
     </form>
 </div>
 </body>

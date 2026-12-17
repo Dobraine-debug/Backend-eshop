@@ -16,7 +16,6 @@ import se.yrgo.store.controllers.Product;
 import se.yrgo.store.controllers.orderdtos.*;
 import se.yrgo.store.dto.CustomerView;
 import se.yrgo.store.dto.EmployeeView;
-import se.yrgo.store.dto.InvoiceRequest;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -28,7 +27,6 @@ public class SalesOrderController {
     private final RestClient customerClient;
     private final RestClient warehouseClient;
     private final SalesCart cart;
-    private final RestClient invoiceClient;
 
     public record OrderLineRequest(Long articleId, int quantity, String name) {
     }
@@ -47,7 +45,6 @@ public class SalesOrderController {
                 .baseUrl("http://localhost:8090")
                 .build();
         this.cart = cart;
-        this.invoiceClient = RestClient.builder().baseUrl("http://localhost:8082").build();
     }
 
     @GetMapping("/store/profile/customer-orders")
@@ -241,13 +238,7 @@ public class SalesOrderController {
                     .contentType(MediaType.APPLICATION_JSON)
                     .body(request)
                     .retrieve()
-                    .body(SalesOrderDto.class);
-            invoiceClient.post()
-                    .uri("/invoices")
-                    .body(new InvoiceRequest(customer.id(), salesOrder.getTotalPrice(), LocalDate.now(), "PENDING"))
-                    .retrieve()
                     .toBodilessEntity();
-
         } catch (HttpClientErrorException e) {
             redirectAttributes.addFlashAttribute("errorMessage", "Something went wrong while creating a new order. Please, try again.");
             return "redirect:/store/cart";
@@ -258,7 +249,7 @@ public class SalesOrderController {
 
         redirectAttributes.addFlashAttribute("successMessage", "Order created successfully.");
         cart.clear();
-        return "redirect:/customer/invoices";
+        return "redirect:/store/cart";
     }
 
     public List<Category> getCategories() {
