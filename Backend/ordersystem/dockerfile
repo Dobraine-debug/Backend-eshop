@@ -1,5 +1,5 @@
 FROM eclipse-temurin:21-jdk
 WORKDIR /app
-COPY target/orderSystem-0.0.1-SNAPSHOT.jar app.jar
+COPY orderSystem.jar app.jar
 ENTRYPOINT ["java", "-jar", "app.jar"]
 EXPOSE 8085
